@@ -289,3 +289,7 @@ When comparing your advanced routing against this baseline:
 - **Single vehicle:** Does not handle fleet assignment (VRP)
 
 These limitations are intentional - this is a **baseline**. Your project extends beyond these constraints.
+
+
+###energy-model-physics.py
+python energy-model-physics.py anaheim 7.0
