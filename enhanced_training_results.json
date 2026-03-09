@@ -1,0 +1,219 @@
+{
+  "data_generation": {
+    "method": "correlated sampling with realistic constraints",
+    "n_train_raw": 600,
+    "n_train_clean": 595,
+    "n_test_clean": 296,
+    "feature_correlations": {
+      "distance_speed": 0.5793737752288818,
+      "weight_speed": -0.08762766894678123
+    }
+  },
+  "model_b_correlated": {
+    "coefficients": {
+      "b0": 0.19782913658693746,
+      "b1": -0.005494235400896934,
+      "b2": -0.0016620660817689647,
+      "b3": 0.02769722886186896,
+      "b4": 0.0012206594590198274,
+      "b5": 0.00011898048762250352
+    },
+    "test_metrics": {
+      "r2": 0.9652122398469928,
+      "mse": 3.845608843952333,
+      "rmse": 1.9610223976161856,
+      "mae": 1.499710025095544,
+      "max_abs_error": 7.5434020167205595,
+      "p90_abs_error": 3.1658338302151323,
+      "p95_abs_error": 3.9817001380141157,
+      "mape": 29.703015474902127,
+      "median_pe": 13.525240858643816,
+      "p90_pe": 62.439094830864335,
+      "mean_signed_error": 0.3721851545052994
+    }
+  },
+  "loss_function": "MSE (Mean Squared Error)",
+  "primary_metrics": [
+    "MSE",
+    "MAE",
+    "MAPE"
+  ],
+  "secondary_metrics": [
+    "R\u00b2"
+  ],
+  "model_c_ideal_speed": {
+    "coefficients": {
+      "c0": 0.186344073074345,
+      "c1": 0.0049719842806148305,
+      "c2": 0.00011898048644811675,
+      "c3": -0.0016620660586969388,
+      "c4": 0.027697229309750597,
+      "c5": 0.0012206594593592102,
+      "v_ideal": 43.982926181886874
+    },
+    "ideal_speed_kmh": 43.982926181886874,
+    "test_metrics": {
+      "r2": 0.9652122389773675,
+      "mse": 3.8456089400849502,
+      "rmse": 1.9610224221270267,
+      "mae": 1.499710037410215,
+      "max_abs_error": 7.543402692374741,
+      "p90_abs_error": 3.1658339082901086,
+      "p95_abs_error": 3.9817001474844376,
+      "mape": 29.703015754917278,
+      "median_pe": 13.525241357239306,
+      "p90_pe": 62.43909772159192,
+      "mean_signed_error": 0.37218519927807714
+    }
+  },
+  "regularization": {
+    "ridge_best": {
+      "alpha": 0.1,
+      "cv_mse_mean": 3.5297976740159407,
+      "cv_mse_std": 1.0467679946861779
+    },
+    "lasso_results": [
+      {
+        "alpha": 0.0001,
+        "cv_mse_mean": 3.542011021645846,
+        "cv_mse_std": 1.054385585875927,
+        "avg_coefs": {
+          "speed": -0.7349157814006626,
+          "speed\u00b2": 6.897757144524841,
+          "temp": 0.428447898379411,
+          "weight": 5.466048615419351,
+          "alt_diff": 2.446529382818492,
+          "speed\u00d7weight": -2.1188005434336628,
+          "speed\u00b2\u00d7weight": 0.8235918039441789,
+          "temp\u00d7speed": -1.1718960396298745,
+          "intercept": -0.3321073050516782
+        },
+        "nonzero_features": [
+          "speed",
+          "speed\u00b2",
+          "temp",
+          "weight",
+          "alt_diff",
+          "speed\u00d7weight",
+          "speed\u00b2\u00d7weight",
+          "temp\u00d7speed",
+          "intercept"
+        ]
+      },
+      {
+        "alpha": 0.001,
+        "cv_mse_mean": 3.5192172321889528,
+        "cv_mse_std": 1.0357192929740493,
+        "avg_coefs": {
+          "speed": -1.4542919225505482,
+          "speed\u00b2": 7.238047795190601,
+          "temp": 0.4017985105140882,
+          "weight": 4.979373110307142,
+          "alt_diff": 2.4430575407287356,
+          "speed\u00d7weight": -1.0929557273341584,
+          "speed\u00b2\u00d7weight": 0.28624233740158356,
+          "temp\u00d7speed": -1.1425791083221235,
+          "intercept": 0.027879562341344477
+        },
+        "nonzero_features": [
+          "speed",
+          "speed\u00b2",
+          "temp",
+          "weight",
+          "alt_diff",
+          "speed\u00d7weight",
+          "speed\u00b2\u00d7weight",
+          "temp\u00d7speed",
+          "intercept"
+        ]
+      },
+      {
+        "alpha": 0.01,
+        "cv_mse_mean": 3.4877405088106115,
+        "cv_mse_std": 0.9343431819021635,
+        "avg_coefs": {
+          "speed": -0.05934085605395041,
+          "speed\u00b2": 5.711123234039609,
+          "temp": 0.13380955246904547,
+          "weight": 4.106318138587197,
+          "alt_diff": 2.4196488741654587,
+          "speed\u00d7weight": -0.042456070888609906,
+          "speed\u00b2\u00d7weight": 0.15242159683063652,
+          "temp\u00d7speed": -0.8546172184814089,
+          "intercept": -0.012837112614716071
+        },
+        "nonzero_features": [
+          "speed",
+          "speed\u00b2",
+          "temp",
+          "weight",
+          "alt_diff",
+          "speed\u00d7weight",
+          "speed\u00b2\u00d7weight",
+          "temp\u00d7speed",
+          "intercept"
+        ]
+      },
+      {
+        "alpha": 0.1,
+        "cv_mse_mean": 3.531752504066751,
+        "cv_mse_std": 0.7666213033627222,
+        "avg_coefs": {
+          "speed": 0.0,
+          "speed\u00b2": 5.296270412353259,
+          "temp": -0.06579639955562194,
+          "weight": 3.9797919537670134,
+          "alt_diff": 2.2940894509548375,
+          "speed\u00d7weight": 0.0,
+          "speed\u00b2\u00d7weight": 0.33346255016233844,
+          "temp\u00d7speed": -0.41937403451288324,
+          "intercept": 0.0
+        },
+        "nonzero_features": [
+          "speed\u00b2",
+          "temp",
+          "weight",
+          "alt_diff",
+          "speed\u00b2\u00d7weight",
+          "temp\u00d7speed"
+        ]
+      },
+      {
+        "alpha": 1.0,
+        "cv_mse_mean": 6.410277270823025,
+        "cv_mse_std": 1.669070758444568,
+        "avg_coefs": {
+          "speed": 2.2741240235167974,
+          "speed\u00b2": 1.7269754085101838,
+          "temp": 0.0,
+          "weight": 1.632947492385395,
+          "alt_diff": 1.3327167601797572,
+          "speed\u00d7weight": 2.0319790800150215,
+          "speed\u00b2\u00d7weight": 0.500694306060681,
+          "temp\u00d7speed": 0.0,
+          "intercept": 0.044416721524985284
+        },
+        "nonzero_features": [
+          "speed",
+          "speed\u00b2",
+          "weight",
+          "alt_diff",
+          "speed\u00d7weight",
+          "speed\u00b2\u00d7weight",
+          "intercept"
+        ]
+      }
+    ],
+    "ols_feature_importance": {
+      "speed": -2.623133152670945,
+      "speed\u00b2": 8.137722727901231,
+      "temp": 0.45122662269142677,
+      "weight": 4.750068601025566,
+      "alt_diff": 2.4273761655145467,
+      "speed\u00d7weight": -0.19253293653129777,
+      "speed\u00b2\u00d7weight": -0.42933705295318036,
+      "temp\u00d7speed": -1.1904442744143844,
+      "intercept": 0.36246796102981893
+    }
+  }
+}

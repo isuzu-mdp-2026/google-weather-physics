@@ -45,7 +45,7 @@ TEST_ROUTES = {
         "Dearborn, MI",
     ],
     "anaheim": [
-        "10903 Auto Square Dr, Cerritos, CA 90703",  # Depot
+        "10903 Auto Square Dr, Cerritos, CA 90703",  
         "2850 N Main St, Santa Ana（MainPlace Mall）",
         "2100 E Orangethorpe Ave, Fullerton",
         "1290 S State College Blvd, Anaheim",
@@ -363,7 +363,7 @@ def run_demo(route_name: str = "ann_arbor", weight_tonnes: float = 7.0):
     print(f"\n Physics Model Breakdown (last leg):")
     bd = phys["breakdown"]
     print(f"   Aerodynamic drag:   {bd['aero_kw']:>6.2f} kW  ← needs Cd, A from sponsor")
-    print(f"   Rolling resistance: {bd['rolling_kw']:>6.2f} kW  ← using Cr=0.008 (✅ have)")
+    print(f"   Rolling resistance: {bd['rolling_kw']:>6.2f} kW  ← using Cr=0.008 (given)")
     print(f"   Grade resistance:   {bd['grade_kw']:>+6.2f} kW  ← from elevation data")
     print(f"   Accessories (AC):   {bd['accessory_kw']:>6.2f} kW  ← needs P_acc from sponsor")
     print(f"   Air density:        {bd['air_density']:>6.3f} kg/m³ (computed from {temp_c:.1f}°C)")

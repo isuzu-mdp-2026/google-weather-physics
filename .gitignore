@@ -4,3 +4,11 @@ __pycache__/
 .env
 *.log
 .DS_Store
+.venv/
+__pycache__/
+*.pyc
+*.Zone.Identifier
+.venv/
+__pycache__/
+*.pyc
+*.Zone.Identifier
