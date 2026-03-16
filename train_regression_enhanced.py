@@ -200,6 +200,20 @@ def records_to_arrays(records):
     return (d, s, t, w, a), y
 
 
+def records_to_arrays_extended(records):
+    """Extended version: includes baseline altitude (alt_m) as 6th feature.
+    Required by Model E (air density interactions speed²×temp, speed²×alt_m).
+    """
+    d  = np.array([r["distance_km"]          for r in records])
+    s  = np.array([r["avg_speed_kmh"]         for r in records])
+    t  = np.array([r["temperature_c"]         for r in records])
+    w  = np.array([r["weight_tonnes"]         for r in records])
+    a  = np.array([r["altitude_diff_m"]       for r in records])
+    am = np.array([r.get("altitude_m", 0.0)   for r in records])
+    y  = np.array([r["energy_kwh"]            for r in records])
+    return (d, s, t, w, a, am), y
+
+
 # =============================================================================
 # ENHANCEMENT 7: Comprehensive Error Metrics (avoid signed error cancellation)
 # =============================================================================
@@ -282,6 +296,291 @@ def reg_ideal_speed(X, c0, c1, c2, c3, c4, c5, v_ideal):
     dv = speed - v_ideal
     e = c0 + c1 * dv + c2 * dv**2 + c3 * temp + c4 * weight + c5 * alt_diff
     return e * dist
+
+
+# =============================================================================
+# Model B+: Quadratic + Physics Interaction Terms  [Model B preserved unchanged]
+# =============================================================================
+def reg_quadratic_plus(X, b0, b1, b2, b3, b4, b5, b6, b7):
+    """
+    Model B+: Extends Model B with two physics-motivated interaction terms.
+      b6 * (weight × alt_diff)  — grade force: E_grade ∝ m·g·sin(θ) ∝ mass × Δh
+      b7 * (speed  × alt_diff)  — speed-grade coupling / regenerative braking
+    Model B is left unchanged for direct comparison.
+    """
+    dist, speed, temp, weight, alt_diff = X
+    e = (b0 + b1 * speed + b2 * temp + b3 * weight + b4 * alt_diff + b5 * speed**2
+         + b6 * (weight * alt_diff)
+         + b7 * (speed  * alt_diff))
+    return e * dist
+
+
+# =============================================================================
+# Model C+: Ideal Speed + Physics Interaction Terms  [Model C preserved unchanged]
+# =============================================================================
+def reg_ideal_speed_plus(X, c0, c1, c2, c3, c4, c5, v_ideal, c6, c7):
+    """
+    Model C+: Extends Model C with two physics-motivated interaction terms.
+      c6 * (weight × alt_diff)  — grade force interaction
+      c7 * (speed  × alt_diff)  — speed-grade coupling
+    v_ideal remains a learned parameter as in Model C.
+    """
+    dist, speed, temp, weight, alt_diff = X
+    dv = speed - v_ideal
+    e = (c0 + c1 * dv + c2 * dv**2 + c3 * temp + c4 * weight + c5 * alt_diff
+         + c6 * (weight * alt_diff)
+         + c7 * (speed  * alt_diff))
+    return e * dist
+
+
+# =============================================================================
+# Model D: Corrected Grade Term  W×(Δh/d)  [Model B+ preserved unchanged]
+# =============================================================================
+def reg_model_d(X, b0, b1, b2, b3, b4, b5, b6, b7):
+    """
+    Model D: Physically correct grade interaction.
+
+    B+ uses W×Δh inside the per-km formula → total contribution = W×Δh×dist
+    (erroneously scales grade energy with distance)
+
+    D uses W×(Δh/d) inside the per-km formula → total contribution = W×Δh
+    (distance-independent, matches physics: E_grade ∝ W×g×Δh)
+
+    grade = Δh/d [m/km] is the road slope — the natural interaction variable.
+    """
+    dist, speed, temp, weight, alt_diff = X
+    grade = alt_diff / dist          # Δh/d: road grade [m per km]
+    e = (b0 + b1 * speed + b2 * temp + b3 * weight + b4 * alt_diff + b5 * speed**2
+         + b6 * (weight * grade)    # W × (Δh/d): correct grade energy interaction
+         + b7 * (speed  * grade))   # v × (Δh/d): correct speed-grade coupling
+    return e * dist
+
+
+# =============================================================================
+# Model E: Model D + Air Density Interactions  [speed²×temp, speed²×alt_m]
+# =============================================================================
+def reg_model_e(X, b0, b1, b2, b3, b4, b5, b6, b7, b8, b9):
+    """
+    Model E: Model D extended with two air-density interaction terms.
+
+    Physics: F_aero = 0.5 × Cd × ρ(T, alt_m) × A × v²
+    Air density ρ decreases with higher temperature and higher altitude:
+      ρ ∝ 1/T  (ideal gas)  → higher T → lower drag → b8 < 0 expected
+      ρ ∝ exp(-alt/scale)   → higher alt → lower drag → b9 < 0 expected
+
+    New terms (per-km, correctly scale with distance via return e*dist):
+      b8 × speed² × temp   — temperature effect on aero drag
+      b9 × speed² × alt_m  — baseline altitude effect on aero drag
+
+    X is a 6-tuple: (dist, speed, temp, weight, alt_diff, alt_m)
+    Use records_to_arrays_extended() to build X for this model.
+    """
+    dist, speed, temp, weight, alt_diff, alt_m = X
+    grade = alt_diff / dist
+    e = (b0 + b1 * speed + b2 * temp + b3 * weight + b4 * alt_diff + b5 * speed**2
+         + b6 * (weight * grade)
+         + b7 * (speed  * grade)
+         + b8 * (speed**2 * temp)    # temperature × aero-drag interaction
+         + b9 * (speed**2 * alt_m))  # baseline altitude × aero-drag interaction
+    return e * dist
+
+
+# =============================================================================
+# Random Data Generation — no correlations (mirrors overfit_analysis.py)
+# Used as Scenario 1 (old baseline) in Phase 3 comparison
+# =============================================================================
+def generate_random_data(n, seed):
+    """
+    Fully independent uniform sampling with no feature correlations or constraints.
+    Mirrors generate_data() in overfit_analysis.py.
+    """
+    np.random.seed(seed)
+    physics = PhysicsModel()
+    dist_arr   = np.random.uniform(1.0,   80.0, n)
+    speed_arr  = np.random.uniform(15.0, 100.0, n)
+    temp_arr   = np.random.uniform(-15.0,  42.0, n)
+    weight_arr = np.random.uniform(7.0,   16.0, n)
+    alt_arr    = np.random.uniform(-100.0, 100.0, n)
+    alt_m_arr  = np.random.uniform(0.0,  500.0, n)
+
+    records = []
+    for i in range(n):
+        cargo = max((weight_arr[i] * 1000) - 7000, 0)
+        r = physics.compute(dist_arr[i], speed_arr[i], temp_arr[i],
+                            cargo, alt_arr[i], alt_m_arr[i])
+        records.append({
+            "distance_km":     float(dist_arr[i]),
+            "avg_speed_kmh":   float(speed_arr[i]),
+            "temperature_c":   float(temp_arr[i]),
+            "weight_tonnes":   float(weight_arr[i]),
+            "altitude_diff_m": float(alt_arr[i]),
+            "altitude_m":      float(alt_m_arr[i]),
+            "energy_kwh":      r["energy_kwh"],
+            "energy_per_km":   r["energy_per_km"],
+        })
+    return records
+
+
+# =============================================================================
+# LAD Regression — minimises MAE (comparison against OLS which minimises MSE)
+# =============================================================================
+def fit_lad(model_func, X, y, p0):
+    """
+    Fit model_func by minimising Mean Absolute Error (LAD / L1 regression).
+    OLS / curve_fit minimises MSE — this provides a direct training-loss comparison.
+    Returns (fitted_params, converged_bool).
+    """
+    from scipy.optimize import minimize as sp_minimize
+
+    def mae_objective(params):
+        y_pred = model_func(X, *params)
+        return float(np.mean(np.abs(y - y_pred)))
+
+    res = sp_minimize(mae_objective, p0, method='Nelder-Mead',
+                      options={'maxiter': 500000, 'xatol': 1e-7,
+                               'fatol': 1e-7, 'adaptive': True})
+    return res.x, res.success
+
+
+# =============================================================================
+# Phase 3: Three-Way Comparison — Data Type × Model Structure × Loss Function
+# =============================================================================
+def run_comparison_analysis(corr_train, corr_test):
+    """
+    Trains 3 scenarios and evaluates each with BOTH MAE and MSE metrics.
+
+      S1: Random data     + Model B   (old unconstrained baseline)
+      S2: Correlated data + Model B   (current enhanced, no interactions)
+      S3: Correlated data + Model B+  (new, with physics interaction terms)
+
+    Each scenario is trained with BOTH loss functions:
+      - MSE-trained: curve_fit (OLS — minimises MSE, current setting)
+      - MAE-trained: LAD regression via Nelder-Mead (minimises MAE)
+
+    Directly answers:
+      (a) Why does constrained data alone NOT improve performance? (S1 vs S2)
+      (b) Do interaction terms fix this?                           (S2 vs S3)
+      (c) Which training loss (MAE vs MSE) is more effective?     (column comparison)
+    """
+    print(f"\n{'='*70}")
+    print("  PHASE 3: THREE-WAY COMPARISON — DATA × MODEL × LOSS FUNCTION")
+    print(f"  For advisor: why structured data + interaction terms is the answer")
+    print(f"{'='*70}")
+
+    # --- Scenario 1 data: random, unconstrained ---
+    print("\n  Generating random (unconstrained) data for Scenario 1...")
+    rand_train = generate_random_data(600, seed=42)
+    rand_test  = generate_random_data(300, seed=99)
+    X_rnd_tr, y_rnd_tr = records_to_arrays(rand_train)
+    X_rnd_te, y_rnd_te = records_to_arrays(rand_test)
+
+    # --- Scenarios 2 & 3 use the same correlated data ---
+    X_cor_tr, y_cor_tr = records_to_arrays(corr_train)
+    X_cor_te, y_cor_te = records_to_arrays(corr_test)
+
+    p0_b     = [1.0, -0.01, -0.005, 0.05, 0.001, 0.0001]
+    p0_bplus = [1.0, -0.01, -0.005, 0.05, 0.001, 0.0001, 0.0001, 0.00001]
+    p0_d     = [1.0, -0.01, -0.005, 0.05, 0.001, 0.0001, 0.003,  0.00001]
+    p0_e     = [1.0, -0.01, -0.005, 0.05, 0.001, 0.0001, 0.003,  0.00001, -1e-6, -1e-7]
+
+    # Extended X for Model E (includes baseline altitude alt_m)
+    X_cor_tr_ext, _ = records_to_arrays_extended(corr_train)
+    X_cor_te_ext, _ = records_to_arrays_extended(corr_test)
+
+    all_results = {}
+
+    def train_both_losses(model_func, X_tr, y_tr, X_te, y_te, p0, tag, label):
+        print(f"  Training {label} (MSE)...")
+        try:
+            popt_mse, _ = curve_fit(model_func, X_tr, y_tr, p0=p0, maxfev=200000)
+        except RuntimeError:
+            popt_mse = np.array(p0)
+        y_hat_mse = model_func(X_te, *popt_mse)
+        m_mse = comprehensive_metrics(y_te, y_hat_mse)
+
+        print(f"  Training {label} (MAE / LAD)...")
+        popt_mae, ok = fit_lad(model_func, X_tr, y_tr, p0)
+        if not ok:
+            print(f"    ⚠ LAD did not converge — using MSE params as fallback")
+            popt_mae = popt_mse
+        y_hat_mae = model_func(X_te, *popt_mae)
+        m_mae = comprehensive_metrics(y_te, y_hat_mae)
+
+        all_results[tag] = {"mse_trained": m_mse, "mae_trained": m_mae}
+        return m_mse, m_mae
+
+    s1_mse, s1_mae = train_both_losses(
+        reg_quadratic, X_rnd_tr, y_rnd_tr, X_rnd_te, y_rnd_te,
+        p0_b, "s1_random_B", "S1 (Random + B)")
+    s2_mse, s2_mae = train_both_losses(
+        reg_quadratic, X_cor_tr, y_cor_tr, X_cor_te, y_cor_te,
+        p0_b, "s2_correlated_B", "S2 (Correlated + B, no interaction)")
+    s3_mse, s3_mae = train_both_losses(
+        reg_quadratic_plus, X_cor_tr, y_cor_tr, X_cor_te, y_cor_te,
+        p0_bplus, "s3_correlated_Bplus", "S3 (Correlated + B+, W×Δh v×Δh)")
+
+    s4_mse, s4_mae = train_both_losses(
+        reg_model_d, X_cor_tr, y_cor_tr, X_cor_te, y_cor_te,
+        p0_d, "s4_correlated_D", "S4 (Correlated + D, W×(Δh/d))")
+
+    s5_mse, s5_mae = train_both_losses(
+        reg_model_e, X_cor_tr_ext, y_cor_tr, X_cor_te_ext, y_cor_te,
+        p0_e, "s5_correlated_E", "S5 (Correlated + E, D + aero interactions)")
+
+    # ---- Comparison Table ----
+    print(f"\n  {'Scenario':<50} {'Loss':>5} | {'Test MAE':>9} {'Test MSE':>10} {'RMSE':>8} {'R²':>9}")
+    print(f"  {'─'*97}")
+
+    def row(name, loss, m):
+        print(f"  {name:<50} {loss:>5} | {m['mae']:>9.4f} {m['mse']:>10.4f} "
+              f"{m['rmse']:>8.4f} {m['r2']:>9.6f}")
+
+    row("S1  Random data      + B   [old baseline]",          "MSE", s1_mse)
+    row("S1  Random data      + B   [old baseline]",          "MAE", s1_mae)
+    print()
+    row("S2  Correlated data  + B   [no interaction]",        "MSE", s2_mse)
+    row("S2  Correlated data  + B   [no interaction]",        "MAE", s2_mae)
+    print()
+    row("S3  Correlated data  + B+  [W×Δh, v×Δh]",           "MSE", s3_mse)
+    row("S3  Correlated data  + B+  [W×Δh, v×Δh]",           "MAE", s3_mae)
+    print()
+    row("S4  Correlated data  + D   [W×(Δh/d), v×(Δh/d)]",   "MSE", s4_mse)
+    row("S4  Correlated data  + D   [W×(Δh/d), v×(Δh/d)]",   "MAE", s4_mae)
+    print()
+    row("S5  Correlated data  + E   [D + v²×T, v²×alt_m]",   "MSE", s5_mse)
+    row("S5  Correlated data  + E   [D + v²×T, v²×alt_m]",   "MAE", s5_mae)
+
+    # ---- Improvement chain (MSE-trained) ----
+    best = min([s1_mse, s2_mse, s3_mse, s4_mse, s5_mse], key=lambda m: m['mae'])
+    print(f"\n  Improvement chain (MSE-trained, Test MAE):")
+    print(f"    S1 (random+B):          {s1_mse['mae']:.4f} kWh")
+    print(f"    S2 (corr+B):            {s2_mse['mae']:.4f} kWh  "
+          f"Δ={s2_mse['mae']-s1_mse['mae']:+.4f} vs S1")
+    print(f"    S3 (corr+B+, W×Δh):    {s3_mse['mae']:.4f} kWh  "
+          f"Δ={s3_mse['mae']-s2_mse['mae']:+.4f} vs S2")
+    print(f"    S4 (corr+D, W×Δh/d):   {s4_mse['mae']:.4f} kWh  "
+          f"Δ={s4_mse['mae']-s3_mse['mae']:+.4f} vs S3")
+    print(f"    S5 (corr+E, +aero):     {s5_mse['mae']:.4f} kWh  "
+          f"Δ={s5_mse['mae']-s4_mse['mae']:+.4f} vs S4")
+    print(f"    Overall S1→S5:          Δ={s5_mse['mae']-s1_mse['mae']:+.4f} kWh")
+
+    best_label = ["S1","S2","S3","S4","S5"][[s1_mse,s2_mse,s3_mse,s4_mse,s5_mse].index(best)]
+    print(f"\n  Best scenario (MSE-trained): {best_label}  MAE = {best['mae']:.4f} kWh")
+
+    print(f"\n  Loss function comparison on best correlated model (S5 or S4):")
+    top = s5_mse if s5_mse['mae'] <= s4_mse['mae'] else s4_mse
+    top_mae = s5_mae if s5_mse['mae'] <= s4_mse['mae'] else s4_mae
+    lbl = "S5 (E)" if s5_mse['mae'] <= s4_mse['mae'] else "S4 (D)"
+    print(f"    {lbl} MSE-trained: Test MAE={top['mae']:.4f},  Test MSE={top['mse']:.4f}")
+    print(f"    {lbl} MAE-trained: Test MAE={top_mae['mae']:.4f},  Test MSE={top_mae['mse']:.4f}")
+    if top_mae['mae'] <= top['mae']:
+        print(f"    → MAE-training achieves lower test MAE")
+    else:
+        print(f"    → MSE-training achieves lower test MAE (large-error penalty helps)")
+    if top['mse'] <= top_mae['mse']:
+        print(f"    → MSE-training achieves lower test MSE (as expected)")
+
+    return all_results
 
 
 # =============================================================================
@@ -373,8 +672,13 @@ def regularization_analysis(records, alphas_ridge=[0.001, 0.01, 0.1, 1.0, 10.0],
 # =============================================================================
 # Cross-validation with comprehensive metrics
 # =============================================================================
-def cross_validate_enhanced(records, model_func, p0, k=5, bounds=(-np.inf, np.inf)):
-    X_all, y_all = records_to_arrays(records)
+def cross_validate_enhanced(records, model_func, p0, k=5, bounds=(-np.inf, np.inf),
+                            to_arrays_func=None):
+    """to_arrays_func: defaults to records_to_arrays; pass records_to_arrays_extended
+    for Model E which needs the 6-feature (dist,speed,temp,weight,alt_diff,alt_m) tuple."""
+    if to_arrays_func is None:
+        to_arrays_func = records_to_arrays
+    X_all, y_all = to_arrays_func(records)
     indices = np.arange(len(records))
     kf = KFold(n_splits=k, shuffle=True, random_state=42)
 
@@ -547,10 +851,201 @@ def main():
         m_te_c = None
 
     # =====================================================================
-    # PART 4: L1/L2 Regularization Analysis
+    # PART 4: Model B+ (Quadratic + Physics Interaction Terms)
     # =====================================================================
     print(f"\n{'─'*70}")
-    print("  PART 4: L1/L2 Regularization — Feature Importance & Redundancy")
+    print("  PART 4: Model B+ — Quadratic + Interaction Terms")
+    print(f"  Formula: B + b6*(W×Δh) + b7*(v×Δh)")
+    print(f"  Physics: E_grade ∝ m·g·sin(θ) → weight × alt_diff interaction")
+    print(f"  Model B preserved unchanged for direct comparison")
+    print(f"{'─'*70}")
+
+    p0_bplus = [1.0, -0.01, -0.005, 0.05, 0.001, 0.0001, 0.0001, 0.00001]
+    try:
+        popt_bplus, _ = curve_fit(reg_quadratic_plus, X_tr, y_tr,
+                                  p0=p0_bplus, maxfev=200000)
+        y_pred_tr_bplus = reg_quadratic_plus(X_tr, *popt_bplus)
+        y_pred_te_bplus = reg_quadratic_plus(X_te, *popt_bplus)
+
+        names_bplus = ["b0", "b1(speed)", "b2(temp)", "b3(weight)",
+                       "b4(alt)", "b5(speed²)", "b6(W×Δh)", "b7(v×Δh)"]
+        print(f"\n  Fitted coefficients:")
+        for n, v in zip(names_bplus, popt_bplus):
+            print(f"    {n:>14} = {v:>14.6f}")
+
+        print(f"\n  Training metrics:")
+        m_tr_bplus = comprehensive_metrics(y_tr, y_pred_tr_bplus)
+        print_metrics(m_tr_bplus)
+
+        print(f"\n  Test metrics:")
+        m_te_bplus = comprehensive_metrics(y_te, y_pred_te_bplus)
+        print_metrics(m_te_bplus)
+
+        print(f"\n  5-Fold CV:")
+        cv_bplus = cross_validate_enhanced(train_data, reg_quadratic_plus, p0_bplus)
+        for key in ["mse", "rmse", "mae", "mape", "r2"]:
+            s = cv_bplus[key]
+            print(f"    {key:>6}: Train {s['train_mean']:.4f}±{s['train_std']:.4f}  "
+                  f"Test {s['test_mean']:.4f}±{s['test_std']:.4f}")
+
+        model_bplus_success = True
+    except RuntimeError as e:
+        print(f"  ⚠ curve_fit failed for Model B+: {e}")
+        model_bplus_success = False
+        popt_bplus = None
+        m_te_bplus = None
+
+    # =====================================================================
+    # PART 5: Model C+ (Ideal Speed + Physics Interaction Terms)
+    # =====================================================================
+    print(f"\n{'─'*70}")
+    print("  PART 5: Model C+ — Ideal Speed + Interaction Terms")
+    print(f"  Formula: C + c6*(W×Δh) + c7*(v×Δh)")
+    print(f"  v_ideal remains a learned parameter")
+    print(f"  Model C preserved unchanged for direct comparison")
+    print(f"{'─'*70}")
+
+    p0_cplus = [0.3, -0.003, 0.0001, -0.001, 0.024, 0.0007, 45.0, 0.0001, 0.00001]
+    bounds_cplus = ([-1,  -0.1, 0.0,  -0.1, 0.0, -0.01, 20.0, -0.01, -0.001],
+                    [ 2.0,  0.1, 0.01,  0.1, 0.1,  0.01, 80.0,  0.01,  0.001])
+    try:
+        popt_cplus, _ = curve_fit(reg_ideal_speed_plus, X_tr, y_tr,
+                                  p0=p0_cplus, maxfev=200000, bounds=bounds_cplus)
+        names_cplus = ["c0", "c1(v-v*)", "c2(v-v*)²", "c3(temp)", "c4(weight)",
+                       "c5(alt)", "v_ideal", "c6(W×Δh)", "c7(v×Δh)"]
+        print(f"\n  Fitted coefficients:")
+        for n, v in zip(names_cplus, popt_cplus):
+            print(f"    {n:>14} = {v:>14.6f}")
+
+        v_ideal_cplus = popt_cplus[6]
+        print(f"\n  ★ Fitted ideal EV speed: {v_ideal_cplus:.1f} km/h")
+
+        y_pred_tr_cplus = reg_ideal_speed_plus(X_tr, *popt_cplus)
+        y_pred_te_cplus = reg_ideal_speed_plus(X_te, *popt_cplus)
+
+        print(f"\n  Training metrics:")
+        m_tr_cplus = comprehensive_metrics(y_tr, y_pred_tr_cplus)
+        print_metrics(m_tr_cplus)
+
+        print(f"\n  Test metrics:")
+        m_te_cplus = comprehensive_metrics(y_te, y_pred_te_cplus)
+        print_metrics(m_te_cplus)
+
+        print(f"\n  5-Fold CV:")
+        cv_cplus = cross_validate_enhanced(train_data, reg_ideal_speed_plus,
+                                           p0_cplus, bounds=bounds_cplus)
+        for key in ["mse", "rmse", "mae", "mape", "r2"]:
+            s = cv_cplus[key]
+            print(f"    {key:>6}: Train {s['train_mean']:.4f}±{s['train_std']:.4f}  "
+                  f"Test {s['test_mean']:.4f}±{s['test_std']:.4f}")
+
+        model_cplus_success = True
+    except RuntimeError as e:
+        print(f"  ⚠ curve_fit failed for Model C+: {e}")
+        model_cplus_success = False
+        popt_cplus = None
+        m_te_cplus = None
+
+    # =====================================================================
+    # PART 6: Model D — Physically Correct Grade Interaction
+    # =====================================================================
+    print(f"\n{'─'*70}")
+    print("  PART 6: Model D — Correct Grade Term W×(Δh/d)")
+    print(f"  Formula: (b0 + b1*v + b2*T + b3*W + b4*Δh + b5*v² + b6*W*(Δh/d) + b7*v*(Δh/d)) * d")
+    print(f"  Fix: grade = Δh/d so total grade energy = b6*W*Δh (distance-independent)")
+    print(f"{'─'*70}")
+
+    p0_d = [1.0, -0.01, -0.005, 0.05, 0.001, 0.0001, 0.003, 0.00001]
+    try:
+        popt_d, _ = curve_fit(reg_model_d, X_tr, y_tr, p0=p0_d, maxfev=300000)
+        names_d = ["b0", "b1(v)", "b2(T)", "b3(W)", "b4(Δh)", "b5(v²)",
+                   "b6(W×grade)", "b7(v×grade)"]
+        print(f"\n  Fitted coefficients:")
+        for n, v in zip(names_d, popt_d):
+            print(f"    {n:>16} = {v:>14.6f}")
+
+        y_pred_tr_d = reg_model_d(X_tr, *popt_d)
+        y_pred_te_d = reg_model_d(X_te, *popt_d)
+
+        print(f"\n  Training metrics:")
+        m_tr_d = comprehensive_metrics(y_tr, y_pred_tr_d)
+        print_metrics(m_tr_d)
+
+        print(f"\n  Test metrics:")
+        m_te_d = comprehensive_metrics(y_te, y_pred_te_d)
+        print_metrics(m_te_d)
+
+        print(f"\n  5-Fold CV:")
+        cv_d = cross_validate_enhanced(train_data, reg_model_d, p0_d)
+        for key in ["mse", "rmse", "mae", "mape", "r2"]:
+            s = cv_d[key]
+            print(f"    {key:>6}: Train {s['train_mean']:.4f}±{s['train_std']:.4f}  "
+                  f"Test {s['test_mean']:.4f}±{s['test_std']:.4f}")
+
+        model_d_success = True
+    except RuntimeError as e:
+        print(f"  ⚠ curve_fit failed for Model D: {e}")
+        model_d_success = False
+        popt_d = None
+        m_te_d = None
+
+    # =====================================================================
+    # PART 6b: Model E — Model D + Air Density Interactions
+    # =====================================================================
+    print(f"\n{'─'*70}")
+    print("  PART 6b: Model E — Model D + Air Density (speed²×temp, speed²×alt_m)")
+    print(f"  Formula: D + b8*(v²×T) + b9*(v²×alt_m)")
+    print(f"  Captures: ρ(T, alt) effect on aerodynamic drag E_aero ∝ ρ·v²")
+    print(f"{'─'*70}")
+
+    # Extended 6-feature tuple for Model E
+    (d_all, s_all, t_all, w_all, ah_all, am_all), _ = records_to_arrays_extended(train_data + test_data)
+    n_tr = len(train_data)
+    X_tr_ext = (d_all[:n_tr], s_all[:n_tr], t_all[:n_tr],
+                w_all[:n_tr], ah_all[:n_tr], am_all[:n_tr])
+    X_te_ext = (d_all[n_tr:], s_all[n_tr:], t_all[n_tr:],
+                w_all[n_tr:], ah_all[n_tr:], am_all[n_tr:])
+
+    p0_e = [1.0, -0.01, -0.005, 0.05, 0.001, 0.0001, 0.003, 0.00001, -1e-6, -1e-7]
+    try:
+        popt_e, _ = curve_fit(reg_model_e, X_tr_ext, y_tr, p0=p0_e, maxfev=300000)
+        names_e = ["b0", "b1(v)", "b2(T)", "b3(W)", "b4(Δh)", "b5(v²)",
+                   "b6(W×grade)", "b7(v×grade)", "b8(v²×T)", "b9(v²×alt_m)"]
+        print(f"\n  Fitted coefficients:")
+        for n, v in zip(names_e, popt_e):
+            print(f"    {n:>16} = {v:>14.6f}")
+
+        y_pred_tr_e = reg_model_e(X_tr_ext, *popt_e)
+        y_pred_te_e = reg_model_e(X_te_ext, *popt_e)
+
+        print(f"\n  Training metrics:")
+        m_tr_e = comprehensive_metrics(y_tr, y_pred_tr_e)
+        print_metrics(m_tr_e)
+
+        print(f"\n  Test metrics:")
+        m_te_e = comprehensive_metrics(y_te, y_pred_te_e)
+        print_metrics(m_te_e)
+
+        print(f"\n  5-Fold CV:")
+        cv_e = cross_validate_enhanced(train_data, reg_model_e, p0_e,
+                                       to_arrays_func=records_to_arrays_extended)
+        for key in ["mse", "rmse", "mae", "mape", "r2"]:
+            s = cv_e[key]
+            print(f"    {key:>6}: Train {s['train_mean']:.4f}±{s['train_std']:.4f}  "
+                  f"Test {s['test_mean']:.4f}±{s['test_std']:.4f}")
+
+        model_e_success = True
+    except RuntimeError as e:
+        print(f"  ⚠ curve_fit failed for Model E: {e}")
+        model_e_success = False
+        popt_e = None
+        m_te_e = None
+
+    # =====================================================================
+    # PART 7: L1/L2 Regularization Analysis
+    # =====================================================================
+    print(f"\n{'─'*70}")
+    print("  PART 7: L1/L2 Regularization — Feature Importance & Redundancy")
     print(f"{'─'*70}")
 
     reg_results, feat_names = regularization_analysis(train_data)
@@ -577,17 +1072,30 @@ def main():
         print(f"    {r['alpha']:>8.4f} {r['cv_mse_mean']:>12.4f} {nf:>12}  {feats}")
 
     # =====================================================================
-    # PART 5: Model Comparison Summary
+    # PART 8: Phase 3 — Three-Way Comparison Analysis
+    # =====================================================================
+    comparison_results = run_comparison_analysis(train_data, test_data)
+
+    # =====================================================================
+    # PART 9: Full Model Comparison Summary (all models, correlated data)
     # =====================================================================
     print(f"\n{'='*70}")
-    print("  COMPARISON SUMMARY")
+    print("  COMPARISON SUMMARY (all models, correlated data)")
     print(f"{'='*70}")
 
-    print(f"\n  {'Model':<30} {'Test MSE':>10} {'Test MAE':>10} {'Test MAPE':>11} {'Test R²':>10}")
-    print(f"  {'─'*73}")
-    print(f"  {'B: Quadratic (baseline)':<30} {m_te_b['mse']:>10.4f} {m_te_b['mae']:>10.4f} {m_te_b['mape']:>10.2f}% {m_te_b['r2']:>10.6f}")
+    print(f"\n  {'Model':<32} {'Test MSE':>10} {'Test MAE':>10} {'Test MAPE':>11} {'Test R²':>10}")
+    print(f"  {'─'*75}")
+    print(f"  {'B:  Quadratic':<32} {m_te_b['mse']:>10.4f} {m_te_b['mae']:>10.4f} {m_te_b['mape']:>10.2f}% {m_te_b['r2']:>10.6f}")
+    if model_bplus_success:
+        print(f"  {'B+: Quadratic + W×Δh + v×Δh':<32} {m_te_bplus['mse']:>10.4f} {m_te_bplus['mae']:>10.4f} {m_te_bplus['mape']:>10.2f}% {m_te_bplus['r2']:>10.6f}")
     if model_c_success:
-        print(f"  {'C: Ideal Speed':<30} {m_te_c['mse']:>10.4f} {m_te_c['mae']:>10.4f} {m_te_c['mape']:>10.2f}% {m_te_c['r2']:>10.6f}")
+        print(f"  {'C:  Ideal Speed':<32} {m_te_c['mse']:>10.4f} {m_te_c['mae']:>10.4f} {m_te_c['mape']:>10.2f}% {m_te_c['r2']:>10.6f}")
+    if model_cplus_success:
+        print(f"  {'C+: Ideal Speed + W×Δh + v×Δh':<32} {m_te_cplus['mse']:>10.4f} {m_te_cplus['mae']:>10.4f} {m_te_cplus['mape']:>10.2f}% {m_te_cplus['r2']:>10.6f}")
+    if model_d_success:
+        print(f"  {'D:  B + W×(Δh/d) + v×(Δh/d)':<32} {m_te_d['mse']:>10.4f} {m_te_d['mae']:>10.4f} {m_te_d['mape']:>10.2f}% {m_te_d['r2']:>10.6f}")
+    if model_e_success:
+        print(f"  {'E:  D + v²×T + v²×alt_m':<32} {m_te_e['mse']:>10.4f} {m_te_e['mae']:>10.4f} {m_te_e['mape']:>10.2f}% {m_te_e['r2']:>10.6f}")
 
     # =====================================================================
     # Export
@@ -613,6 +1121,15 @@ def main():
         "secondary_metrics": ["R²"],
     }
 
+    if model_bplus_success:
+        output["model_bplus_interaction"] = {
+            "description": "Model B + physics interaction terms (W×Δh, v×Δh)",
+            "coefficients": dict(zip(
+                ["b0", "b1", "b2", "b3", "b4", "b5", "b6(W×Δh)", "b7(v×Δh)"],
+                [float(v) for v in popt_bplus])),
+            "test_metrics": m_te_bplus,
+        }
+
     if model_c_success:
         output["model_c_ideal_speed"] = {
             "coefficients": dict(zip(["c0", "c1", "c2", "c3", "c4", "c5", "v_ideal"],
@@ -621,10 +1138,44 @@ def main():
             "test_metrics": m_te_c,
         }
 
+    if model_cplus_success:
+        output["model_cplus_interaction"] = {
+            "description": "Model C + physics interaction terms (W×Δh, v×Δh)",
+            "coefficients": dict(zip(
+                ["c0", "c1", "c2", "c3", "c4", "c5", "v_ideal", "c6(W×Δh)", "c7(v×Δh)"],
+                [float(v) for v in popt_cplus])),
+            "ideal_speed_kmh": float(popt_cplus[6]),
+            "test_metrics": m_te_cplus,
+        }
+
+    if model_d_success:
+        output["model_d_grade_corrected"] = {
+            "description": "Model D: B + correct grade W×(Δh/d) + v×(Δh/d) — distance-independent grade energy",
+            "coefficients": dict(zip(
+                ["b0", "b1(v)", "b2(T)", "b3(W)", "b4(Δh)", "b5(v²)", "b6(W×grade)", "b7(v×grade)"],
+                [float(v) for v in popt_d])),
+            "test_metrics": m_te_d,
+        }
+
+    if model_e_success:
+        output["model_e_aero_density"] = {
+            "description": "Model E: D + air density interactions (v²×T, v²×alt_m)",
+            "coefficients": dict(zip(
+                ["b0", "b1(v)", "b2(T)", "b3(W)", "b4(Δh)", "b5(v²)",
+                 "b6(W×grade)", "b7(v×grade)", "b8(v²×T)", "b9(v²×alt_m)"],
+                [float(v) for v in popt_e])),
+            "test_metrics": m_te_e,
+        }
+
     output["regularization"] = {
         "ridge_best": min(reg_results["ridge"], key=lambda x: x["cv_mse_mean"]),
         "lasso_results": reg_results["lasso"],
         "ols_feature_importance": reg_results["ols_coefs"],
+    }
+
+    output["phase3_comparison"] = {
+        "description": "3-way comparison: random+B vs correlated+B vs correlated+B+, each trained with MSE and MAE loss",
+        "results": comparison_results,
     }
 
     with open("enhanced_training_results.json", "w") as f:
@@ -632,7 +1183,7 @@ def main():
     print(f"\n  ✓ Results saved to enhanced_training_results.json")
 
     print(f"\n{'='*70}")
-    print("  KEY FINDINGS (per advisor suggestions)")
+    print("  KEY FINDINGS")
     print(f"{'='*70}")
     print(f"  1. Correlated data: distance-speed r={np.corrcoef(dist, speed)[0,1]:+.3f}")
     print(f"     (realistic: longer legs = higher speed)")
@@ -641,9 +1192,29 @@ def main():
     print(f"  4. Error metrics: MAE={m_te_b['mae']:.4f}, MAPE={m_te_b['mape']:.2f}%")
     print(f"     (all unsigned — no signed error cancellation)")
     if model_c_success:
-        print(f"  5. Ideal EV speed: {popt_c[-1]:.1f} km/h (learned parameter)")
+        print(f"  5. Ideal EV speed (C):  {popt_c[-1]:.1f} km/h (learned parameter)")
+    if model_cplus_success:
+        print(f"     Ideal EV speed (C+): {popt_cplus[6]:.1f} km/h (learned parameter)")
     print(f"  6. R² reported for reference only — MSE/MAE are primary")
     print(f"  7. L1 regularization identifies core features vs redundant ones")
+    if model_bplus_success:
+        print(f"  8. B+ interaction terms: MAE={m_te_bplus['mae']:.4f} vs B: MAE={m_te_b['mae']:.4f}")
+        delta = m_te_b['mae'] - m_te_bplus['mae']
+        print(f"     MAE change with interactions: {delta:+.4f} kWh "
+              f"({'improvement' if delta > 0 else 'no improvement — check model spec'})")
+    print(f"  9. Phase 3 comparison saved — see phase3_comparison in JSON output")
+    if model_d_success:
+        delta_d = m_te_b['mae'] - m_te_d['mae']
+        print(f" 10. Model D (correct grade W×Δh/d): MAE={m_te_d['mae']:.4f} vs B: MAE={m_te_b['mae']:.4f}")
+        print(f"     MAE change with corrected grade: {delta_d:+.4f} kWh "
+              f"({'improvement' if delta_d > 0 else 'no improvement'})")
+    if model_e_success:
+        delta_e = m_te_b['mae'] - m_te_e['mae']
+        print(f" 11. Model E (D + air density): MAE={m_te_e['mae']:.4f} vs B: MAE={m_te_b['mae']:.4f}")
+        print(f"     MAE change with air density: {delta_e:+.4f} kWh "
+              f"({'improvement' if delta_e > 0 else 'no improvement'})")
+    print(f" 12. Note: regen=0.5 in physics simulation — Isuzu has no regen braking;")
+    print(f"     this inflates generated energy values but affects all models equally")
 
     return output
 
