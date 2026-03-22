@@ -96,46 +96,55 @@ def generate_correlated_data(n, seed):
     while len(records) < n and attempts < max_attempts:
         attempts += 1
 
-        # --- Distance: log-normal to have more short legs ---
-        dist = np.random.lognormal(mean=2.5, sigma=0.8)
-        dist = np.clip(dist, 1.0, 80.0)
+        # --- Distance: log-normal, range 1–180 miles (stored internally as km) ---
+        # 1 mile = 1.60934 km → clip to [1.6, 289.7] km
+        MI2KM = 1.60934
+        dist = np.random.lognormal(mean=3.2, sigma=0.9)
+        dist = np.clip(dist, 1.0 * MI2KM, 180.0 * MI2KM)  # 1–180 miles in km
 
-        # --- Speed: correlated with distance ---
-        # Short legs → urban (20-50 km/h), long legs → highway (50-90 km/h)
-        if dist < 10:
+        # --- Speed: correlated with distance (4 tiers, thresholds in miles) ---
+        # <10 mi  (~16 km)  → urban stop-and-go
+        # 10–30 mi (~48 km) → suburban mixed
+        # 30–80 mi (~129 km)→ regional highway
+        # >80 mi            → long-haul highway (trucks rarely exceed 100 km/h)
+        if dist < 10 * MI2KM:
             base_speed = np.random.normal(35, 8)
-        elif dist < 30:
-            base_speed = np.random.normal(50, 12)
+        elif dist < 30 * MI2KM:
+            base_speed = np.random.normal(55, 10)
+        elif dist < 80 * MI2KM:
+            base_speed = np.random.normal(75, 10)
         else:
-            base_speed = np.random.normal(70, 12)
+            base_speed = np.random.normal(88, 6)
 
         # --- Weight: heavier trucks → slightly lower speed ---
         weight_t = np.random.uniform(7.0, 16.0)
         weight_penalty = (weight_t - 7.0) / 9.0 * 5  # up to 5 km/h slower
         speed = base_speed - weight_penalty
-        speed = np.clip(speed, 15.0, 95.0)
+        speed = np.clip(speed, 15.0, 100.0)
 
         # --- Temperature: independent (seasonal) ---
         temp = np.random.uniform(-15.0, 42.0)
 
         # --- Altitude difference: proportional to distance ---
-        # Maximum realistic grade ≈ 6% for truck routes
-        max_alt_diff = dist * 1000 * 0.06  # 6% grade
-        max_alt_diff = min(max_alt_diff, 150.0)
+        # Long-haul routes are typically flatter; cap net elevation at 200 m
+        max_alt_diff = dist * 1000 * 0.04  # 4% average grade
+        max_alt_diff = min(max_alt_diff, 200.0)
         alt_diff = np.random.uniform(-max_alt_diff, max_alt_diff)
 
         alt_m = np.random.uniform(0, 500)
 
-        # --- ENHANCEMENT 3: Validate operational ranges ---
-        # Reject unrealistic combinations:
-        # (a) Very short distance + very high speed is unrealistic
-        if dist < 3.0 and speed > 60.0:
+        # --- Validate operational ranges (thresholds in miles → km) ---
+        # (a) Very short leg + very high speed is unrealistic
+        if dist < 3.0 * MI2KM and speed > 60.0:
             continue
-        # (b) Very long distance at very low speed is unlikely on highways
-        if dist > 50.0 and speed < 25.0:
+        # (b) Long-haul (>50 mi) at very low speed unlikely for full leg
+        if dist > 50.0 * MI2KM and speed < 40.0:
             continue
         # (c) Very heavy truck at very high speed is unrealistic
-        if weight_t > 14.0 and speed > 85.0:
+        if weight_t > 14.0 and speed > 90.0:
+            continue
+        # (d) Extreme long leg (>75 mi) at suburban speed is unrealistic
+        if dist > 75.0 * MI2KM and speed < 60.0:
             continue
 
         cargo_kg = max((weight_t * 1000) - physics.curb_kg, 0)
@@ -1013,7 +1022,7 @@ def main():
                    "b6(W×grade)", "b7(v×grade)", "b8(v²×T)", "b9(v²×alt_m)"]
         print(f"\n  Fitted coefficients:")
         for n, v in zip(names_e, popt_e):
-            print(f"    {n:>16} = {v:>14.6f}")
+            print(f"    {n:>16} = {v:>18.10e}")
 
         y_pred_tr_e = reg_model_e(X_tr_ext, *popt_e)
         y_pred_te_e = reg_model_e(X_te_ext, *popt_e)
@@ -1033,6 +1042,28 @@ def main():
             s = cv_e[key]
             print(f"    {key:>6}: Train {s['train_mean']:.4f}±{s['train_std']:.4f}  "
                   f"Test {s['test_mean']:.4f}±{s['test_std']:.4f}")
+
+        # --- kWh/mile examples using fitted Model E ---
+        print(f"\n  Example predictions (kWh/mile = predicted_kWh / distance_miles):")
+        MI2KM = 1.60934
+        examples = [
+            # (dist_km, speed_kmh, temp_c, weight_t, alt_diff_m, alt_m, label)
+            ( 16.1,  35.0,  20.0,  9.0,   0.0,  50.0, " 10 mi urban,  9t, 20°C"),
+            ( 48.3,  60.0,  20.0, 12.0,  30.0, 100.0, " 30 mi suburban, 12t, 20°C"),
+            (128.7,  80.0,  15.0, 14.0,  50.0, 150.0, " 80 mi highway,  14t, 15°C"),
+            (289.7,  90.0,  10.0, 16.0, 100.0, 200.0, "180 mi highway,  16t, 10°C"),
+            ( 48.3,  60.0, -10.0, 12.0,   0.0,  50.0, " 30 mi suburban, 12t, -10°C (cold)"),
+            ( 48.3,  60.0,  40.0, 12.0,   0.0,  50.0, " 30 mi suburban, 12t,  40°C (hot)"),
+        ]
+        print(f"  {'Scenario':<40} {'dist (mi)':>9} {'pred kWh':>9} {'kWh/mile':>9}")
+        print(f"  {'─'*70}")
+        for dist_km, spd, tmp, wt, adiff, am_ex, lbl in examples:
+            dist_mi = dist_km / MI2KM
+            X_ex = (np.array([dist_km]), np.array([spd]), np.array([tmp]),
+                    np.array([wt]),      np.array([adiff]), np.array([am_ex]))
+            kwh = float(reg_model_e(X_ex, *popt_e)[0])
+            kwh_per_mile = kwh / dist_mi
+            print(f"  {lbl:<40} {dist_mi:>9.1f} {kwh:>9.3f} {kwh_per_mile:>9.4f}")
 
         model_e_success = True
     except RuntimeError as e:
