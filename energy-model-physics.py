@@ -192,8 +192,19 @@ class PhysicsModel:
     R_AIR = 287.05
     P_SEA = 101325
 
-    def __init__(self, Cd=0.7, A=8.0, Cr=0.008, mu_tf=0.90, P_acc=2.0,
-                 curb_kg=7000, regen=0.5):
+    # Isuzu N-Series EV — confirmed/derived from spec sheet
+    # GVWR: 19,500 lbs = 8,845 kg  |  Max payload: ~5,391 kg
+    GVWR_KG      = 8845
+    MAX_PAYLOAD_KG = 5391
+
+    def __init__(self, Cd=0.7, A=7.0, Cr=0.006, mu_tf=0.92, P_acc=10.0,
+                 curb_kg=3454, regen=0.5):
+        # curb_kg=3454: 5-battery (100 kWh), 150" wheelbase — 7,616 lbs (spec sheet)
+        # Cr=0.006:     LRR (Low Rolling Resistance) tires 225/70R-19.5 (spec sheet)
+        # mu_tf=0.92:   ZF CeTrax Lite integrated e-axle (estimated, pending sponsor)
+        # P_acc=10.0:   base accessories ~5 kW + partial ePTO duty ~5 kW (estimated)
+        # A=7.0:        Class 5 frontal area m² (estimated, pending sponsor)
+        # Cd=0.7:       box-truck drag coefficient (estimated, pending sponsor)
         self.Cd = Cd; self.A = A; self.Cr = Cr
         self.mu_tf = mu_tf; self.P_acc = P_acc
         self.curb_kg = curb_kg; self.regen = regen
@@ -290,7 +301,7 @@ def run_demo(route_name: str = "ann_arbor", weight_tonnes: float = 7.0):
     print(f"\n Computing leg-by-leg energy consumption...")
     print()
 
-    physics = PhysicsModel(Cr=0.008)  # using our Cr from sponsor
+    physics = PhysicsModel()  # Isuzu N-Series EV spec parameters
 
     total_reg = 0
     total_phys = 0
@@ -320,8 +331,7 @@ def run_demo(route_name: str = "ann_arbor", weight_tonnes: float = 7.0):
         reg = energy_regression(dist_km, speed_kmh, temp_c, weight_tonnes, alt_diff)
 
         # Model 2: Physics
-        cargo_kg = (weight_tonnes * 1000) - 7000  # assume 7t curb
-        cargo_kg = max(cargo_kg, 0)
+        cargo_kg = max((weight_tonnes * 1000) - physics.curb_kg, 0)  # Isuzu curb 3,454 kg
         phys = physics.compute(dist_km, speed_kmh, temp_c, cargo_kg, alt_diff, avg_alt)
 
         total_reg += reg["energy_kwh"]
@@ -375,13 +385,14 @@ def run_demo(route_name: str = "ann_arbor", weight_tonnes: float = 7.0):
     print("📋 PARAMETERS TO ASK SPONSOR (for Tuesday)")
     print("=" * 70)
     params = [
-        ("🔴 HIGH", "Cd", "Drag coefficient", "0.5-0.8", "0.7"),
-        ("🔴 HIGH", "A", "Frontal area (m²)", "6-10", "8.0"),
-        ("🔴 HIGH", "Curb weight", "Empty vehicle (kg)", "5000-8000", "7000"),
-        ("🟡 MED", "μ_tf", "Drivetrain efficiency", "0.85-0.95", "0.90"),
-        ("🟡 MED", "P_acc", "Accessory power (kW)", "1-5", "2.0"),
-        ("🟡 MED", "Regen eff.", "Regen braking efficiency", "0.3-0.7", "0.5"),
-        ("✅ HAVE", "Cr", "Rolling resistance", "0.006-0.01", "0.008"),
+        ("🔴 HIGH", "Cd", "Drag coefficient", "0.5-0.8", "0.7 (est.)"),
+        ("🔴 HIGH", "A", "Frontal area (m²)", "6-8", "7.0 (est.)"),
+        ("🟡 MED", "μ_tf", "Drivetrain efficiency", "0.90-0.95", "0.92 (est. ZF CeTrax)"),
+        ("🟡 MED", "P_acc", "Accessory power (kW)", "5-17", "10.0 (est. w/ partial ePTO)"),
+        ("🟡 MED", "Regen eff.", "Regen braking efficiency", "0.3-0.7", "0.5 (est.)"),
+        ("✅ SPEC", "Cr", "Rolling resistance", "—", "0.006 (LRR 225/70R-19.5)"),
+        ("✅ SPEC", "Curb weight", "Empty vehicle (kg)", "—", "3454 (5-batt 100kWh 150in)"),
+        ("✅ SPEC", "GVWR", "Max total weight (kg)", "—", "8845 (19,500 lbs)"),
     ]
     print(f"  {'Priority':<10} {'Param':<13} {'Description':<25} {'Range':<12} {'Default'}")
     print(f"  {'─' * 75}")

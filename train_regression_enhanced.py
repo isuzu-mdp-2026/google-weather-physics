@@ -36,8 +36,15 @@ import json
 class PhysicsModel:
     G = 9.81; R_AIR = 287.05; P_SEA = 101325
 
-    def __init__(self, Cd=0.7, A=8.0, Cr=0.008, mu_tf=0.90, P_acc=2.0,
-                 curb_kg=7000, regen=0.5):
+    # Isuzu N-Series EV — GVWR 8,845 kg  |  Max payload ~5,391 kg
+    GVWR_KG = 8845
+
+    def __init__(self, Cd=0.7, A=7.0, Cr=0.006, mu_tf=0.92, P_acc=10.0,
+                 curb_kg=3454, regen=0.5):
+        # curb_kg=3454: 5-battery (100 kWh), 150" wheelbase — 7,616 lbs (spec)
+        # Cr=0.006:     LRR tires 225/70R-19.5 (spec)
+        # mu_tf=0.92:   ZF CeTrax Lite integrated e-axle (estimated)
+        # P_acc=10.0 kW: base accessories ~5 kW + partial ePTO ~5 kW (estimated)
         self.Cd = Cd; self.A = A; self.Cr = Cr
         self.mu_tf = mu_tf; self.P_acc = P_acc
         self.curb_kg = curb_kg; self.regen = regen
@@ -116,9 +123,9 @@ def generate_correlated_data(n, seed):
         else:
             base_speed = np.random.normal(88, 6)
 
-        # --- Weight: heavier trucks → slightly lower speed ---
-        weight_t = np.random.uniform(7.0, 16.0)
-        weight_penalty = (weight_t - 7.0) / 9.0 * 5  # up to 5 km/h slower
+        # --- Weight: Isuzu N-Series EV — curb 3.45t to GVWR 8.85t ---
+        weight_t = np.random.uniform(3.45, 8.85)
+        weight_penalty = (weight_t - 3.45) / 5.4 * 5  # up to 5 km/h slower at GVWR
         speed = base_speed - weight_penalty
         speed = np.clip(speed, 15.0, 100.0)
 
@@ -140,8 +147,8 @@ def generate_correlated_data(n, seed):
         # (b) Long-haul (>50 mi) at very low speed unlikely for full leg
         if dist > 50.0 * MI2KM and speed < 40.0:
             continue
-        # (c) Very heavy truck at very high speed is unrealistic
-        if weight_t > 14.0 and speed > 90.0:
+        # (c) Near-GVWR truck at very high speed is unrealistic
+        if weight_t > 7.5 and speed > 90.0:
             continue
         # (d) Extreme long leg (>75 mi) at suburban speed is unrealistic
         if dist > 75.0 * MI2KM and speed < 60.0:
@@ -408,13 +415,13 @@ def generate_random_data(n, seed):
     dist_arr   = np.random.uniform(1.0,   80.0, n)
     speed_arr  = np.random.uniform(15.0, 100.0, n)
     temp_arr   = np.random.uniform(-15.0,  42.0, n)
-    weight_arr = np.random.uniform(7.0,   16.0, n)
+    weight_arr = np.random.uniform(3.45,   8.85, n)
     alt_arr    = np.random.uniform(-100.0, 100.0, n)
     alt_m_arr  = np.random.uniform(0.0,  500.0, n)
 
     records = []
     for i in range(n):
-        cargo = max((weight_arr[i] * 1000) - 7000, 0)
+        cargo = max((weight_arr[i] * 1000) - 3454, 0)
         r = physics.compute(dist_arr[i], speed_arr[i], temp_arr[i],
                             cargo, alt_arr[i], alt_m_arr[i])
         records.append({
@@ -723,6 +730,93 @@ def cross_validate_enhanced(records, model_func, p0, k=5, bounds=(-np.inf, np.in
             "test_std": float(np.std(vals_te)),
         }
     return summary
+
+
+# =============================================================================
+# Energy Target Validation — Isuzu N-Series EV
+# =============================================================================
+def validate_energy_target(target_min=0.85, target_max=1.30):
+    """
+    Validates that the calibrated physics model produces average kWh/mile
+    within the Isuzu N-Series EV target range of 0.85–1.30 kWh/mile.
+
+    Two checks:
+      1. Parameter sweep across operational conditions (speeds, weights, temps)
+      2. Manufacturer range table — implied kWh/mile from official spec data
+         Anaheim reference (Isuzu actual measurement): 0.91 kWh/mile
+    """
+    MI2KM = 1.60934
+    physics = PhysicsModel()
+
+    print(f"\n{'='*70}")
+    print(f"  ENERGY TARGET VALIDATION — Isuzu N-Series EV")
+    print(f"  Target: {target_min}–{target_max} kWh/mile")
+    print(f"{'='*70}")
+
+    # --- Check 1: Parameter sweep ---
+    speeds_kmh  = [35, 50, 60, 75, 88]
+    weights_t   = [3.45, 5.0, 6.5, 7.5, 8.85]
+    temps_c     = [-10, 0, 10, 20, 35]
+
+    sweep_results = []
+    for spd in speeds_kmh:
+        for wt in weights_t:
+            for tmp in temps_c:
+                cargo_kg = max((wt * 1000) - physics.curb_kg, 0)
+                r = physics.compute(
+                    distance_km=50.0, avg_speed_kmh=spd,
+                    temperature_c=tmp, cargo_kg=cargo_kg,
+                    altitude_diff_m=0.0, altitude_m=100.0,
+                )
+                sweep_results.append(r["energy_per_km"] * MI2KM)
+
+    mean_val = float(np.mean(sweep_results))
+    min_val  = float(np.min(sweep_results))
+    max_val  = float(np.max(sweep_results))
+    sweep_pass = target_min <= mean_val <= target_max
+
+    print(f"\n  1. Parameter sweep ({len(sweep_results)} conditions):")
+    print(f"     Mean:  {mean_val:.3f} kWh/mile  →  {'PASS ✓' if sweep_pass else 'FAIL ✗'}")
+    print(f"     Range: {min_val:.3f} – {max_val:.3f} kWh/mile")
+
+    # --- Check 2: Manufacturer range table ---
+    # Battery (kWh) → official range (min_mi, max_mi) from spec sheet
+    mfr_table = [(60, 41, 80), (100, 68, 130), (140, 95, 180), (180, 122, 235)]
+
+    print(f"\n  2. Manufacturer range table (spec sheet):")
+    print(f"     {'Battery':>8}  {'Range (mi)':>12}  {'Implied kWh/mile':>18}  {'Overlaps target?':>18}")
+    print(f"     {'─'*62}")
+    all_mfr_ok = True
+    for batt, rng_min, rng_max in mfr_table:
+        lo = batt / rng_max   # best-case kWh/mile (longest range)
+        hi = batt / rng_min   # worst-case kWh/mile (shortest range)
+        overlaps = lo < target_max and hi > target_min
+        mark = "YES ✓" if overlaps else "NO ✗"
+        if not overlaps:
+            all_mfr_ok = False
+        print(f"     {batt:>7} kWh  {rng_min:>4}–{rng_max:<4} mi  "
+              f"  {lo:.2f} – {hi:.2f} kWh/mi    {mark}")
+
+    # --- Check 3: Anaheim reference ---
+    anaheim_ref = 0.91
+    anaheim_ok  = target_min <= anaheim_ref <= target_max
+    print(f"\n  3. Anaheim reference (Isuzu actual measurement):")
+    print(f"     0.91 kWh/mile  →  {'IN RANGE ✓' if anaheim_ok else 'OUT OF RANGE ✗'}")
+
+    # --- Summary ---
+    all_pass = sweep_pass and all_mfr_ok and anaheim_ok
+    print(f"\n  {'─'*66}")
+    print(f"  Overall: {'ALL CHECKS PASS ✓' if all_pass else 'SOME CHECKS FAILED — review P_acc or other params'}")
+
+    return {
+        "sweep_mean_kwh_per_mile": mean_val,
+        "sweep_min": min_val,
+        "sweep_max": max_val,
+        "sweep_pass": sweep_pass,
+        "mfr_table_all_overlap": all_mfr_ok,
+        "anaheim_ref_in_range": anaheim_ok,
+        "all_pass": all_pass,
+    }
 
 
 # =============================================================================
@@ -1044,26 +1138,35 @@ def main():
                   f"Test {s['test_mean']:.4f}±{s['test_std']:.4f}")
 
         # --- kWh/mile examples using fitted Model E ---
-        print(f"\n  Example predictions (kWh/mile = predicted_kWh / distance_miles):")
+        # Isuzu N-Series EV: curb 3.45t, GVWR 8.85t, target 0.85–1.3 kWh/mile
+        TARGET_MIN, TARGET_MAX = 0.85, 1.30
+        print(f"\n  Example predictions — Isuzu N-Series EV (target: {TARGET_MIN}–{TARGET_MAX} kWh/mile)")
         MI2KM = 1.60934
         examples = [
             # (dist_km, speed_kmh, temp_c, weight_t, alt_diff_m, alt_m, label)
-            ( 16.1,  35.0,  20.0,  9.0,   0.0,  50.0, " 10 mi urban,  9t, 20°C"),
-            ( 48.3,  60.0,  20.0, 12.0,  30.0, 100.0, " 30 mi suburban, 12t, 20°C"),
-            (128.7,  80.0,  15.0, 14.0,  50.0, 150.0, " 80 mi highway,  14t, 15°C"),
-            (289.7,  90.0,  10.0, 16.0, 100.0, 200.0, "180 mi highway,  16t, 10°C"),
-            ( 48.3,  60.0, -10.0, 12.0,   0.0,  50.0, " 30 mi suburban, 12t, -10°C (cold)"),
-            ( 48.3,  60.0,  40.0, 12.0,   0.0,  50.0, " 30 mi suburban, 12t,  40°C (hot)"),
+            ( 16.1,  35.0,  20.0,  4.5,   0.0,  50.0, " 10 mi urban,  4.5t (near empty)"),
+            ( 48.3,  60.0,  20.0,  6.5,  30.0, 100.0, " 30 mi suburban, 6.5t (half load)"),
+            (128.7,  80.0,  15.0,  7.5,  50.0, 150.0, " 80 mi highway,  7.5t (heavy load)"),
+            (209.2,  88.0,  10.0,  8.85, 80.0, 200.0, "130 mi highway,  8.85t (GVWR)"),
+            ( 48.3,  60.0, -10.0,  6.5,   0.0,  50.0, " 30 mi suburban, 6.5t, -10°C (cold)"),
+            ( 48.3,  60.0,  40.0,  6.5,   0.0,  50.0, " 30 mi suburban, 6.5t,  40°C (hot)"),
         ]
-        print(f"  {'Scenario':<40} {'dist (mi)':>9} {'pred kWh':>9} {'kWh/mile':>9}")
-        print(f"  {'─'*70}")
+        print(f"  {'Scenario':<42} {'dist (mi)':>9} {'pred kWh':>9} {'kWh/mile':>9} {'OK?':>5}")
+        print(f"  {'─'*78}")
+        ex_kwh_per_mile = []
         for dist_km, spd, tmp, wt, adiff, am_ex, lbl in examples:
             dist_mi = dist_km / MI2KM
             X_ex = (np.array([dist_km]), np.array([spd]), np.array([tmp]),
                     np.array([wt]),      np.array([adiff]), np.array([am_ex]))
             kwh = float(reg_model_e(X_ex, *popt_e)[0])
             kwh_per_mile = kwh / dist_mi
-            print(f"  {lbl:<40} {dist_mi:>9.1f} {kwh:>9.3f} {kwh_per_mile:>9.4f}")
+            ex_kwh_per_mile.append(kwh_per_mile)
+            ok = "✓" if TARGET_MIN <= kwh_per_mile <= TARGET_MAX else "—"
+            print(f"  {lbl:<42} {dist_mi:>9.1f} {kwh:>9.3f} {kwh_per_mile:>9.4f} {ok:>5}")
+        print(f"  {'─'*78}")
+        print(f"  Mean kWh/mile: {np.mean(ex_kwh_per_mile):.4f}  "
+              f"(target {TARGET_MIN}–{TARGET_MAX}: "
+              f"{'PASS' if TARGET_MIN <= np.mean(ex_kwh_per_mile) <= TARGET_MAX else 'FAIL'})")
 
         model_e_success = True
     except RuntimeError as e:
@@ -1207,6 +1310,17 @@ def main():
     output["phase3_comparison"] = {
         "description": "3-way comparison: random+B vs correlated+B vs correlated+B+, each trained with MSE and MAE loss",
         "results": comparison_results,
+    }
+
+    # =====================================================================
+    # PART 10: Energy Target Validation
+    # =====================================================================
+    validation = validate_energy_target(target_min=0.85, target_max=1.30)
+    output["energy_target_validation"] = {
+        "target_min_kwh_per_mile": 0.85,
+        "target_max_kwh_per_mile": 1.30,
+        "vehicle": "Isuzu N-Series EV (Class 5, GVWR 8845 kg)",
+        **validation,
     }
 
     with open("enhanced_training_results.json", "w") as f:
