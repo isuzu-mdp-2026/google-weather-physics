@@ -21,7 +21,15 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 # =============================================================================
 # CONFIG
 # =============================================================================
-API_KEY = "AIzaSyAn9N5_y-XGq7PsUksRPCX9T0drIRxforY"
+import os
+
+# API key is read from the environment only. Never hard-code or print it.
+#   export GOOGLE_MAPS_API_KEY="..."
+API_KEY = os.environ.get("GOOGLE_MAPS_API_KEY", "")
+if not API_KEY:
+    raise SystemExit(
+        "GOOGLE_MAPS_API_KEY is not set. Export it before running this script."
+    )
 
 # Test routes — pick one
 TEST_ROUTES = {

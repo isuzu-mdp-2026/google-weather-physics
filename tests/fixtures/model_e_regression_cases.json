@@ -1,0 +1,44 @@
+[
+  {
+    "name": "half_load_suburban_flat",
+    "inputs": [48.3, 60.0, 20.0, 6.5, 0.0, 100.0],
+    "expected_kwh": 25.63807651056426,
+    "in_domain": true
+  },
+  {
+    "name": "short_flat",
+    "inputs": [5.0, 60.0, 20.0, 6.5, 0.0, 100.0],
+    "expected_kwh": 2.6540451874290127,
+    "in_domain": true
+  },
+  {
+    "name": "short_downhill_negative_known_issue",
+    "inputs": [5.0, 60.0, 20.0, 6.5, -200.0, 100.0],
+    "expected_kwh": -0.9989776266586438,
+    "in_domain": true
+  },
+  {
+    "name": "short_uphill",
+    "inputs": [5.0, 60.0, 20.0, 6.5, 200.0, 100.0],
+    "expected_kwh": 6.307068001516669,
+    "in_domain": true
+  },
+  {
+    "name": "low_speed_known_issue",
+    "inputs": [48.3, 15.0, 20.0, 6.5, 0.0, 100.0],
+    "expected_kwh": 27.47633441509879,
+    "in_domain": true
+  },
+  {
+    "name": "full_load_flat",
+    "inputs": [48.3, 60.0, 20.0, 8.85, 0.0, 100.0],
+    "expected_kwh": 27.70115060348211,
+    "in_domain": true
+  },
+  {
+    "name": "domain_boundary",
+    "inputs": [1.60934, 100.0, 42.0, 3.45, 0.0, 500.0],
+    "expected_kwh": 1.2412810428661079,
+    "in_domain": true
+  }
+]

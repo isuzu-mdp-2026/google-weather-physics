@@ -2,6 +2,13 @@
 
 **Isuzu BEV Fleet Routing Project - Baseline Comparison System**
 
+The repository also includes an Eco/Normal/Aggressive route-energy pipeline
+that combines historical driver traces, Google Routes traffic intervals,
+Model F, and an optional shared small-data correction. See
+[`docs/energy/driver_google_route_prediction.md`](docs/energy/driver_google_route_prediction.md)
+for the history schema, training command, and
+`POST /api/energy/predict-driver-route` request.
+
 This toolkit provides a baseline route optimization system to compare against more advanced routing approaches (energy-aware, constraint-based, ML-enhanced) that you'll develop for the Isuzu project.
 
 ## What This Does
@@ -293,3 +300,73 @@ These limitations are intentional - this is a **baseline**. Your project extends
 
 ###energy-model-physics.py
 python energy-model-physics.py anaheim 7.0
+
+---
+
+## Energy Model — Phase 0 (branch `google_maps`)
+
+Energy-side deliverables live under [docs/energy/](docs/energy/README.md):
+Model E assumptions, traffic-effects research, a reproducible Model E
+sensitivity analysis (`analysis/model_e_sensitivity.py`) and a traffic-data
+availability assessment with a Google Routes API probe
+(`analysis/traffic_data_probe.py`). The reusable predictor is
+`energy_model.predict_model_e`; all numbers trace to
+`enhanced_training_results.json`.
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python train_regression_enhanced.py      # regenerate results JSON (deterministic)
+.venv/bin/python analysis/model_e_sensitivity.py   # regenerate sensitivity report
+.venv/bin/python -m pytest -q
+```
+
+### Driver-aware Model F (experimental energy pipeline)
+
+Model F adds no-regeneration, 1-second driving-cycle physics, one shared
+propulsion-efficiency calibration coefficient, independent HVAC loads, route-grouped
+validation, and miles/mph public prediction interfaces. It is additive and
+does not replace the route optimizer's current model.
+
+```bash
+.venv/bin/python train_driver_model.py              # 800 routes / 19,200 HVAC scenarios
+```
+
+The fitted artifact is `model_f_results.json`; the public entry points are
+`energy_model.predict_driver_profile` and `energy_model.predict_from_trace`.
+See [Model F documentation](docs/energy/model_f_driver_model.md) for inputs,
+assumptions, and interpretation.
+
+### Model E-Driver comparison experiment
+
+`train_model_e_driver.py` tests the alternative route-level linear approach:
+replace average-speed squared with the exact distance-weighted
+`sum(v^3 dt) / sum(v dt)`, split uphill/downhill, add positive acceleration
+work, and add auxiliaries directly. It uses the same route groups and physics
+labels as Model F.
+
+```bash
+.venv/bin/python train_model_e_driver.py
+```
+
+The full result is in
+[the E-Driver/F comparison](docs/energy/model_e_driver_comparison.md). E-Driver
+substantially improves the average-speed baseline but does not replace Model F.
+
+### Three profile-specific linear tables
+
+`train_model_e_profile.py` fits partial-pooled Eco, Normal, and Aggressive
+coefficient tables from the same 4,800 unique synthetic propulsion traces. It
+also trains a fixed `13 -> 8 tanh -> 1` neural network as a benchmark only.
+
+```bash
+.venv/bin/python train_model_e_profile.py
+```
+
+The Google route endpoint keeps Model F as its default. To use the new tables,
+set `DRIVER_PROFILE_LINEAR_PATH` to `model_e_profile_results.json` and send
+`"energy_model": "profile_linear"`. See
+[Model E-Profile](docs/energy/model_e_profile.md) for the equation, current
+coefficients, held-out results, and interpretation.
+
+`energy-model-physics.py` now reads `GOOGLE_MAPS_API_KEY` from the environment;
+it no longer contains a key.

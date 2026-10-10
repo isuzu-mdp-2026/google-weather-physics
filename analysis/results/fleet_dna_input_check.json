@@ -1,0 +1,134 @@
+{
+  "method": "Fleet DNA Class 5 vehicle-day summaries versus Model E synthetic route segments; descriptive only",
+  "units_note": "Fleet DNA speeds/distances converted from mph/miles to km/h/km; stop and acceleration rates remain per mile",
+  "trucks": {
+    "source_url": "https://www.nlr.gov/media/docs/libraries/transportation/csv/data_for_fleet_dna_delivery_trucks.csv",
+    "source_sha256": "9837934c8581d2e1bd3d506482636e1004cb164f22e9450355d381c290e6e6ce",
+    "all_vehicle_days": 553,
+    "class5_vehicle_days": 244,
+    "class5_vehicles": 10,
+    "class5_fuel_ids": {
+      "1": 244
+    },
+    "class5_metrics": {
+      "total_average_speed_kmh": {
+        "n": 244,
+        "p10": 10.464,
+        "p50": 30.445,
+        "p90": 46.292
+      },
+      "driving_average_speed_kmh": {
+        "n": 244,
+        "p10": 33.206,
+        "p50": 54.292,
+        "p90": 61.989
+      },
+      "recorded_distance_km_per_vehicle_day": {
+        "n": 244,
+        "p10": 16.956,
+        "p50": 62.889,
+        "p90": 93.418
+      },
+      "stops_per_mile": {
+        "n": 244,
+        "p10": 0.444,
+        "p50": 0.795,
+        "p90": 1.525
+      },
+      "acceleration_events_per_mile": {
+        "n": 244,
+        "p10": 4.433,
+        "p50": 5.288,
+        "p90": 8.836
+      },
+      "percent_zero_speed": {
+        "n": 244,
+        "p10": 18.269,
+        "p50": 38.235,
+        "p90": 79.376
+      },
+      "collected_vs_real_time_ratio": {
+        "n": 244,
+        "p10": 0.069,
+        "p50": 0.144,
+        "p90": 0.484
+      }
+    },
+    "class5_share_total_speed_below_15_kmh": 0.1721,
+    "class5_share_total_speed_below_25_kmh": 0.4057
+  },
+  "vans": {
+    "source_url": "https://www.nlr.gov/media/docs/libraries/transportation/csv/data_for_fleet_dna_delivery_vans.csv",
+    "source_sha256": "0bc962dbb36caaf09cfb31cc34985fb56f2b633771101f0615dc9724b408dda6",
+    "all_vehicle_days": 974,
+    "class5_vehicle_days": 238,
+    "class5_vehicles": 18,
+    "class5_fuel_ids": {
+      "1": 238
+    },
+    "class5_metrics": {
+      "total_average_speed_kmh": {
+        "n": 238,
+        "p10": 11.632,
+        "p50": 16.465,
+        "p90": 25.773
+      },
+      "driving_average_speed_kmh": {
+        "n": 238,
+        "p10": 27.068,
+        "p50": 34.185,
+        "p90": 49.142
+      },
+      "recorded_distance_km_per_vehicle_day": {
+        "n": 238,
+        "p10": 54.337,
+        "p50": 74.946,
+        "p90": 127.132
+      },
+      "stops_per_mile": {
+        "n": 238,
+        "p10": 1.014,
+        "p50": 2.689,
+        "p90": 4.493
+      },
+      "acceleration_events_per_mile": {
+        "n": 238,
+        "p10": 5.453,
+        "p50": 8.992,
+        "p90": 12.188
+      },
+      "percent_zero_speed": {
+        "n": 238,
+        "p10": 36.523,
+        "p50": 45.973,
+        "p90": 69.679
+      },
+      "collected_vs_real_time_ratio": {
+        "n": 238,
+        "p10": 0.261,
+        "p50": 0.447,
+        "p90": 0.801
+      }
+    },
+    "class5_share_total_speed_below_15_kmh": 0.2857,
+    "class5_share_total_speed_below_25_kmh": 0.8866
+  },
+  "synthetic": {
+    "seed": 42,
+    "requested_n": 10000,
+    "generated_n": 10000,
+    "distance_km_per_segment": {
+      "n": 10000,
+      "p10": 7.764,
+      "p50": 24.048,
+      "p90": 74.974
+    },
+    "avg_speed_kmh_per_segment": {
+      "n": 10000,
+      "p10": 28.154,
+      "p50": 49.799,
+      "p90": 76.253
+    },
+    "share_speed_below_25_kmh": 0.0596
+  }
+}

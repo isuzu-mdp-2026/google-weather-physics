@@ -1,0 +1,1067 @@
+{
+  "model_version": "model_e_driver_v1",
+  "status": "comparison_candidate",
+  "generated_at": "2026-09-29T04:25:43.311573+00:00",
+  "public_units": {
+    "distance": "miles",
+    "speed": "mph",
+    "temperature": "degF",
+    "weight": "lb",
+    "elevation": "ft",
+    "energy": "kWh",
+    "energy_rate": "kWh/mile"
+  },
+  "formula": {
+    "target": "physics_propulsion_kwh",
+    "raw_propulsion": "sum(coefficient[name] * feature[name])",
+    "propulsion": "max(0, raw_propulsion)",
+    "total": "propulsion + (base_aux_kw + epto_kw + hvac_kw) * duration_hours",
+    "aerodynamic_speed_squared": "sum(v_mph^3 * dt) / sum(v_mph * dt)",
+    "temperature_reference_f": 68.0
+  },
+  "feature_names": [
+    "distance_miles",
+    "average_speed_mph_distance_miles",
+    "temperature_delta_f_distance_miles",
+    "weight_klb_distance_miles",
+    "aero_speed_squared_mph2_distance_miles",
+    "aero_speed_squared_temperature_delta_distance",
+    "aero_speed_squared_altitude_kft_distance",
+    "weight_klb_elevation_gain_kft",
+    "weight_klb_elevation_loss_kft",
+    "positive_acceleration_work_kwh"
+  ],
+  "coefficients": {
+    "distance_miles": 0.040558742389506984,
+    "average_speed_mph_distance_miles": -0.001839055715610928,
+    "temperature_delta_f_distance_miles": 5.710430277044676e-05,
+    "weight_klb_distance_miles": 0.012014045996662021,
+    "aero_speed_squared_mph2_distance_miles": 0.00030582047524787257,
+    "aero_speed_squared_temperature_delta_distance": -5.993891878298203e-07,
+    "aero_speed_squared_altitude_kft_distance": -6.446732686496272e-06,
+    "weight_klb_elevation_gain_kft": 0.34722922121023797,
+    "weight_klb_elevation_loss_kft": -0.2884390203987579,
+    "positive_acceleration_work_kwh": 0.8170952529622802
+  },
+  "scaled_coefficients": {
+    "distance_miles": 1.7478021839267723,
+    "average_speed_mph_distance_miles": -3.4656124626875617,
+    "temperature_delta_f_distance_miles": 0.10453550886764863,
+    "weight_klb_distance_miles": 7.617157941735395,
+    "aero_speed_squared_mph2_distance_miles": 28.394843522949323,
+    "aero_speed_squared_temperature_delta_distance": -2.0851085597087,
+    "aero_speed_squared_altitude_kft_distance": -0.5752086720287063,
+    "weight_klb_elevation_gain_kft": 5.985492566878347,
+    "weight_klb_elevation_loss_kft": -5.137257651117505,
+    "positive_acceleration_work_kwh": 1.2586918872713335
+  },
+  "feature_scales": {
+    "distance_miles": 43.09310597310209,
+    "average_speed_mph_distance_miles": 1884.4521312048978,
+    "temperature_delta_f_distance_miles": 1830.606518179029,
+    "weight_klb_distance_miles": 634.0210403599041,
+    "aero_speed_squared_mph2_distance_miles": 92848.07859884082,
+    "aero_speed_squared_temperature_delta_distance": 3478722.3427538835,
+    "aero_speed_squared_altitude_kft_distance": 89224.83682836333,
+    "weight_klb_elevation_gain_kft": 17.23787112736774,
+    "weight_klb_elevation_loss_kft": 17.810550195377196,
+    "positive_acceleration_work_kwh": 1.5404469463114587
+  },
+  "coefficient_units": {
+    "distance_miles": "kWh/mile",
+    "average_speed_mph_distance_miles": "kWh/(mph*mile)",
+    "temperature_delta_f_distance_miles": "kWh/(degF*mile)",
+    "weight_klb_distance_miles": "kWh/(1000 lb*mile)",
+    "aero_speed_squared_mph2_distance_miles": "kWh/(mph^2*mile)",
+    "aero_speed_squared_temperature_delta_distance": "kWh/(mph^2*degF*mile)",
+    "aero_speed_squared_altitude_kft_distance": "kWh/(mph^2*1000 ft*mile)",
+    "weight_klb_elevation_gain_kft": "kWh/(1000 lb*1000 ft)",
+    "weight_klb_elevation_loss_kft": "kWh/(1000 lb*1000 ft)",
+    "positive_acceleration_work_kwh": "kWh_battery/kWh_mechanical"
+  },
+  "ridge_alpha": 1.0,
+  "ridge": {
+    "fit_intercept": false,
+    "positive_constraints": false,
+    "feature_scaler": "StandardScaler(with_mean=False)",
+    "reason_unconstrained": "temperature, altitude, and downhill terms can legitimately have negative signs"
+  },
+  "vehicle_config": {
+    "drag_coefficient": 0.7,
+    "frontal_area_m2": 7.0,
+    "rolling_resistance": 0.006,
+    "drivetrain_efficiency": 0.92,
+    "base_aux_kw": 5.0,
+    "epto_kw": 5.0,
+    "regen_efficiency": 0.0
+  },
+  "regen_efficiency": 0.0,
+  "hvac_modes": {
+    "off": 0.0,
+    "eco": 2.0,
+    "normal": 4.0,
+    "max": 6.0
+  },
+  "plausibility_band_kwh_per_mile": [
+    0.85,
+    1.3
+  ],
+  "training_domain": {
+    "distance_miles": [
+      1.027558283928611,
+      179.6302861580597
+    ],
+    "average_speed_mph": [
+      7.260908830893902,
+      61.54809032196766
+    ],
+    "aerodynamic_speed_squared_mph2": [
+      66.04707830756566,
+      3808.121563935347
+    ],
+    "temperature_f": [
+      5.104418938964687,
+      107.96084261054594
+    ],
+    "gross_weight_lb": [
+      7623.565318387906,
+      19499.859137832063
+    ],
+    "baseline_altitude_ft": [
+      0.1892118143238389,
+      1639.5285612601506
+    ]
+  },
+  "data_generation": {
+    "seed": 20260928,
+    "dt_seconds": 1.0,
+    "n_routes": 800,
+    "realizations_per_profile": 2,
+    "unique_propulsion_rows": 4800,
+    "hvac_rows_used_for_propulsion_fit": 0,
+    "split_seed": 314159,
+    "split_route_counts": {
+      "train": 560,
+      "validation": 120,
+      "test": 120
+    },
+    "comparison_csv": "analysis/results/model_e_driver_vs_f_test.csv"
+  },
+  "cross_validation": {
+    "method": "5-fold GroupKFold(route_id), fold-local scaling, one-standard-error rule",
+    "alpha_results": [
+      {
+        "alpha": 1e-06,
+        "mse_mean": 1.0384868956569295,
+        "mse_std": 0.35776617612952727,
+        "mae_mean": 0.5513156118524701,
+        "mae_std": 0.07752602186322285
+      },
+      {
+        "alpha": 3.162277660168379e-06,
+        "mse_mean": 1.0384868968274579,
+        "mse_std": 0.3577663198468156,
+        "mae_mean": 0.5513155560320331,
+        "mae_std": 0.07752604240465974
+      },
+      {
+        "alpha": 1e-05,
+        "mse_mean": 1.0384869005322421,
+        "mse_std": 0.35776677432126813,
+        "mae_mean": 0.5513153795127345,
+        "mae_std": 0.07752610736268399
+      },
+      {
+        "alpha": 3.1622776601683795e-05,
+        "mse_mean": 1.038486912280329,
+        "mse_std": 0.35776821150057525,
+        "mae_mean": 0.5513148213139254,
+        "mae_std": 0.0775263127809784
+      },
+      {
+        "alpha": 0.0001,
+        "mse_mean": 1.0384869497563378,
+        "mse_std": 0.3577727563094457,
+        "mae_mean": 0.5513130561765622,
+        "mae_std": 0.07752696240048777
+      },
+      {
+        "alpha": 0.00031622776601683794,
+        "mse_mean": 1.038487071518303,
+        "mse_std": 0.3577871287455479,
+        "mae_mean": 0.5513074747446747,
+        "mae_std": 0.0775290169759647
+      },
+      {
+        "alpha": 0.001,
+        "mse_mean": 1.038487489072395,
+        "mse_std": 0.3578325832592331,
+        "mae_mean": 0.5512898289318634,
+        "mae_std": 0.07753551709380498
+      },
+      {
+        "alpha": 0.0031622776601683794,
+        "mse_mean": 1.0384891341022588,
+        "mse_std": 0.35797637168755425,
+        "mae_mean": 0.5512340701844035,
+        "mae_std": 0.07755610199191515
+      },
+      {
+        "alpha": 0.01,
+        "mse_mean": 1.038497567045042,
+        "mse_std": 0.3584315517650654,
+        "mae_mean": 0.5510593886993715,
+        "mae_std": 0.07762267375733091
+      },
+      {
+        "alpha": 0.03162277660168379,
+        "mse_mean": 1.0385560689809465,
+        "mse_std": 0.3598756070870497,
+        "mae_mean": 0.5505322236124945,
+        "mae_std": 0.07783004272549793
+      },
+      {
+        "alpha": 0.1,
+        "mse_mean": 1.0390449509508028,
+        "mse_std": 0.36448375573024455,
+        "mae_mean": 0.5490732645062708,
+        "mae_std": 0.0784642287344563
+      },
+      {
+        "alpha": 0.31622776601683794,
+        "mse_mean": 1.0432209885925139,
+        "mse_std": 0.37934259106184776,
+        "mae_mean": 0.5461030148745196,
+        "mae_std": 0.08025057913079647
+      },
+      {
+        "alpha": 1.0,
+        "mse_mean": 1.0734246149408486,
+        "mse_std": 0.42668075450759374,
+        "mae_mean": 0.5493910069177171,
+        "mae_std": 0.08689206989575456
+      },
+      {
+        "alpha": 3.1622776601683795,
+        "mse_mean": 1.214708032235558,
+        "mse_std": 0.55904206251047,
+        "mae_mean": 0.5929552877757914,
+        "mae_std": 0.09928558030460308
+      },
+      {
+        "alpha": 10.0,
+        "mse_mean": 1.5730328382615213,
+        "mse_std": 0.8520256575070724,
+        "mae_mean": 0.6766479896606598,
+        "mae_std": 0.11878356272552297
+      },
+      {
+        "alpha": 31.622776601683793,
+        "mse_mean": 2.371830808985754,
+        "mse_std": 1.495428239033368,
+        "mae_mean": 0.7933034274374714,
+        "mae_std": 0.15176594369942623
+      },
+      {
+        "alpha": 100.0,
+        "mse_mean": 5.206902494017742,
+        "mse_std": 3.3309781982700257,
+        "mae_mean": 1.1357806976647014,
+        "mae_std": 0.2162529320874602
+      },
+      {
+        "alpha": 316.22776601683796,
+        "mse_mean": 15.10641421300385,
+        "mse_std": 8.322757077511016,
+        "mae_mean": 1.9516760962339081,
+        "mae_std": 0.38873246825639046
+      },
+      {
+        "alpha": 1000.0,
+        "mse_mean": 38.78315113913568,
+        "mse_std": 18.12375667868443,
+        "mae_mean": 3.2023977291878913,
+        "mae_std": 0.7103406789129022
+      }
+    ]
+  },
+  "validation_metrics": {
+    "overall": {
+      "n": 720,
+      "mean_true": 38.08486809788986,
+      "mae": 0.6002753293302399,
+      "rmse": 1.525394249779357,
+      "mape": 1.4903040253185598,
+      "median_percentage_error": 1.1871771609867257,
+      "p90_absolute_error": 1.1534847734658755,
+      "mean_signed_error": 0.08502080732750236,
+      "r2": 0.9990841021202075,
+      "negative_predictions": 0
+    },
+    "route_class": {
+      "highway": {
+        "n": 168,
+        "mean_true": 106.31614598662487,
+        "mae": 1.7119515720194902,
+        "rmse": 3.0783033901550474,
+        "mape": 1.2417178370017827,
+        "median_percentage_error": 0.986497823122771,
+        "p90_absolute_error": 4.9218244048342275,
+        "mean_signed_error": 0.3961496677959358,
+        "r2": 0.9978171993488392,
+        "negative_predictions": 0
+      },
+      "suburban": {
+        "n": 228,
+        "mean_true": 25.60289931270332,
+        "mae": 0.3973424389194475,
+        "rmse": 0.5378000343229975,
+        "mape": 1.658337932367465,
+        "median_percentage_error": 1.336842787796836,
+        "p90_absolute_error": 0.8988920694154432,
+        "mean_signed_error": 0.09012884801800695,
+        "r2": 0.9983543222042853,
+        "negative_predictions": 0
+      },
+      "urban": {
+        "n": 324,
+        "mean_true": 11.489294634047411,
+        "mae": 0.16665523748414882,
+        "rmse": 0.23181919106926796,
+        "mape": 1.500954484670622,
+        "median_percentage_error": 1.1676131531451759,
+        "p90_absolute_error": 0.4449542288742675,
+        "mean_signed_error": -0.07989981562352186,
+        "r2": 0.9986543904233574,
+        "negative_predictions": 0
+      }
+    },
+    "driver_profile": {
+      "aggressive": {
+        "n": 240,
+        "mean_true": 38.72799293377165,
+        "mae": 0.6323378731333384,
+        "rmse": 1.5647727949836436,
+        "mape": 1.586144844336905,
+        "median_percentage_error": 1.3337992331379906,
+        "p90_absolute_error": 1.271016851925445,
+        "mean_signed_error": -0.017093116727015484,
+        "r2": 0.9990906317580072,
+        "negative_predictions": 0
+      },
+      "eco": {
+        "n": 240,
+        "mean_true": 37.0660885892625,
+        "mae": 0.538894598830561,
+        "rmse": 1.3040860674318366,
+        "mape": 1.4486449746513246,
+        "median_percentage_error": 1.0872445159826745,
+        "p90_absolute_error": 1.0042721823447425,
+        "mean_signed_error": 0.15904740216610783,
+        "r2": 0.9992571019594575,
+        "negative_predictions": 0
+      },
+      "normal": {
+        "n": 240,
+        "mean_true": 38.46052277063541,
+        "mae": 0.6295935160268198,
+        "rmse": 1.6826551876688889,
+        "mape": 1.4361222569674497,
+        "median_percentage_error": 1.0652252120926056,
+        "p90_absolute_error": 1.2270172948083,
+        "mean_signed_error": 0.11310813654341478,
+        "r2": 0.9989267668601,
+        "negative_predictions": 0
+      }
+    },
+    "hvac_mode": {
+      "off": {
+        "n": 720,
+        "mean_true": 38.08486809788986,
+        "mae": 0.6002753293302399,
+        "rmse": 1.525394249779357,
+        "mape": 1.4903040253185598,
+        "median_percentage_error": 1.1871771609867257,
+        "p90_absolute_error": 1.1534847734658755,
+        "mean_signed_error": 0.08502080732750236,
+        "r2": 0.9990841021202075,
+        "negative_predictions": 0
+      },
+      "eco": {
+        "n": 720,
+        "mean_true": 40.79470885517682,
+        "mae": 0.6002753293302396,
+        "rmse": 1.5253942497793571,
+        "mape": 1.3555360798615612,
+        "median_percentage_error": 1.0701265587587758,
+        "p90_absolute_error": 1.1534847734658826,
+        "mean_signed_error": 0.08502080732750271,
+        "r2": 0.9991485686534848,
+        "negative_predictions": 0
+      },
+      "normal": {
+        "n": 720,
+        "mean_true": 43.50454961246378,
+        "mae": 0.6002753293302395,
+        "rmse": 1.525394249779356,
+        "mape": 1.2459365840522592,
+        "median_percentage_error": 0.984510907678372,
+        "p90_absolute_error": 1.1534847734658762,
+        "mean_signed_error": 0.08502080732750268,
+        "r2": 0.9992074527840945,
+        "negative_predictions": 0
+      },
+      "max": {
+        "n": 720,
+        "mean_true": 46.214390369750745,
+        "mae": 0.6002753293302395,
+        "rmse": 1.5253942497793582,
+        "mape": 1.1545915801356037,
+        "median_percentage_error": 0.9084370729381136,
+        "p90_absolute_error": 1.1534847734658762,
+        "mean_signed_error": 0.08502080732750268,
+        "r2": 0.9992612346461406,
+        "negative_predictions": 0
+      }
+    }
+  },
+  "train_plus_validation_metrics": {
+    "overall": {
+      "n": 4080,
+      "mean_true": 37.872227070772794,
+      "mae": 0.5835593998353468,
+      "rmse": 1.042447284698734,
+      "mape": 1.7286547763689286,
+      "median_percentage_error": 1.4108190692558924,
+      "p90_absolute_error": 1.3842947530335075,
+      "mean_signed_error": -0.00933956303557669,
+      "r2": 0.9994210556873847,
+      "negative_predictions": 0
+    },
+    "route_class": {
+      "highway": {
+        "n": 1002,
+        "mean_true": 93.52654410645418,
+        "mae": 1.3174569674056116,
+        "rmse": 1.8982468668032608,
+        "mape": 1.540473953774835,
+        "median_percentage_error": 1.2360112004387638,
+        "p90_absolute_error": 3.140633886007541,
+        "mean_signed_error": 0.0849348718017639,
+        "r2": 0.9987541162142566,
+        "negative_predictions": 0
+      },
+      "suburban": {
+        "n": 1470,
+        "mean_true": 29.01289949169251,
+        "mae": 0.5175529457102588,
+        "rmse": 0.6918397777665432,
+        "mape": 1.931722644990498,
+        "median_percentage_error": 1.6333400662598092,
+        "p90_absolute_error": 1.1825102561305763,
+        "mean_signed_error": 0.00700825477141988,
+        "r2": 0.9979427755673087,
+        "negative_predictions": 0
+      },
+      "urban": {
+        "n": 1608,
+        "mean_true": 11.291123757026064,
+        "mae": 0.18658435310554197,
+        "rmse": 0.2726882415487753,
+        "mape": 1.6602763045813502,
+        "median_percentage_error": 1.3896384513034463,
+        "p90_absolute_error": 0.47519735971720445,
+        "mean_signed_error": -0.08303003311225593,
+        "r2": 0.9981072815572479,
+        "negative_predictions": 0
+      }
+    },
+    "driver_profile": {
+      "aggressive": {
+        "n": 1360,
+        "mean_true": 38.62891704765478,
+        "mae": 0.6250979377670948,
+        "rmse": 1.1105831322283122,
+        "mape": 1.8446786764692922,
+        "median_percentage_error": 1.554259326083132,
+        "p90_absolute_error": 1.4649806878227696,
+        "mean_signed_error": -0.14068421599660857,
+        "r2": 0.9993829400969902,
+        "negative_predictions": 0
+      },
+      "eco": {
+        "n": 1360,
+        "mean_true": 36.74257330422856,
+        "mae": 0.5365596965771499,
+        "rmse": 0.9247877668883748,
+        "mape": 1.6557940976432393,
+        "median_percentage_error": 1.3025496698870982,
+        "p90_absolute_error": 1.3174312990312276,
+        "mean_signed_error": 0.12140952204658259,
+        "r2": 0.999492875478313,
+        "negative_predictions": 0
+      },
+      "normal": {
+        "n": 1360,
+        "mean_true": 38.245190860435045,
+        "mae": 0.5890205651617958,
+        "rmse": 1.0823408505414798,
+        "mape": 1.6854915549942535,
+        "median_percentage_error": 1.3699753813611186,
+        "p90_absolute_error": 1.3805533088473978,
+        "mean_signed_error": -0.008743995156704066,
+        "r2": 0.9993973481299264,
+        "negative_predictions": 0
+      }
+    },
+    "hvac_mode": {
+      "off": {
+        "n": 4080,
+        "mean_true": 37.872227070772794,
+        "mae": 0.5835593998353468,
+        "rmse": 1.042447284698734,
+        "mape": 1.7286547763689286,
+        "median_percentage_error": 1.4108190692558924,
+        "p90_absolute_error": 1.3842947530335075,
+        "mean_signed_error": -0.00933956303557669,
+        "r2": 0.9994210556873847,
+        "negative_predictions": 0
+      },
+      "eco": {
+        "n": 4080,
+        "mean_true": 40.55527045531087,
+        "mae": 0.5835593998353465,
+        "rmse": 1.0424472846987336,
+        "mape": 1.5798623119556219,
+        "median_percentage_error": 1.285587000670393,
+        "p90_absolute_error": 1.3842947530335066,
+        "mean_signed_error": -0.009339563035576728,
+        "r2": 0.9994677216797407,
+        "negative_predictions": 0
+      },
+      "normal": {
+        "n": 4080,
+        "mean_true": 43.23831383984896,
+        "mae": 0.5835593998353467,
+        "rmse": 1.0424472846987336,
+        "mape": 1.4573917451282499,
+        "median_percentage_error": 1.1820050064845335,
+        "p90_absolute_error": 1.3842947530335066,
+        "mean_signed_error": -0.009339563035576657,
+        "r2": 0.999509699374495,
+        "negative_predictions": 0
+      },
+      "max": {
+        "n": 4080,
+        "mean_true": 45.92135722438705,
+        "mae": 0.5835593998353465,
+        "rmse": 1.0424472846987338,
+        "mape": 1.3543534204938699,
+        "median_percentage_error": 1.097823709316908,
+        "p90_absolute_error": 1.3842947530335066,
+        "mean_signed_error": -0.009339563035576634,
+        "r2": 0.9995474760373705,
+        "negative_predictions": 0
+      }
+    }
+  },
+  "test_metrics": {
+    "overall": {
+      "n": 720,
+      "mean_true": 36.26397135764529,
+      "mae": 0.44855873035736366,
+      "rmse": 0.7882206561312604,
+      "mape": 1.41524713326145,
+      "median_percentage_error": 1.0625659392077516,
+      "p90_absolute_error": 1.1838271550545652,
+      "mean_signed_error": 0.008233017728111757,
+      "r2": 0.9996099084970356,
+      "negative_predictions": 0
+    },
+    "route_class": {
+      "highway": {
+        "n": 198,
+        "mean_true": 82.06669364414965,
+        "mae": 0.9235537838294002,
+        "rmse": 1.3552856597333702,
+        "mape": 1.2206445289215406,
+        "median_percentage_error": 0.8120478391075133,
+        "p90_absolute_error": 1.8712441053861768,
+        "mean_signed_error": 0.19268345579819313,
+        "r2": 0.9992289373200356,
+        "negative_predictions": 0
+      },
+      "suburban": {
+        "n": 210,
+        "mean_true": 30.80165099877046,
+        "mae": 0.43007040637822685,
+        "rmse": 0.5581312135147163,
+        "mape": 1.4706097147875992,
+        "median_percentage_error": 1.302943492591453,
+        "p90_absolute_error": 0.9476960270467107,
+        "mean_signed_error": -0.08833485074030113,
+        "r2": 0.9984122261965873,
+        "negative_predictions": 0
+      },
+      "urban": {
+        "n": 312,
+        "mean_true": 10.873420917375583,
+        "mae": 0.15956362602452856,
+        "rmse": 0.24169976150316605,
+        "mape": 1.5014816638345616,
+        "median_percentage_error": 1.1804353372933312,
+        "p90_absolute_error": 0.37040320032485763,
+        "mean_signed_error": -0.043824464193392754,
+        "r2": 0.9983540662627104,
+        "negative_predictions": 0
+      }
+    },
+    "driver_profile": {
+      "aggressive": {
+        "n": 240,
+        "mean_true": 36.90972388431981,
+        "mae": 0.4900509439488968,
+        "rmse": 0.8515182979230338,
+        "mape": 1.5343988201187917,
+        "median_percentage_error": 1.1262405282395833,
+        "p90_absolute_error": 1.2561789746998329,
+        "mean_signed_error": -0.07747732836559626,
+        "r2": 0.9995751246344805,
+        "negative_predictions": 0
+      },
+      "eco": {
+        "n": 240,
+        "mean_true": 35.299039976749434,
+        "mae": 0.40928023794877827,
+        "rmse": 0.7020787043534178,
+        "mape": 1.3300624766519937,
+        "median_percentage_error": 1.0128177018906277,
+        "p90_absolute_error": 1.0354348943345637,
+        "mean_signed_error": 0.0848032345523948,
+        "r2": 0.9996552777870285,
+        "negative_predictions": 0
+      },
+      "normal": {
+        "n": 240,
+        "mean_true": 36.5831502118666,
+        "mae": 0.44634500917441583,
+        "rmse": 0.803665035603559,
+        "mape": 1.381280103013565,
+        "median_percentage_error": 1.099207009938788,
+        "p90_absolute_error": 1.150143789119056,
+        "mean_signed_error": 0.017373146997536715,
+        "r2": 0.9996062031437223,
+        "negative_predictions": 0
+      }
+    },
+    "hvac_mode": {
+      "off": {
+        "n": 720,
+        "mean_true": 36.26397135764529,
+        "mae": 0.44855873035736366,
+        "rmse": 0.7882206561312604,
+        "mape": 1.41524713326145,
+        "median_percentage_error": 1.0625659392077516,
+        "p90_absolute_error": 1.1838271550545652,
+        "mean_signed_error": 0.008233017728111757,
+        "r2": 0.9996099084970356,
+        "negative_predictions": 0
+      },
+      "eco": {
+        "n": 720,
+        "mean_true": 38.818118384828196,
+        "mae": 0.4485587303573637,
+        "rmse": 0.7882206561312606,
+        "mape": 1.2869321921114443,
+        "median_percentage_error": 0.9710996683026629,
+        "p90_absolute_error": 1.183827155054571,
+        "mean_signed_error": 0.008233017728111719,
+        "r2": 0.9996381190052038,
+        "negative_predictions": 0
+      },
+      "normal": {
+        "n": 720,
+        "mean_true": 41.3722654120111,
+        "mae": 0.4485587303573638,
+        "rmse": 0.7882206561312612,
+        "mape": 1.182646490126595,
+        "median_percentage_error": 0.8961164689196748,
+        "p90_absolute_error": 1.1838271550545645,
+        "mean_signed_error": 0.008233017728111719,
+        "r2": 0.9996637898554295,
+        "negative_predictions": 0
+      },
+      "max": {
+        "n": 720,
+        "mean_true": 43.926412439194,
+        "mae": 0.4485587303573634,
+        "rmse": 0.7882206561312599,
+        "mape": 1.0957645729413343,
+        "median_percentage_error": 0.8245128423634961,
+        "p90_absolute_error": 1.1838271550545652,
+        "mean_signed_error": 0.008233017728111882,
+        "r2": 0.9996871552567611,
+        "negative_predictions": 0
+      }
+    }
+  },
+  "comparison_on_identical_test_rows": {
+    "same_test_route_groups": true,
+    "same_physics_labels": true,
+    "model_e_driver": {
+      "n": 720,
+      "mean_true": 36.26397135764529,
+      "mae": 0.44855873035736366,
+      "rmse": 0.7882206561312604,
+      "mape": 1.41524713326145,
+      "median_percentage_error": 1.0625659392077516,
+      "p90_absolute_error": 1.1838271550545652,
+      "mean_signed_error": 0.008233017728111757,
+      "r2": 0.9996099084970356,
+      "negative_predictions": 0
+    },
+    "model_f": {
+      "n": 720,
+      "mean_true": 36.26397135764529,
+      "mae": 3.850881940486378e-09,
+      "rmse": 6.613214195440911e-09,
+      "mape": 8.263897317440197e-09,
+      "median_percentage_error": 8.559702074980312e-09,
+      "p90_absolute_error": 1.2028658602503128e-08,
+      "mean_signed_error": -3.850881940486378e-09,
+      "r2": 1.0,
+      "negative_predictions": 0
+    },
+    "average_speed_model_e_style_baseline": {
+      "n": 720,
+      "mean_true": 36.26397135764529,
+      "mae": 1.571101169796041,
+      "rmse": 2.2948793950008777,
+      "mape": 7.038027553559255,
+      "median_percentage_error": 4.518574890231984,
+      "p90_absolute_error": 3.768940214197676,
+      "mean_signed_error": -0.5158232598235508,
+      "r2": 0.9966933319427163,
+      "negative_predictions": 0
+    },
+    "model_e_driver_minus_model_f": {
+      "mae_kwh": 0.4485587265064817,
+      "rmse_kwh": 0.7882206495180462,
+      "mape_percentage_points": 1.4152471249975527,
+      "mae_relative_percent": null,
+      "relative_comparison_note": "not meaningful when Model F error is numerical roundoff"
+    },
+    "paired_test_rows": {
+      "model_e_driver_lower_absolute_error_fraction": 0.0,
+      "tie_fraction": 0.0
+    },
+    "slices": {
+      "route_class": {
+        "highway": {
+          "model_e_driver": {
+            "n": 198,
+            "mean_true": 82.06669364414965,
+            "mae": 0.9235537838294002,
+            "rmse": 1.3552856597333702,
+            "mape": 1.2206445289215406,
+            "median_percentage_error": 0.8120478391075133,
+            "p90_absolute_error": 1.8712441053861768,
+            "mean_signed_error": 0.19268345579819313,
+            "r2": 0.9992289373200356,
+            "negative_predictions": 0
+          },
+          "model_f": {
+            "n": 198,
+            "mean_true": 82.06669364414965,
+            "mae": 1.0125357755384238e-08,
+            "rmse": 1.215865197791521e-08,
+            "mape": 1.1789080134738508e-08,
+            "median_percentage_error": 1.1965705840160853e-08,
+            "p90_absolute_error": 1.9466631329123635e-08,
+            "mean_signed_error": -1.0125357755384238e-08,
+            "r2": 1.0,
+            "negative_predictions": 0
+          },
+          "average_speed_model_e_style_baseline": {
+            "n": 198,
+            "mean_true": 82.06669364414965,
+            "mae": 2.2289146167448286,
+            "rmse": 3.0213048668888316,
+            "mape": 2.995042039856246,
+            "median_percentage_error": 2.392423401287515,
+            "p90_absolute_error": 4.548502633190114,
+            "mean_signed_error": 0.9573205675741969,
+            "r2": 0.996168074139566,
+            "negative_predictions": 0
+          },
+          "model_e_driver_minus_model_f_mae_kwh": 0.9235537737040425
+        },
+        "suburban": {
+          "model_e_driver": {
+            "n": 210,
+            "mean_true": 30.80165099877046,
+            "mae": 0.43007040637822685,
+            "rmse": 0.5581312135147163,
+            "mape": 1.4706097147875992,
+            "median_percentage_error": 1.302943492591453,
+            "p90_absolute_error": 0.9476960270467107,
+            "mean_signed_error": -0.08833485074030113,
+            "r2": 0.9984122261965873,
+            "negative_predictions": 0
+          },
+          "model_f": {
+            "n": 210,
+            "mean_true": 30.80165099877046,
+            "mae": 2.8306001267775997e-09,
+            "rmse": 3.1430147120772643e-09,
+            "mape": 9.23171259520859e-09,
+            "median_percentage_error": 9.237025341949209e-09,
+            "p90_absolute_error": 4.4536875520861935e-09,
+            "mean_signed_error": -2.8306001267775997e-09,
+            "r2": 1.0,
+            "negative_predictions": 0
+          },
+          "average_speed_model_e_style_baseline": {
+            "n": 210,
+            "mean_true": 30.80165099877046,
+            "mae": 1.4953195368812195,
+            "rmse": 1.9956172340737364,
+            "mape": 5.2556564744886884,
+            "median_percentage_error": 4.007051836911346,
+            "p90_absolute_error": 3.550812478652666,
+            "mean_signed_error": -0.9448369242720007,
+            "r2": 0.9797011935924186,
+            "negative_predictions": 0
+          },
+          "model_e_driver_minus_model_f_mae_kwh": 0.4300704035476267
+        },
+        "urban": {
+          "model_e_driver": {
+            "n": 312,
+            "mean_true": 10.873420917375583,
+            "mae": 0.15956362602452856,
+            "rmse": 0.24169976150316605,
+            "mape": 1.5014816638345616,
+            "median_percentage_error": 1.1804353372933312,
+            "p90_absolute_error": 0.37040320032485763,
+            "mean_signed_error": -0.043824464193392754,
+            "r2": 0.9983540662627104,
+            "negative_predictions": 0
+          },
+          "model_f": {
+            "n": 312,
+            "mean_true": 10.873420917375583,
+            "mae": 5.557312017974899e-10,
+            "rmse": 6.78237197560149e-10,
+            "mape": 5.375347938733698e-09,
+            "median_percentage_error": 5.462725825786312e-09,
+            "p90_absolute_error": 9.969484793259657e-10,
+            "mean_signed_error": -5.557312017974899e-10,
+            "r2": 1.0,
+            "negative_predictions": 0
+          },
+          "average_speed_model_e_style_baseline": {
+            "n": 312,
+            "mean_true": 10.873420917375583,
+            "mae": 1.2046495044635177,
+            "rmse": 1.9183132874736044,
+            "mape": 10.80344120201443,
+            "median_percentage_error": 6.750684272899716,
+            "p90_absolute_error": 3.0131818471499003,
+            "mean_signed_error": -1.1619437992164339,
+            "r2": 0.8963190486561914,
+            "negative_predictions": 0
+          },
+          "model_e_driver_minus_model_f_mae_kwh": 0.15956362546879735
+        }
+      },
+      "driver_profile": {
+        "aggressive": {
+          "model_e_driver": {
+            "n": 240,
+            "mean_true": 36.90972388431981,
+            "mae": 0.4900509439488968,
+            "rmse": 0.8515182979230338,
+            "mape": 1.5343988201187917,
+            "median_percentage_error": 1.1262405282395833,
+            "p90_absolute_error": 1.2561789746998329,
+            "mean_signed_error": -0.07747732836559626,
+            "r2": 0.9995751246344805,
+            "negative_predictions": 0
+          },
+          "model_f": {
+            "n": 240,
+            "mean_true": 36.90972388431981,
+            "mae": 4.047084691446064e-09,
+            "rmse": 6.950621239564408e-09,
+            "mape": 8.605889196400312e-09,
+            "median_percentage_error": 8.898220091605436e-09,
+            "p90_absolute_error": 1.2195519616398083e-08,
+            "mean_signed_error": -4.047084691446064e-09,
+            "r2": 1.0,
+            "negative_predictions": 0
+          },
+          "average_speed_model_e_style_baseline": {
+            "n": 240,
+            "mean_true": 36.90972388431981,
+            "mae": 1.6234614183395648,
+            "rmse": 2.4237991328130506,
+            "mape": 7.025761999426722,
+            "median_percentage_error": 4.6900505814315565,
+            "p90_absolute_error": 3.641508062992822,
+            "mean_signed_error": -0.5227226647823192,
+            "r2": 0.9965575564035778,
+            "negative_predictions": 0
+          },
+          "model_e_driver_minus_model_f_mae_kwh": 0.49005093990181214
+        },
+        "eco": {
+          "model_e_driver": {
+            "n": 240,
+            "mean_true": 35.299039976749434,
+            "mae": 0.40928023794877827,
+            "rmse": 0.7020787043534178,
+            "mape": 1.3300624766519937,
+            "median_percentage_error": 1.0128177018906277,
+            "p90_absolute_error": 1.0354348943345637,
+            "mean_signed_error": 0.0848032345523948,
+            "r2": 0.9996552777870285,
+            "negative_predictions": 0
+          },
+          "model_f": {
+            "n": 240,
+            "mean_true": 35.299039976749434,
+            "mae": 3.559569294875331e-09,
+            "rmse": 6.092144350116117e-09,
+            "mape": 7.77792618073578e-09,
+            "median_percentage_error": 7.98681592661999e-09,
+            "p90_absolute_error": 1.069658139840612e-08,
+            "mean_signed_error": -3.559569294875331e-09,
+            "r2": 1.0,
+            "negative_predictions": 0
+          },
+          "average_speed_model_e_style_baseline": {
+            "n": 240,
+            "mean_true": 35.299039976749434,
+            "mae": 1.488969714545917,
+            "rmse": 2.127341441671342,
+            "mape": 7.0374732329494885,
+            "median_percentage_error": 4.452386082162691,
+            "p90_absolute_error": 3.5933438384074776,
+            "mean_signed_error": -0.48325684337741015,
+            "r2": 0.9968350119850364,
+            "negative_predictions": 0
+          },
+          "model_e_driver_minus_model_f_mae_kwh": 0.40928023438920896
+        },
+        "normal": {
+          "model_e_driver": {
+            "n": 240,
+            "mean_true": 36.5831502118666,
+            "mae": 0.44634500917441583,
+            "rmse": 0.803665035603559,
+            "mape": 1.381280103013565,
+            "median_percentage_error": 1.099207009938788,
+            "p90_absolute_error": 1.150143789119056,
+            "mean_signed_error": 0.017373146997536715,
+            "r2": 0.9996062031437223,
+            "negative_predictions": 0
+          },
+          "model_f": {
+            "n": 240,
+            "mean_true": 36.5831502118666,
+            "mae": 3.9459918351377375e-09,
+            "rmse": 6.765977208490136e-09,
+            "mape": 8.4078765751845e-09,
+            "median_percentage_error": 8.634000494219018e-09,
+            "p90_absolute_error": 1.225757415568296e-08,
+            "mean_signed_error": -3.9459918351377375e-09,
+            "r2": 1.0,
+            "negative_predictions": 0
+          },
+          "average_speed_model_e_style_baseline": {
+            "n": 240,
+            "mean_true": 36.5831502118666,
+            "mae": 1.6008723765026411,
+            "rmse": 2.323581388099239,
+            "mape": 7.050847428301553,
+            "median_percentage_error": 4.475156374332597,
+            "p90_absolute_error": 3.9291485243168807,
+            "mean_signed_error": -0.5414902713109231,
+            "r2": 0.9967081663943653,
+            "negative_predictions": 0
+          },
+          "model_e_driver_minus_model_f_mae_kwh": 0.446345005228424
+        }
+      }
+    }
+  },
+  "coefficient_bootstrap_95pct": {
+    "distance_miles": {
+      "median": 0.03919781314486043,
+      "p2_5": 0.015619452837370148,
+      "p97_5": 0.0638457077243487
+    },
+    "average_speed_mph_distance_miles": {
+      "median": -0.0017920928590685879,
+      "p2_5": -0.0035187291532125554,
+      "p97_5": -0.000244135021782897
+    },
+    "temperature_delta_f_distance_miles": {
+      "median": 3.0951160079145485e-05,
+      "p2_5": -0.0001814760911585011,
+      "p97_5": 0.0002707071320919039
+    },
+    "weight_klb_distance_miles": {
+      "median": 0.011967550799491487,
+      "p2_5": 0.01022016006482629,
+      "p97_5": 0.013455881308732272
+    },
+    "aero_speed_squared_mph2_distance_miles": {
+      "median": 0.00030479374213507294,
+      "p2_5": 0.0002812822212344868,
+      "p97_5": 0.000330617376788013
+    },
+    "aero_speed_squared_temperature_delta_distance": {
+      "median": -5.71791052672178e-07,
+      "p2_5": -7.532319064803134e-07,
+      "p97_5": -4.0262766642594926e-07
+    },
+    "aero_speed_squared_altitude_kft_distance": {
+      "median": -6.547659906673822e-06,
+      "p2_5": -1.0688871218813755e-05,
+      "p97_5": -1.8345498636589924e-06
+    },
+    "weight_klb_elevation_gain_kft": {
+      "median": 0.351377316540442,
+      "p2_5": 0.3036017066288662,
+      "p97_5": 0.3903487937035298
+    },
+    "weight_klb_elevation_loss_kft": {
+      "median": -0.28851726183549176,
+      "p2_5": -0.3239217979540415,
+      "p97_5": -0.2563617036512959
+    },
+    "positive_acceleration_work_kwh": {
+      "median": 0.8198808349833566,
+      "p2_5": 0.7290633997226131,
+      "p97_5": 0.9103942978857614
+    }
+  },
+  "acceptance": {
+    "train_test_mape_gap_percentage_points": 0.3134076431074786,
+    "train_test_mape_gap_at_most_2pp": true,
+    "slice_signed_bias_within_5pct": true,
+    "raw_negative_propulsion_predictions_before_floor": 0,
+    "negative_total_predictions_after_floor": 0,
+    "beats_average_speed_baseline_mae": true,
+    "beats_model_f_mae": false
+  },
+  "assumptions": [
+    "No real Isuzu driver-level energy data are used.",
+    "Driver profiles affect continuous trace summaries; no profile one-hot or profile coefficients are fitted.",
+    "HVAC, base electronics, and ePTO are added directly and are not regression rows.",
+    "The nonnegative floor fixes impossible outputs but raw negative counts are still reported.",
+    "Comparison accuracy is relative to the shared synthetic physics simulator, not real-vehicle validation."
+  ]
+}

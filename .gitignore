@@ -8,6 +8,7 @@ __pycache__/
 __pycache__/
 *.pyc
 *.Zone.Identifier
+.Rhistory
 .venv/
 __pycache__/
 *.pyc

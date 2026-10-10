@@ -19,8 +19,24 @@ import requests
 from itertools import permutations
 from functools import lru_cache
 from flask import Flask, request, jsonify
-from flask_cors import CORS
+try:
+    from flask_cors import CORS
+except ImportError:  # CORS is optional for offline/library tests.
+    def CORS(application):
+        return application
 from dotenv import load_dotenv
+
+from energy_model.driver_correction import (
+    identity_correction_artifact,
+    load_correction_artifact,
+)
+from energy_model.driver_history import load_driver_classifications
+from energy_model.driver_route import (
+    predict_driver_route,
+    predict_driver_route_from_snapshot,
+)
+from energy_model.google_traffic import GoogleRouteSnapshot, GoogleTrafficError
+from energy_model.model_e_profile import load_model_e_profile
 
 # Load environment variables from .env file
 load_dotenv()
@@ -30,6 +46,43 @@ CORS(app)
 
 # Get API key from environment or set directly
 GOOGLE_API_KEY = os.environ.get('GOOGLE_MAPS_API_KEY', '')
+DRIVER_PROFILES_PATH = os.environ.get('DRIVER_PROFILES_PATH', '')
+DRIVER_CORRECTION_PATH = os.environ.get('DRIVER_CORRECTION_PATH', '')
+DRIVER_PROFILE_LINEAR_PATH = os.environ.get('DRIVER_PROFILE_LINEAR_PATH', '')
+
+
+def _load_driver_energy_artifacts(energy_model='model_f'):
+    classifications = {}
+    correction = identity_correction_artifact()
+    profile_linear = None
+    warnings = []
+    if DRIVER_PROFILES_PATH:
+        try:
+            classifications = load_driver_classifications(DRIVER_PROFILES_PATH)
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            warnings.append(f"driver_profiles_unavailable:{type(exc).__name__}")
+    else:
+        warnings.append("driver_profiles_unconfigured")
+    if energy_model == 'model_f':
+        if DRIVER_CORRECTION_PATH:
+            try:
+                correction = load_correction_artifact(DRIVER_CORRECTION_PATH)
+            except (OSError, ValueError, json.JSONDecodeError) as exc:
+                warnings.append(f"driver_correction_unavailable:{type(exc).__name__}")
+        else:
+            warnings.append("driver_correction_unconfigured")
+    if energy_model == 'profile_linear':
+        if not DRIVER_PROFILE_LINEAR_PATH:
+            raise ValueError(
+                'profile_linear requested but DRIVER_PROFILE_LINEAR_PATH is not configured'
+            )
+        try:
+            profile_linear = load_model_e_profile(DRIVER_PROFILE_LINEAR_PATH)
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            raise ValueError(
+                f'profile_linear artifact unavailable: {type(exc).__name__}'
+            ) from exc
+    return classifications, correction, profile_linear, warnings
 
 
 # =============================================================================
@@ -801,6 +854,63 @@ def optimize_route():
         return jsonify({"status": "error", "message": str(e)}), 500
 
 
+@app.route('/api/energy/predict-driver-route', methods=['POST'])
+def predict_driver_route_energy():
+    """Predict energy for one known driver class on a traffic-aware route.
+
+    A saved ``route_snapshot`` may be supplied for offline/reproducible use;
+    otherwise ``origin`` and ``destination`` are sent to Google Routes v2.
+    """
+    data = request.get_json(silent=True) or {}
+    try:
+        driver_id = str(data.get('driver_id', '')).strip()
+        if not driver_id:
+            raise ValueError('driver_id is required')
+        if 'gross_weight_lb' not in data or 'temperature_f' not in data:
+            raise ValueError('gross_weight_lb and temperature_f are required')
+        energy_model = str(data.get('energy_model', 'model_f')).lower()
+        if energy_model not in {'model_f', 'profile_linear'}:
+            raise ValueError("energy_model must be 'model_f' or 'profile_linear'")
+        classifications, correction, profile_linear, artifact_warnings = (
+            _load_driver_energy_artifacts(energy_model)
+        )
+        common = {
+            'driver_id': driver_id,
+            'temperature_f': float(data['temperature_f']),
+            'gross_weight_lb': float(data['gross_weight_lb']),
+            'driver_profile': data.get('driver_profile'),
+            'classifications': classifications,
+            'hvac_mode': data.get('hvac_mode', 'off'),
+            'epto_kw': float(data.get('epto_kw', 5.0)),
+            'n_draws': int(data.get('n_draws', 200)),
+            'seed': int(data.get('seed', 42)),
+            'energy_model': energy_model,
+            'profile_linear_model': profile_linear,
+            'correction': correction,
+        }
+        if data.get('route_snapshot') is not None:
+            snapshot = GoogleRouteSnapshot.from_dict(data['route_snapshot'])
+            result = predict_driver_route_from_snapshot(snapshot, **common)
+        else:
+            if not data.get('origin') or not data.get('destination'):
+                raise ValueError('origin and destination are required without route_snapshot')
+            result = predict_driver_route(
+                origin=data['origin'],
+                destination=data['destination'],
+                departure_time=data.get('departure_time', 'now'),
+                intermediates=data.get('intermediates'),
+                api_key=GOOGLE_API_KEY,
+                include_traffic_sensitivity=bool(data.get('include_traffic_sensitivity', False)),
+                **common,
+            )
+        result['warnings'] = sorted(set(result.get('warnings', []) + artifact_warnings))
+        return jsonify({'status': 'ok', 'prediction': result})
+    except GoogleTrafficError as exc:
+        return jsonify({'status': 'error', 'code': exc.code, 'message': exc.message}), 502
+    except (TypeError, ValueError) as exc:
+        return jsonify({'status': 'error', 'code': 'bad_request', 'message': str(exc)}), 400
+
+
 @app.route('/api/directions', methods=['POST'])
 def get_route_directions():
     """
@@ -837,6 +947,7 @@ if __name__ == '__main__':
     print("  POST /api/geocode_batch  - Geocode multiple addresses")
     print("  POST /api/optimize       - Optimize route (main endpoint)")
     print("  POST /api/directions     - Get turn-by-turn directions")
+    print("  POST /api/energy/predict-driver-route - Driver-aware route energy")
     print("  GET  /api/health         - Health check")
     print()
     print("Starting server on http://localhost:5001")
