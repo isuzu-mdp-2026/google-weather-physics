@@ -487,6 +487,55 @@ def _piecewise_leg_trace(
     return times, speeds
 
 
+WOBBLE_CORRELATION_PER_SECOND = 0.94  # assumed, not sourced; about 16 s memory
+WOBBLE_FULL_SPEED_MPH = 10.0  # wobble fades to zero below this speed, so stops stay stops
+WOBBLE_MODES = ("leg", "per_second")
+
+
+def apply_speed_wobble(
+    timestamps_seconds: Sequence[float],
+    speeds_mph: Sequence[float],
+    wobble_mph: float,
+    rng: np.random.Generator,
+    *,
+    correlation: float = WOBBLE_CORRELATION_PER_SECOND,
+) -> np.ndarray:
+    """Add a driver's slow speed drift: AR(1) noise on a 1 s grid, SD ``wobble_mph``.
+
+    Each second the drift keeps ``correlation`` of its old value and gets a new
+    random nudge, so its long-run SD is ``wobble_mph``. It is tied to time, not
+    distance, so the same driver wobbles the same way on any route builder.
+    """
+    t = np.asarray(timestamps_seconds, dtype=float)
+    v = np.asarray(speeds_mph, dtype=float)
+    if wobble_mph <= 0 or len(t) < 2:
+        return v.copy()
+    grid = np.arange(0.0, t[-1] + 1.0, 1.0)
+    nudges = rng.normal(0.0, wobble_mph * math.sqrt(1.0 - correlation**2), len(grid))
+    drift = np.empty(len(grid))
+    level = rng.normal(0.0, wobble_mph)  # start at the long-run spread, not at zero
+    for i, nudge in enumerate(nudges):
+        level = correlation * level + nudge
+        drift[i] = level
+    fade = np.clip(v / WOBBLE_FULL_SPEED_MPH, 0.0, 1.0)
+    return np.maximum(0.0, v + fade * np.interp(t, grid, drift))
+
+
+def _rescale_to_distance(
+    timestamps: np.ndarray, speeds_mph: np.ndarray, distance_miles: float
+) -> tuple[np.ndarray, np.ndarray]:
+    """Scale speeds so the trace covers exactly ``distance_miles``; return speeds and miles."""
+    miles = np.concatenate(
+        [[0.0], np.cumsum(0.5 * (speeds_mph[:-1] + speeds_mph[1:]) * np.diff(timestamps))]
+    ) / 3600.0
+    if miles[-1] > 0:
+        factor = distance_miles / miles[-1]
+        speeds_mph = speeds_mph * factor
+        miles = miles * factor
+    miles[-1] = distance_miles
+    return speeds_mph, miles
+
+
 def synthesize_speed_trace(
     distance_miles: float,
     free_flow_speed_mph: float,
@@ -497,8 +546,13 @@ def synthesize_speed_trace(
     stop_durations_seconds: Sequence[float] = (),
     dt_seconds: float = 1.0,
     rng: np.random.Generator | None = None,
+    wobble: str = "leg",
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Create a stop-to-stop, piecewise-linear speed trace.
+
+    ``wobble="leg"`` (the original) shifts each stop-to-stop target speed once by
+    a random amount. ``wobble="per_second"`` keeps the targets exact and adds
+    ``apply_speed_wobble`` drift instead, the same drift the HERE/TomTom trace uses.
 
     Returns ``(timestamps_seconds, speeds_mph, cumulative_distance_miles)``.
     Phase boundaries are retained, so intervals are at most ``dt_seconds`` and
@@ -519,7 +573,10 @@ def synthesize_speed_trace(
     traffic_multiplier = {"free_flow": 1.0, "moderate": 0.82, "congested": 0.62}.get(state)
     if traffic_multiplier is None:
         raise ValueError(f"unknown traffic_state {traffic_state!r}")
+    if wobble not in WOBBLE_MODES:
+        raise ValueError(f"wobble must be one of {WOBBLE_MODES}")
     generator = np.random.default_rng(0) if rng is None else rng
+    leg_noise_mph = behavior.speed_noise_mph if wobble == "leg" else 0.0
 
     endpoints = np.concatenate([[0.0], positions, [distance]])
     all_times = [0.0]
@@ -533,7 +590,7 @@ def synthesize_speed_trace(
         target_mph = min(
             free_flow,
             max(1.0, free_flow * behavior.speed_ratio * traffic_multiplier
-                + generator.normal(0.0, behavior.speed_noise_mph)),
+                + generator.normal(0.0, leg_noise_mph)),
         )
         target_mps = target_mph * MPH_TO_MPS
         braking_mps2 = behavior.deceleration_mphps * MPH_TO_MPS
@@ -576,6 +633,9 @@ def synthesize_speed_trace(
     speeds = speeds[keep]
     distances = distances[keep]
     distances[-1] = distance
+    if wobble == "per_second":
+        speeds = apply_speed_wobble(times, speeds, behavior.speed_noise_mph, generator)
+        speeds, distances = _rescale_to_distance(times, speeds, distance)
     return times, speeds, distances
 
 
@@ -852,6 +912,7 @@ __all__ = [
     "TracePhysicsResult",
     "VehicleConfig",
     "air_density_kg_m3",
+    "apply_speed_wobble",
     "driver_profile_manifest",
     "generate_route_events",
     "load_model_f",

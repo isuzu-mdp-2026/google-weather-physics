@@ -1,0 +1,4 @@
+driver_profile,distance_miles,free_flow_speed_mph,traffic_state,stops,gross_weight_lb,temperature_f,start_altitude_ft,hvac_mode,seed,duration_seconds,average_speed_mph,elevation_gain_ft,elevation_loss_ft,physics_propulsion_kwh,accessories_kwh,physics_total_kwh,physics_kwh_per_mile,regression_total_kwh,network_total_kwh
+eco,42.955,,tomtom_routing_v1,0,12000.0,65.0,0.0,off,7,2941.5,52.57,0.0,0.0,53.958,8.1709,62.1289,1.4464,64.0124,62.0914
+normal,42.955,,tomtom_routing_v1,0,12000.0,65.0,0.0,off,7,2722.2,56.81,0.0,0.0,61.8524,7.5617,69.4141,1.616,71.7131,69.8072
+aggressive,42.955,,tomtom_routing_v1,0,12000.0,65.0,0.0,off,7,2635.0,58.69,0.0,0.0,65.7556,7.3194,73.075,1.7012,75.0155,73.5058

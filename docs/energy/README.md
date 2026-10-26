@@ -13,7 +13,6 @@
 | Model E / Model F briefing (English Word + Chinese script) | `Model_E_Model_F_Driver_Aware_Briefing_EN.docx` + `model_e_model_f_briefing_script_zh.md` | `.venv/bin/python analysis/generate_model_e_model_f_briefing_docx.py` |
 | Three-class driver history + Google traffic prediction | `driver_google_route_prediction.md` | `python train_driver_route_correction.py --input historical_trips.json` |
 | Three partial-pooled driver coefficient tables + synthetic NN benchmark | `model_e_profile.md` + `model_e_profile_results.json` | `python train_model_e_profile.py` |
-| Driver coefficients + Google Traffic + proposed K⁺ NN reports | `Driver_Profile_Traffic_NN_Report_EN.docx` + `driver_profile_traffic_nn_script_en.md` + `Driver_Profile_Traffic_NN_Report_ZH.docx` | `.venv/bin/python analysis/generate_driver_profile_traffic_nn_reports.py` |
 
 Single numerical source of truth: `enhanced_training_results.json`, produced
 by `python train_regression_enhanced.py` (fixed seeds 42 / 99). The DOCX

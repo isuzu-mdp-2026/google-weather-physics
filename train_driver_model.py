@@ -69,7 +69,11 @@ ROUTE_RANGES = {
     "urban": {"distance": (1.0, 20.0), "speed": (15.0, 35.0), "stops": (0.4, 1.6)},
     "suburban": {"distance": (5.0, 60.0), "speed": (30.0, 50.0), "stops": (0.08, 0.55)},
     "highway": {"distance": (15.0, 180.0), "speed": (45.0, 62.0), "stops": (0.0, 0.08)},
+    # Faster city roads with many lights (LA test trips: about 5 mi, 1.1 stops/mi).
+    # Only added on request (``create_arterial_routes``), so the 800 default routes are unchanged.
+    "arterial": {"distance": (2.0, 12.0), "speed": (30.0, 50.0), "stops": (0.8, 2.5)},
 }
+ARTERIAL_SEED = 20261022
 
 
 def _scale(unit_value: float, limits: tuple[float, float]) -> float:
@@ -107,9 +111,25 @@ def create_route_templates(n_routes: int = 800, seed: int = TRAINING_SEED) -> li
     if n_routes < 10:
         raise ValueError("n_routes must be at least 10")
     rng = np.random.default_rng(seed)
-    lhs = qmc.LatinHypercube(d=6, seed=seed).random(n_routes)
     classes = _route_class_sequence(n_routes)
     rng.shuffle(classes)
+    return _build_routes(classes, rng, qmc.LatinHypercube(d=6, seed=seed).random(n_routes), 0)
+
+
+def create_arterial_routes(
+    n_routes: int, seed: int = ARTERIAL_SEED, first_index: int = 800
+) -> list[RouteTemplate]:
+    """Extra city-arterial routes, numbered after the default routes."""
+    if n_routes <= 0:
+        return []
+    rng = np.random.default_rng(seed)
+    lhs = qmc.LatinHypercube(d=6, seed=seed).random(n_routes)
+    return _build_routes(["arterial"] * n_routes, rng, lhs, first_index)
+
+
+def _build_routes(
+    classes: Sequence[str], rng: np.random.Generator, lhs: np.ndarray, first_index: int
+) -> list[RouteTemplate]:
     traffic_states = ("free_flow", "moderate", "congested")
     routes: list[RouteTemplate] = []
     for i, route_class in enumerate(classes):
@@ -125,7 +145,7 @@ def create_route_templates(n_routes: int = 800, seed: int = TRAINING_SEED) -> li
         stops, dwells = generate_route_events(distance, stop_density, traffic, route_rng)
         elevation_positions, elevation_values = _elevation_profile(distance, altitude, route_rng)
         routes.append(RouteTemplate(
-            route_id=f"route_{i:04d}",
+            route_id=f"route_{first_index + i:04d}",
             route_class=route_class,
             traffic_state=traffic,
             distance_miles=float(distance),
@@ -159,6 +179,7 @@ def _simulate_route(
     rng_seed: int,
     dt_seconds: float,
     vehicle: VehicleConfig,
+    wobble: str = "leg",
 ):
     trace_rng = np.random.default_rng(rng_seed)
     timestamps, speeds, cumulative_distance = synthesize_speed_trace(
@@ -170,6 +191,7 @@ def _simulate_route(
         stop_durations_seconds=route.stop_durations_seconds,
         dt_seconds=dt_seconds,
         rng=trace_rng,
+        wobble=wobble,
     )
     elevations = np.interp(
         cumulative_distance, route.elevation_positions_miles, route.elevation_values_ft
@@ -193,6 +215,7 @@ def generate_propulsion_records(
     seed: int = TRAINING_SEED,
     dt_seconds: float = 1.0,
     vehicle: VehicleConfig | None = None,
+    wobble: str = "leg",
 ) -> list[dict]:
     cfg = VehicleConfig() if vehicle is None else vehicle
     rng = np.random.default_rng(seed + 17)
@@ -204,7 +227,7 @@ def generate_propulsion_records(
                 behavior_rng = np.random.default_rng(behavior_seed)
                 behavior = sample_driver_behavior(profile, behavior_rng)
                 trace_seed = int(rng.integers(0, np.iinfo(np.int32).max))
-                sim = _simulate_route(route, behavior, trace_seed, dt_seconds, cfg)
+                sim = _simulate_route(route, behavior, trace_seed, dt_seconds, cfg, wobble)
                 feature_values = asdict(sim.features)
                 record = {
                     "route_id": route.route_id,

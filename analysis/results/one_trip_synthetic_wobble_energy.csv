@@ -1,0 +1,4 @@
+driver_profile,distance_miles,free_flow_speed_mph,traffic_state,stops,gross_weight_lb,temperature_f,start_altitude_ft,hvac_mode,seed,duration_seconds,average_speed_mph,elevation_gain_ft,elevation_loss_ft,physics_propulsion_kwh,accessories_kwh,physics_total_kwh,physics_kwh_per_mile,regression_total_kwh,network_total_kwh
+eco,30.0,50.0,moderate,6,12000.0,65.0,840.0,off,7,3294.5,32.78,956.2,141.1,20.4852,9.1513,29.6365,0.9879,29.2077,29.5197
+normal,30.0,50.0,moderate,6,12000.0,65.0,840.0,off,7,3006.0,35.93,955.9,140.8,22.7961,8.35,31.1461,1.0382,30.5015,31.0487
+aggressive,30.0,50.0,moderate,6,12000.0,65.0,840.0,off,7,2873.0,37.59,956.0,140.9,24.2737,7.9806,32.2543,1.0751,31.541,32.159
