@@ -13,3 +13,8 @@ __pycache__/
 __pycache__/
 *.pyc
 *.Zone.Identifier
+
+CLAUDE.local.md
+
+# Isuzu POC traffic data (commercial, project use only, do not commit or share)
+data/poc_route_planning_v1/

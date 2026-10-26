@@ -143,18 +143,6 @@ curl -X POST http://localhost:5000/api/optimize \
   }'
 ```
 
-### 3. React Dashboard (`route_optimizer.jsx`)
-
-Web-based UI for interactive route planning.
-
-**Features:**
-- Add/remove stops with address input
-- Validate addresses (geocoding)
-- Choose distance vs time optimization
-- View optimized route with leg-by-leg breakdown
-- Compare optimal vs greedy algorithms
-- Open result in Google Maps
-
 ---
 
 ## Algorithms Included
@@ -270,7 +258,6 @@ When comparing your advanced routing against this baseline:
 ```
 ├── route_optimizer_cli.py      # Standalone CLI tool
 ├── route_optimizer_backend.py  # Flask API server
-├── route_optimizer.jsx         # React dashboard component
 ├── google_maps_api_guide.md    # API reference guide
 └── README.md                   # This file
 ```
@@ -297,9 +284,6 @@ When comparing your advanced routing against this baseline:
 
 These limitations are intentional - this is a **baseline**. Your project extends beyond these constraints.
 
-
-###energy-model-physics.py
-python energy-model-physics.py anaheim 7.0
 
 ---
 
@@ -367,6 +351,3 @@ set `DRIVER_PROFILE_LINEAR_PATH` to `model_e_profile_results.json` and send
 `"energy_model": "profile_linear"`. See
 [Model E-Profile](docs/energy/model_e_profile.md) for the equation, current
 coefficients, held-out results, and interpretation.
-
-`energy-model-physics.py` now reads `GOOGLE_MAPS_API_KEY` from the environment;
-it no longer contains a key.

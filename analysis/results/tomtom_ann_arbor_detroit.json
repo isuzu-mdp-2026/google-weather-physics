@@ -1,0 +1,160 @@
+{
+  "source": "tomtom_routing_v1",
+  "requested_at": "2026-10-12T23:21:34+00:00",
+  "departure_time": "2026-10-12T19:21:34-04:00",
+  "distance_miles": 42.954769148174655,
+  "duration_seconds": 2722.0,
+  "free_flow_duration_seconds": 2695.0,
+  "segments": [
+    {
+      "start_miles": 0.0,
+      "end_miles": 0.02671896126620536,
+      "current_mph": 5.658132974019958,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 0.02671896126620536,
+      "end_miles": 0.03976775630318937,
+      "current_mph": 2.6097590073968027,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 0.03976775630318937,
+      "end_miles": 0.0640012328004454,
+      "current_mph": 4.5916060731643,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 0.0640012328004454,
+      "end_miles": 0.2106448341684562,
+      "current_mph": 15.526969556612912,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 0.2106448341684562,
+      "end_miles": 0.2671896126620536,
+      "current_mph": 10.713747504050033,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 0.2671896126620536,
+      "end_miles": 0.3877356239560964,
+      "current_mph": 9.04095084705321,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 0.3877356239560964,
+      "end_miles": 0.5182235743259365,
+      "current_mph": 13.048795036984012,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 0.5182235743259365,
+      "end_miles": 0.5772538375884833,
+      "current_mph": 12.50052633795107,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 0.5772538375884833,
+      "end_miles": 1.068137079455977,
+      "current_mph": 29.452994512049628,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 1.068137079455977,
+      "end_miles": 1.8740555157877992,
+      "current_mph": 42.04791841731247,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 1.8740555157877992,
+      "end_miles": 3.9419788435536467,
+      "current_mph": 62.55902504165589,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 3.9419788435536467,
+      "end_miles": 11.393462180863756,
+      "current_mph": 67.4003517947648,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 11.393462180863756,
+      "end_miles": 19.470666308756858,
+      "current_mph": 67.46620617265702,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 19.470666308756858,
+      "end_miles": 25.297263978366338,
+      "current_mph": 69.68688242722303,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 25.297263978366338,
+      "end_miles": 36.05879165672473,
+      "current_mph": 71.47878162747269,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 36.05879165672473,
+      "end_miles": 39.05007257615525,
+      "current_mph": 68.58988095509486,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 39.05007257615525,
+      "end_miles": 40.95022568201702,
+      "current_mph": 57.004593175853024,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 40.95022568201702,
+      "end_miles": 42.437788316233195,
+      "current_mph": 45.77115797588238,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 42.437788316233195,
+      "end_miles": 42.57448997852541,
+      "current_mph": 17.575928008998876,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 42.57448997852541,
+      "end_miles": 42.74288157162173,
+      "current_mph": 11.65787952205275,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 42.74288157162173,
+      "end_miles": 42.811232402767835,
+      "current_mph": 7.03037120359955,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 42.811232402767835,
+      "end_miles": 42.85659249980116,
+      "current_mph": 4.665609980570611,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 42.85659249980116,
+      "end_miles": 42.936128012407536,
+      "current_mph": 6.507451031430989,
+      "free_flow_mph": null
+    },
+    {
+      "start_miles": 42.936128012407536,
+      "end_miles": 42.954769148174655,
+      "current_mph": 11.184681460272012,
+      "free_flow_mph": null
+    }
+  ],
+  "elevation_positions_miles": [],
+  "elevation_ft": [],
+  "warnings": [
+    "no_segment_free_flow_speed",
+    "no_elevation"
+  ]
+}

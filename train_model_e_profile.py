@@ -21,14 +21,22 @@ from sklearn.preprocessing import StandardScaler
 
 from energy_model.model_e_driver import FEATURE_NAMES
 from energy_model.model_e_profile import MODEL_VERSION, NN_PROFILE_ORDER, PROFILE_NAMES
-from energy_model.model_f import HVAC_MODES, PLAUSIBILITY_BAND_KWH_PER_MILE, VehicleConfig, load_model_f
+from energy_model.model_f import (
+    HVAC_MODES,
+    PLAUSIBILITY_BAND_KWH_PER_MILE,
+    WOBBLE_MODES,
+    VehicleConfig,
+    load_model_f,
+)
 from train_driver_model import (
     SPLIT_SEED,
     TRAINING_SEED,
     create_route_templates,
     generate_propulsion_records,
     predict_model_f_propulsion,
+    create_arterial_routes,
     split_route_ids,
+    write_dataset,
 )
 from train_model_e_driver import (
     _fit,
@@ -61,12 +69,18 @@ def load_unique_propulsion_records(path: Path) -> list[dict]:
     return rows
 
 
-def generate_records(n_routes: int, realizations: int, seed: int) -> list[dict]:
+def generate_records(
+    n_routes: int, realizations: int, seed: int, wobble: str = "leg", arterial_routes: int = 0
+) -> list[dict]:
     routes = create_route_templates(n_routes, seed)
-    records = generate_propulsion_records(routes, realizations, seed, 1.0, VehicleConfig())
-    splits = split_route_ids(routes, SPLIT_SEED)
+    extra = create_arterial_routes(arterial_routes, first_index=n_routes)
+    records = generate_propulsion_records(routes + extra, realizations, seed, 1.0, VehicleConfig(), wobble)
+    # Split each group on its own, so the default routes keep their usual split.
     split_for_route = {
-        route_id: split for split, route_ids in splits.items() for route_id in route_ids
+        route_id: split
+        for group in (routes, extra) if group
+        for split, route_ids in split_route_ids(group, SPLIT_SEED).items()
+        for route_id in route_ids
     }
     for record in records:
         record["split"] = split_for_route[record["route_id"]]
@@ -290,12 +304,18 @@ def train(
     realizations: int = 2,
     seed: int = TRAINING_SEED,
     model_f_path: Path | None = None,
+    wobble: str = "leg",
+    save_dataset: bool = False,
+    arterial_routes: int = 0,
 ) -> dict:
+    regenerate = regenerate or not dataset_path.exists()
     records = (
-        generate_records(n_routes, realizations, seed)
-        if regenerate or not dataset_path.exists()
+        generate_records(n_routes, realizations, seed, wobble, arterial_routes)
+        if regenerate
         else load_unique_propulsion_records(dataset_path)
     )
+    if regenerate and save_dataset:
+        write_dataset(records, dataset_path)
     train_records = _record_split(records, "train")
     validation_records = _record_split(records, "validation")
     test_records = _record_split(records, "test")
@@ -409,6 +429,8 @@ def train(
         "data_generation": {
             "source": "regenerated" if regenerate else str(dataset_path),
             "seed": seed,
+            "wobble": wobble,
+            "arterial_routes": arterial_routes,
             "dt_seconds": 1.0,
             "unique_propulsion_rows": len(records),
             "rows_per_profile": {
@@ -478,6 +500,12 @@ def main() -> None:
     parser.add_argument("--realizations", type=int, default=2)
     parser.add_argument("--seed", type=int, default=TRAINING_SEED)
     parser.add_argument("--model-f-artifact", type=Path)
+    parser.add_argument("--wobble", choices=WOBBLE_MODES, default="leg",
+                        help="leg: one speed shift per stop-to-stop stretch; per_second: drift in time")
+    parser.add_argument("--arterial-routes", type=int, default=0,
+                        help="extra fast city routes with many stops, added after the default routes")
+    parser.add_argument("--save-dataset", action="store_true",
+                        help="with --regenerate, write the new trips to --dataset")
     args = parser.parse_args()
     artifact = train(
         dataset_path=args.dataset,
@@ -487,6 +515,9 @@ def main() -> None:
         realizations=args.realizations,
         seed=args.seed,
         model_f_path=args.model_f_artifact,
+        wobble=args.wobble,
+        save_dataset=args.save_dataset,
+        arterial_routes=args.arterial_routes,
     )
     print(
         json.dumps(

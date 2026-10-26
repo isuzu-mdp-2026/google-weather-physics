@@ -1,0 +1,4294 @@
+{
+ "formatVersion": "0.0.12",
+ "routes": [
+  {
+   "summary": {
+    "lengthInMeters": 69129,
+    "travelTimeInSeconds": 2722,
+    "trafficDelayInSeconds": 0,
+    "trafficLengthInMeters": 0,
+    "departureTime": "2026-10-12T19:21:34-04:00",
+    "arrivalTime": "2026-10-12T20:06:56-04:00",
+    "noTrafficTravelTimeInSeconds": 2695,
+    "historicTrafficTravelTimeInSeconds": 2764,
+    "liveTrafficIncidentsTravelTimeInSeconds": 2722
+   },
+   "legs": [
+    {
+     "summary": {
+      "lengthInMeters": 69129,
+      "travelTimeInSeconds": 2722,
+      "trafficDelayInSeconds": 0,
+      "trafficLengthInMeters": 0,
+      "departureTime": "2026-10-12T19:21:34-04:00",
+      "arrivalTime": "2026-10-12T20:06:56-04:00",
+      "noTrafficTravelTimeInSeconds": 2695,
+      "historicTrafficTravelTimeInSeconds": 2764,
+      "liveTrafficIncidentsTravelTimeInSeconds": 2722
+     },
+     "points": [
+      {
+       "latitude": 42.28087,
+       "longitude": -83.74324
+      },
+      {
+       "latitude": 42.2809,
+       "longitude": -83.74324
+      },
+      {
+       "latitude": 42.28126,
+       "longitude": -83.74319
+      },
+      {
+       "latitude": 42.28126,
+       "longitude": -83.74344
+      },
+      {
+       "latitude": 42.28128,
+       "longitude": -83.74391
+      },
+      {
+       "latitude": 42.28129,
+       "longitude": -83.74433
+      },
+      {
+       "latitude": 42.2813,
+       "longitude": -83.74453
+      },
+      {
+       "latitude": 42.2813,
+       "longitude": -83.74465
+      },
+      {
+       "latitude": 42.2813,
+       "longitude": -83.74481
+      },
+      {
+       "latitude": 42.28132,
+       "longitude": -83.74524
+      },
+      {
+       "latitude": 42.28132,
+       "longitude": -83.74538
+      },
+      {
+       "latitude": 42.28133,
+       "longitude": -83.74556
+      },
+      {
+       "latitude": 42.28134,
+       "longitude": -83.74604
+      },
+      {
+       "latitude": 42.28136,
+       "longitude": -83.74657
+      },
+      {
+       "latitude": 42.28136,
+       "longitude": -83.74677
+      },
+      {
+       "latitude": 42.28138,
+       "longitude": -83.74726
+      },
+      {
+       "latitude": 42.28139,
+       "longitude": -83.74773
+      },
+      {
+       "latitude": 42.2814,
+       "longitude": -83.74788
+      },
+      {
+       "latitude": 42.2814,
+       "longitude": -83.74809
+      },
+      {
+       "latitude": 42.28141,
+       "longitude": -83.74852
+      },
+      {
+       "latitude": 42.28166,
+       "longitude": -83.7485
+      },
+      {
+       "latitude": 42.28185,
+       "longitude": -83.74848
+      },
+      {
+       "latitude": 42.28197,
+       "longitude": -83.74848
+      },
+      {
+       "latitude": 42.28234,
+       "longitude": -83.74845
+      },
+      {
+       "latitude": 42.28268,
+       "longitude": -83.74843
+      },
+      {
+       "latitude": 42.2828,
+       "longitude": -83.74843
+      },
+      {
+       "latitude": 42.28293,
+       "longitude": -83.74842
+      },
+      {
+       "latitude": 42.28325,
+       "longitude": -83.7484
+      },
+      {
+       "latitude": 42.28351,
+       "longitude": -83.74839
+      },
+      {
+       "latitude": 42.28356,
+       "longitude": -83.74839
+      },
+      {
+       "latitude": 42.28366,
+       "longitude": -83.74839
+      },
+      {
+       "latitude": 42.28378,
+       "longitude": -83.74838
+      },
+      {
+       "latitude": 42.28417,
+       "longitude": -83.74836
+      },
+      {
+       "latitude": 42.28443,
+       "longitude": -83.74834
+      },
+      {
+       "latitude": 42.28457,
+       "longitude": -83.74834
+      },
+      {
+       "latitude": 42.28488,
+       "longitude": -83.74832
+      },
+      {
+       "latitude": 42.28528,
+       "longitude": -83.74829
+      },
+      {
+       "latitude": 42.28533,
+       "longitude": -83.74829
+      },
+      {
+       "latitude": 42.28542,
+       "longitude": -83.74829
+      },
+      {
+       "latitude": 42.28551,
+       "longitude": -83.74829
+      },
+      {
+       "latitude": 42.2856,
+       "longitude": -83.74828
+      },
+      {
+       "latitude": 42.28631,
+       "longitude": -83.74823
+      },
+      {
+       "latitude": 42.28643,
+       "longitude": -83.74822
+      },
+      {
+       "latitude": 42.28665,
+       "longitude": -83.74815
+      },
+      {
+       "latitude": 42.28772,
+       "longitude": -83.7477
+      },
+      {
+       "latitude": 42.28793,
+       "longitude": -83.74762
+      },
+      {
+       "latitude": 42.28822,
+       "longitude": -83.74749
+      },
+      {
+       "latitude": 42.28847,
+       "longitude": -83.7474
+      },
+      {
+       "latitude": 42.28899,
+       "longitude": -83.74726
+      },
+      {
+       "latitude": 42.28938,
+       "longitude": -83.74715
+      },
+      {
+       "latitude": 42.28955,
+       "longitude": -83.74711
+      },
+      {
+       "latitude": 42.28967,
+       "longitude": -83.74708
+      },
+      {
+       "latitude": 42.28979,
+       "longitude": -83.74706
+      },
+      {
+       "latitude": 42.2898,
+       "longitude": -83.74705
+      },
+      {
+       "latitude": 42.28992,
+       "longitude": -83.74705
+      },
+      {
+       "latitude": 42.29008,
+       "longitude": -83.74704
+      },
+      {
+       "latitude": 42.29028,
+       "longitude": -83.74704
+      },
+      {
+       "latitude": 42.29099,
+       "longitude": -83.74708
+      },
+      {
+       "latitude": 42.2914,
+       "longitude": -83.74711
+      },
+      {
+       "latitude": 42.29159,
+       "longitude": -83.74712
+      },
+      {
+       "latitude": 42.29242,
+       "longitude": -83.74718
+      },
+      {
+       "latitude": 42.29293,
+       "longitude": -83.74711
+      },
+      {
+       "latitude": 42.29326,
+       "longitude": -83.74705
+      },
+      {
+       "latitude": 42.2935,
+       "longitude": -83.74702
+      },
+      {
+       "latitude": 42.29492,
+       "longitude": -83.74679
+      },
+      {
+       "latitude": 42.2951,
+       "longitude": -83.74676
+      },
+      {
+       "latitude": 42.29527,
+       "longitude": -83.74673
+      },
+      {
+       "latitude": 42.29539,
+       "longitude": -83.74671
+      },
+      {
+       "latitude": 42.29559,
+       "longitude": -83.74667
+      },
+      {
+       "latitude": 42.29681,
+       "longitude": -83.74646
+      },
+      {
+       "latitude": 42.297,
+       "longitude": -83.74644
+      },
+      {
+       "latitude": 42.29736,
+       "longitude": -83.7464
+      },
+      {
+       "latitude": 42.29745,
+       "longitude": -83.74639
+      },
+      {
+       "latitude": 42.29785,
+       "longitude": -83.74638
+      },
+      {
+       "latitude": 42.29793,
+       "longitude": -83.74639
+      },
+      {
+       "latitude": 42.29801,
+       "longitude": -83.74633
+      },
+      {
+       "latitude": 42.29811,
+       "longitude": -83.74634
+      },
+      {
+       "latitude": 42.29845,
+       "longitude": -83.74638
+      },
+      {
+       "latitude": 42.29856,
+       "longitude": -83.7464
+      },
+      {
+       "latitude": 42.29884,
+       "longitude": -83.74649
+      },
+      {
+       "latitude": 42.29921,
+       "longitude": -83.74665
+      },
+      {
+       "latitude": 42.29961,
+       "longitude": -83.74681
+      },
+      {
+       "latitude": 42.29987,
+       "longitude": -83.74687
+      },
+      {
+       "latitude": 42.3,
+       "longitude": -83.74687
+      },
+      {
+       "latitude": 42.30021,
+       "longitude": -83.74686
+      },
+      {
+       "latitude": 42.30047,
+       "longitude": -83.74679
+      },
+      {
+       "latitude": 42.30074,
+       "longitude": -83.74667
+      },
+      {
+       "latitude": 42.30085,
+       "longitude": -83.74661
+      },
+      {
+       "latitude": 42.30109,
+       "longitude": -83.74646
+      },
+      {
+       "latitude": 42.30113,
+       "longitude": -83.74644
+      },
+      {
+       "latitude": 42.30119,
+       "longitude": -83.74645
+      },
+      {
+       "latitude": 42.30157,
+       "longitude": -83.74615
+      },
+      {
+       "latitude": 42.30169,
+       "longitude": -83.74606
+      },
+      {
+       "latitude": 42.3021,
+       "longitude": -83.74578
+      },
+      {
+       "latitude": 42.30231,
+       "longitude": -83.74564
+      },
+      {
+       "latitude": 42.30261,
+       "longitude": -83.74543
+      },
+      {
+       "latitude": 42.3029,
+       "longitude": -83.74523
+      },
+      {
+       "latitude": 42.30319,
+       "longitude": -83.74503
+      },
+      {
+       "latitude": 42.30343,
+       "longitude": -83.74487
+      },
+      {
+       "latitude": 42.30349,
+       "longitude": -83.74483
+      },
+      {
+       "latitude": 42.30363,
+       "longitude": -83.74474
+      },
+      {
+       "latitude": 42.30413,
+       "longitude": -83.74444
+      },
+      {
+       "latitude": 42.30459,
+       "longitude": -83.74416
+      },
+      {
+       "latitude": 42.30484,
+       "longitude": -83.74401
+      },
+      {
+       "latitude": 42.3052,
+       "longitude": -83.74384
+      },
+      {
+       "latitude": 42.3056,
+       "longitude": -83.74368
+      },
+      {
+       "latitude": 42.30605,
+       "longitude": -83.74356
+      },
+      {
+       "latitude": 42.30628,
+       "longitude": -83.74351
+      },
+      {
+       "latitude": 42.30664,
+       "longitude": -83.74349
+      },
+      {
+       "latitude": 42.30705,
+       "longitude": -83.74348
+      },
+      {
+       "latitude": 42.30859,
+       "longitude": -83.7435
+      },
+      {
+       "latitude": 42.309,
+       "longitude": -83.74345
+      },
+      {
+       "latitude": 42.3094,
+       "longitude": -83.74337
+      },
+      {
+       "latitude": 42.3098,
+       "longitude": -83.74324
+      },
+      {
+       "latitude": 42.31018,
+       "longitude": -83.74307
+      },
+      {
+       "latitude": 42.31047,
+       "longitude": -83.74292
+      },
+      {
+       "latitude": 42.31095,
+       "longitude": -83.74263
+      },
+      {
+       "latitude": 42.31222,
+       "longitude": -83.74186
+      },
+      {
+       "latitude": 42.31277,
+       "longitude": -83.74154
+      },
+      {
+       "latitude": 42.31359,
+       "longitude": -83.74108
+      },
+      {
+       "latitude": 42.31381,
+       "longitude": -83.74096
+      },
+      {
+       "latitude": 42.31406,
+       "longitude": -83.74083
+      },
+      {
+       "latitude": 42.31441,
+       "longitude": -83.74063
+      },
+      {
+       "latitude": 42.31606,
+       "longitude": -83.73972
+      },
+      {
+       "latitude": 42.31648,
+       "longitude": -83.73949
+      },
+      {
+       "latitude": 42.31689,
+       "longitude": -83.73927
+      },
+      {
+       "latitude": 42.31757,
+       "longitude": -83.73888
+      },
+      {
+       "latitude": 42.31795,
+       "longitude": -83.73865
+      },
+      {
+       "latitude": 42.31811,
+       "longitude": -83.73853
+      },
+      {
+       "latitude": 42.3183,
+       "longitude": -83.73837
+      },
+      {
+       "latitude": 42.31849,
+       "longitude": -83.73818
+      },
+      {
+       "latitude": 42.31876,
+       "longitude": -83.73785
+      },
+      {
+       "latitude": 42.31881,
+       "longitude": -83.73779
+      },
+      {
+       "latitude": 42.3189,
+       "longitude": -83.73766
+      },
+      {
+       "latitude": 42.31904,
+       "longitude": -83.73746
+      },
+      {
+       "latitude": 42.31923,
+       "longitude": -83.73709
+      },
+      {
+       "latitude": 42.31934,
+       "longitude": -83.73686
+      },
+      {
+       "latitude": 42.31948,
+       "longitude": -83.73654
+      },
+      {
+       "latitude": 42.31956,
+       "longitude": -83.73629
+      },
+      {
+       "latitude": 42.31973,
+       "longitude": -83.73566
+      },
+      {
+       "latitude": 42.31976,
+       "longitude": -83.73554
+      },
+      {
+       "latitude": 42.31981,
+       "longitude": -83.73532
+      },
+      {
+       "latitude": 42.32,
+       "longitude": -83.7344
+      },
+      {
+       "latitude": 42.32016,
+       "longitude": -83.73394
+      },
+      {
+       "latitude": 42.32035,
+       "longitude": -83.73305
+      },
+      {
+       "latitude": 42.32057,
+       "longitude": -83.732
+      },
+      {
+       "latitude": 42.32084,
+       "longitude": -83.73082
+      },
+      {
+       "latitude": 42.32103,
+       "longitude": -83.72994
+      },
+      {
+       "latitude": 42.32176,
+       "longitude": -83.72668
+      },
+      {
+       "latitude": 42.32203,
+       "longitude": -83.72543
+      },
+      {
+       "latitude": 42.32234,
+       "longitude": -83.72381
+      },
+      {
+       "latitude": 42.32258,
+       "longitude": -83.7223
+      },
+      {
+       "latitude": 42.32263,
+       "longitude": -83.72192
+      },
+      {
+       "latitude": 42.32284,
+       "longitude": -83.72028
+      },
+      {
+       "latitude": 42.32315,
+       "longitude": -83.71763
+      },
+      {
+       "latitude": 42.32333,
+       "longitude": -83.7161
+      },
+      {
+       "latitude": 42.32336,
+       "longitude": -83.71582
+      },
+      {
+       "latitude": 42.32348,
+       "longitude": -83.71478
+      },
+      {
+       "latitude": 42.32365,
+       "longitude": -83.71343
+      },
+      {
+       "latitude": 42.32372,
+       "longitude": -83.71279
+      },
+      {
+       "latitude": 42.32385,
+       "longitude": -83.71142
+      },
+      {
+       "latitude": 42.32387,
+       "longitude": -83.71114
+      },
+      {
+       "latitude": 42.32394,
+       "longitude": -83.70989
+      },
+      {
+       "latitude": 42.32395,
+       "longitude": -83.70865
+      },
+      {
+       "latitude": 42.32395,
+       "longitude": -83.70789
+      },
+      {
+       "latitude": 42.32394,
+       "longitude": -83.70762
+      },
+      {
+       "latitude": 42.32392,
+       "longitude": -83.70678
+      },
+      {
+       "latitude": 42.32377,
+       "longitude": -83.70342
+      },
+      {
+       "latitude": 42.32377,
+       "longitude": -83.70324
+      },
+      {
+       "latitude": 42.32361,
+       "longitude": -83.69984
+      },
+      {
+       "latitude": 42.3236,
+       "longitude": -83.69959
+      },
+      {
+       "latitude": 42.32355,
+       "longitude": -83.6983
+      },
+      {
+       "latitude": 42.32354,
+       "longitude": -83.69807
+      },
+      {
+       "latitude": 42.32352,
+       "longitude": -83.69765
+      },
+      {
+       "latitude": 42.3235,
+       "longitude": -83.6974
+      },
+      {
+       "latitude": 42.32349,
+       "longitude": -83.69732
+      },
+      {
+       "latitude": 42.3235,
+       "longitude": -83.69715
+      },
+      {
+       "latitude": 42.32347,
+       "longitude": -83.69692
+      },
+      {
+       "latitude": 42.32337,
+       "longitude": -83.69636
+      },
+      {
+       "latitude": 42.32327,
+       "longitude": -83.69593
+      },
+      {
+       "latitude": 42.32276,
+       "longitude": -83.69385
+      },
+      {
+       "latitude": 42.32274,
+       "longitude": -83.6938
+      },
+      {
+       "latitude": 42.32262,
+       "longitude": -83.69315
+      },
+      {
+       "latitude": 42.32258,
+       "longitude": -83.69283
+      },
+      {
+       "latitude": 42.32253,
+       "longitude": -83.69217
+      },
+      {
+       "latitude": 42.32251,
+       "longitude": -83.6915
+      },
+      {
+       "latitude": 42.32254,
+       "longitude": -83.69094
+      },
+      {
+       "latitude": 42.32256,
+       "longitude": -83.69071
+      },
+      {
+       "latitude": 42.3226,
+       "longitude": -83.6904
+      },
+      {
+       "latitude": 42.32262,
+       "longitude": -83.69027
+      },
+      {
+       "latitude": 42.32263,
+       "longitude": -83.6902
+      },
+      {
+       "latitude": 42.32268,
+       "longitude": -83.68979
+      },
+      {
+       "latitude": 42.32278,
+       "longitude": -83.68942
+      },
+      {
+       "latitude": 42.32299,
+       "longitude": -83.68874
+      },
+      {
+       "latitude": 42.32357,
+       "longitude": -83.68715
+      },
+      {
+       "latitude": 42.32383,
+       "longitude": -83.68643
+      },
+      {
+       "latitude": 42.32406,
+       "longitude": -83.68574
+      },
+      {
+       "latitude": 42.32417,
+       "longitude": -83.68533
+      },
+      {
+       "latitude": 42.32431,
+       "longitude": -83.68471
+      },
+      {
+       "latitude": 42.32437,
+       "longitude": -83.68434
+      },
+      {
+       "latitude": 42.3244,
+       "longitude": -83.68408
+      },
+      {
+       "latitude": 42.32445,
+       "longitude": -83.68351
+      },
+      {
+       "latitude": 42.32446,
+       "longitude": -83.68343
+      },
+      {
+       "latitude": 42.3246,
+       "longitude": -83.68208
+      },
+      {
+       "latitude": 42.32479,
+       "longitude": -83.68028
+      },
+      {
+       "latitude": 42.32481,
+       "longitude": -83.68008
+      },
+      {
+       "latitude": 42.32495,
+       "longitude": -83.67854
+      },
+      {
+       "latitude": 42.32505,
+       "longitude": -83.67723
+      },
+      {
+       "latitude": 42.32508,
+       "longitude": -83.67677
+      },
+      {
+       "latitude": 42.32511,
+       "longitude": -83.6758
+      },
+      {
+       "latitude": 42.32514,
+       "longitude": -83.67413
+      },
+      {
+       "latitude": 42.32518,
+       "longitude": -83.67188
+      },
+      {
+       "latitude": 42.32519,
+       "longitude": -83.67137
+      },
+      {
+       "latitude": 42.32536,
+       "longitude": -83.6616
+      },
+      {
+       "latitude": 42.3254,
+       "longitude": -83.66016
+      },
+      {
+       "latitude": 42.32547,
+       "longitude": -83.654
+      },
+      {
+       "latitude": 42.32552,
+       "longitude": -83.65116
+      },
+      {
+       "latitude": 42.32553,
+       "longitude": -83.6499
+      },
+      {
+       "latitude": 42.32554,
+       "longitude": -83.64923
+      },
+      {
+       "latitude": 42.32555,
+       "longitude": -83.64801
+      },
+      {
+       "latitude": 42.32558,
+       "longitude": -83.64543
+      },
+      {
+       "latitude": 42.32562,
+       "longitude": -83.64286
+      },
+      {
+       "latitude": 42.32564,
+       "longitude": -83.64139
+      },
+      {
+       "latitude": 42.32567,
+       "longitude": -83.63921
+      },
+      {
+       "latitude": 42.32573,
+       "longitude": -83.63811
+      },
+      {
+       "latitude": 42.32582,
+       "longitude": -83.637
+      },
+      {
+       "latitude": 42.32598,
+       "longitude": -83.63575
+      },
+      {
+       "latitude": 42.32612,
+       "longitude": -83.63487
+      },
+      {
+       "latitude": 42.32616,
+       "longitude": -83.6347
+      },
+      {
+       "latitude": 42.32638,
+       "longitude": -83.63363
+      },
+      {
+       "latitude": 42.32663,
+       "longitude": -83.63265
+      },
+      {
+       "latitude": 42.32677,
+       "longitude": -83.63214
+      },
+      {
+       "latitude": 42.32686,
+       "longitude": -83.63186
+      },
+      {
+       "latitude": 42.32705,
+       "longitude": -83.63126
+      },
+      {
+       "latitude": 42.32741,
+       "longitude": -83.63026
+      },
+      {
+       "latitude": 42.32781,
+       "longitude": -83.62926
+      },
+      {
+       "latitude": 42.32838,
+       "longitude": -83.62801
+      },
+      {
+       "latitude": 42.32842,
+       "longitude": -83.62793
+      },
+      {
+       "latitude": 42.32849,
+       "longitude": -83.62778
+      },
+      {
+       "latitude": 42.32908,
+       "longitude": -83.62646
+      },
+      {
+       "latitude": 42.33021,
+       "longitude": -83.62398
+      },
+      {
+       "latitude": 42.33119,
+       "longitude": -83.62182
+      },
+      {
+       "latitude": 42.33141,
+       "longitude": -83.62133
+      },
+      {
+       "latitude": 42.33786,
+       "longitude": -83.60706
+      },
+      {
+       "latitude": 42.33838,
+       "longitude": -83.60596
+      },
+      {
+       "latitude": 42.33844,
+       "longitude": -83.60583
+      },
+      {
+       "latitude": 42.33992,
+       "longitude": -83.60254
+      },
+      {
+       "latitude": 42.34039,
+       "longitude": -83.60159
+      },
+      {
+       "latitude": 42.34092,
+       "longitude": -83.60062
+      },
+      {
+       "latitude": 42.34131,
+       "longitude": -83.59999
+      },
+      {
+       "latitude": 42.34133,
+       "longitude": -83.59995
+      },
+      {
+       "latitude": 42.34192,
+       "longitude": -83.59907
+      },
+      {
+       "latitude": 42.34208,
+       "longitude": -83.59886
+      },
+      {
+       "latitude": 42.34256,
+       "longitude": -83.59823
+      },
+      {
+       "latitude": 42.34336,
+       "longitude": -83.5973
+      },
+      {
+       "latitude": 42.34401,
+       "longitude": -83.59663
+      },
+      {
+       "latitude": 42.34448,
+       "longitude": -83.59619
+      },
+      {
+       "latitude": 42.34525,
+       "longitude": -83.59555
+      },
+      {
+       "latitude": 42.34563,
+       "longitude": -83.59526
+      },
+      {
+       "latitude": 42.34632,
+       "longitude": -83.59479
+      },
+      {
+       "latitude": 42.34679,
+       "longitude": -83.59449
+      },
+      {
+       "latitude": 42.34804,
+       "longitude": -83.59367
+      },
+      {
+       "latitude": 42.34877,
+       "longitude": -83.59319
+      },
+      {
+       "latitude": 42.3491,
+       "longitude": -83.59299
+      },
+      {
+       "latitude": 42.34979,
+       "longitude": -83.59254
+      },
+      {
+       "latitude": 42.35209,
+       "longitude": -83.59105
+      },
+      {
+       "latitude": 42.35248,
+       "longitude": -83.59077
+      },
+      {
+       "latitude": 42.35299,
+       "longitude": -83.59037
+      },
+      {
+       "latitude": 42.35341,
+       "longitude": -83.59
+      },
+      {
+       "latitude": 42.35372,
+       "longitude": -83.58969
+      },
+      {
+       "latitude": 42.35411,
+       "longitude": -83.58928
+      },
+      {
+       "latitude": 42.35469,
+       "longitude": -83.58858
+      },
+      {
+       "latitude": 42.35516,
+       "longitude": -83.58794
+      },
+      {
+       "latitude": 42.35538,
+       "longitude": -83.58759
+      },
+      {
+       "latitude": 42.35571,
+       "longitude": -83.58706
+      },
+      {
+       "latitude": 42.35591,
+       "longitude": -83.58669
+      },
+      {
+       "latitude": 42.35611,
+       "longitude": -83.58629
+      },
+      {
+       "latitude": 42.35636,
+       "longitude": -83.58578
+      },
+      {
+       "latitude": 42.35665,
+       "longitude": -83.58509
+      },
+      {
+       "latitude": 42.35697,
+       "longitude": -83.58421
+      },
+      {
+       "latitude": 42.35705,
+       "longitude": -83.58398
+      },
+      {
+       "latitude": 42.35716,
+       "longitude": -83.58361
+      },
+      {
+       "latitude": 42.35745,
+       "longitude": -83.58262
+      },
+      {
+       "latitude": 42.35809,
+       "longitude": -83.58036
+      },
+      {
+       "latitude": 42.35911,
+       "longitude": -83.57676
+      },
+      {
+       "latitude": 42.35955,
+       "longitude": -83.5752
+      },
+      {
+       "latitude": 42.35973,
+       "longitude": -83.57455
+      },
+      {
+       "latitude": 42.36009,
+       "longitude": -83.57327
+      },
+      {
+       "latitude": 42.36168,
+       "longitude": -83.56771
+      },
+      {
+       "latitude": 42.36298,
+       "longitude": -83.56314
+      },
+      {
+       "latitude": 42.3631,
+       "longitude": -83.56268
+      },
+      {
+       "latitude": 42.36321,
+       "longitude": -83.56229
+      },
+      {
+       "latitude": 42.36328,
+       "longitude": -83.56203
+      },
+      {
+       "latitude": 42.36329,
+       "longitude": -83.56201
+      },
+      {
+       "latitude": 42.36386,
+       "longitude": -83.56002
+      },
+      {
+       "latitude": 42.36397,
+       "longitude": -83.55961
+      },
+      {
+       "latitude": 42.36555,
+       "longitude": -83.55405
+      },
+      {
+       "latitude": 42.36665,
+       "longitude": -83.55013
+      },
+      {
+       "latitude": 42.36713,
+       "longitude": -83.54841
+      },
+      {
+       "latitude": 42.36783,
+       "longitude": -83.54597
+      },
+      {
+       "latitude": 42.36793,
+       "longitude": -83.54563
+      },
+      {
+       "latitude": 42.36828,
+       "longitude": -83.54453
+      },
+      {
+       "latitude": 42.36877,
+       "longitude": -83.54319
+      },
+      {
+       "latitude": 42.36906,
+       "longitude": -83.54247
+      },
+      {
+       "latitude": 42.3694,
+       "longitude": -83.54176
+      },
+      {
+       "latitude": 42.36971,
+       "longitude": -83.54113
+      },
+      {
+       "latitude": 42.37021,
+       "longitude": -83.54025
+      },
+      {
+       "latitude": 42.37033,
+       "longitude": -83.54004
+      },
+      {
+       "latitude": 42.37061,
+       "longitude": -83.53958
+      },
+      {
+       "latitude": 42.37101,
+       "longitude": -83.53898
+      },
+      {
+       "latitude": 42.37126,
+       "longitude": -83.53862
+      },
+      {
+       "latitude": 42.37176,
+       "longitude": -83.53797
+      },
+      {
+       "latitude": 42.37227,
+       "longitude": -83.53735
+      },
+      {
+       "latitude": 42.37284,
+       "longitude": -83.53674
+      },
+      {
+       "latitude": 42.37333,
+       "longitude": -83.53623
+      },
+      {
+       "latitude": 42.37394,
+       "longitude": -83.53567
+      },
+      {
+       "latitude": 42.37553,
+       "longitude": -83.53428
+      },
+      {
+       "latitude": 42.37582,
+       "longitude": -83.53402
+      },
+      {
+       "latitude": 42.37832,
+       "longitude": -83.53183
+      },
+      {
+       "latitude": 42.37881,
+       "longitude": -83.53132
+      },
+      {
+       "latitude": 42.3791,
+       "longitude": -83.53096
+      },
+      {
+       "latitude": 42.37946,
+       "longitude": -83.53047
+      },
+      {
+       "latitude": 42.37977,
+       "longitude": -83.53001
+      },
+      {
+       "latitude": 42.38021,
+       "longitude": -83.52925
+      },
+      {
+       "latitude": 42.38041,
+       "longitude": -83.52883
+      },
+      {
+       "latitude": 42.38073,
+       "longitude": -83.52811
+      },
+      {
+       "latitude": 42.38093,
+       "longitude": -83.52756
+      },
+      {
+       "latitude": 42.381,
+       "longitude": -83.52733
+      },
+      {
+       "latitude": 42.38132,
+       "longitude": -83.52625
+      },
+      {
+       "latitude": 42.38146,
+       "longitude": -83.52555
+      },
+      {
+       "latitude": 42.38157,
+       "longitude": -83.52485
+      },
+      {
+       "latitude": 42.3816,
+       "longitude": -83.52458
+      },
+      {
+       "latitude": 42.38166,
+       "longitude": -83.52381
+      },
+      {
+       "latitude": 42.38168,
+       "longitude": -83.52306
+      },
+      {
+       "latitude": 42.38176,
+       "longitude": -83.52069
+      },
+      {
+       "latitude": 42.38176,
+       "longitude": -83.51971
+      },
+      {
+       "latitude": 42.38183,
+       "longitude": -83.51807
+      },
+      {
+       "latitude": 42.38183,
+       "longitude": -83.51805
+      },
+      {
+       "latitude": 42.38196,
+       "longitude": -83.51455
+      },
+      {
+       "latitude": 42.38213,
+       "longitude": -83.51031
+      },
+      {
+       "latitude": 42.38213,
+       "longitude": -83.51019
+      },
+      {
+       "latitude": 42.38213,
+       "longitude": -83.51007
+      },
+      {
+       "latitude": 42.38214,
+       "longitude": -83.5099
+      },
+      {
+       "latitude": 42.38217,
+       "longitude": -83.50845
+      },
+      {
+       "latitude": 42.38221,
+       "longitude": -83.50716
+      },
+      {
+       "latitude": 42.38226,
+       "longitude": -83.50579
+      },
+      {
+       "latitude": 42.38227,
+       "longitude": -83.50559
+      },
+      {
+       "latitude": 42.38234,
+       "longitude": -83.50424
+      },
+      {
+       "latitude": 42.38238,
+       "longitude": -83.50274
+      },
+      {
+       "latitude": 42.3824,
+       "longitude": -83.50222
+      },
+      {
+       "latitude": 42.38241,
+       "longitude": -83.5019
+      },
+      {
+       "latitude": 42.38242,
+       "longitude": -83.50165
+      },
+      {
+       "latitude": 42.38242,
+       "longitude": -83.50153
+      },
+      {
+       "latitude": 42.38243,
+       "longitude": -83.501
+      },
+      {
+       "latitude": 42.38248,
+       "longitude": -83.49997
+      },
+      {
+       "latitude": 42.38253,
+       "longitude": -83.49872
+      },
+      {
+       "latitude": 42.38256,
+       "longitude": -83.498
+      },
+      {
+       "latitude": 42.38263,
+       "longitude": -83.49609
+      },
+      {
+       "latitude": 42.38268,
+       "longitude": -83.49459
+      },
+      {
+       "latitude": 42.3827,
+       "longitude": -83.49404
+      },
+      {
+       "latitude": 42.38279,
+       "longitude": -83.49156
+      },
+      {
+       "latitude": 42.38292,
+       "longitude": -83.48759
+      },
+      {
+       "latitude": 42.38293,
+       "longitude": -83.48753
+      },
+      {
+       "latitude": 42.38305,
+       "longitude": -83.48424
+      },
+      {
+       "latitude": 42.38309,
+       "longitude": -83.48294
+      },
+      {
+       "latitude": 42.38313,
+       "longitude": -83.48163
+      },
+      {
+       "latitude": 42.38317,
+       "longitude": -83.48116
+      },
+      {
+       "latitude": 42.38319,
+       "longitude": -83.48099
+      },
+      {
+       "latitude": 42.38323,
+       "longitude": -83.48068
+      },
+      {
+       "latitude": 42.38329,
+       "longitude": -83.48032
+      },
+      {
+       "latitude": 42.38338,
+       "longitude": -83.47991
+      },
+      {
+       "latitude": 42.38352,
+       "longitude": -83.4794
+      },
+      {
+       "latitude": 42.3838,
+       "longitude": -83.47857
+      },
+      {
+       "latitude": 42.38393,
+       "longitude": -83.47825
+      },
+      {
+       "latitude": 42.38418,
+       "longitude": -83.47768
+      },
+      {
+       "latitude": 42.38435,
+       "longitude": -83.47735
+      },
+      {
+       "latitude": 42.38456,
+       "longitude": -83.47699
+      },
+      {
+       "latitude": 42.38479,
+       "longitude": -83.47666
+      },
+      {
+       "latitude": 42.38525,
+       "longitude": -83.47606
+      },
+      {
+       "latitude": 42.38533,
+       "longitude": -83.47596
+      },
+      {
+       "latitude": 42.38576,
+       "longitude": -83.47546
+      },
+      {
+       "latitude": 42.38602,
+       "longitude": -83.47517
+      },
+      {
+       "latitude": 42.38674,
+       "longitude": -83.4743
+      },
+      {
+       "latitude": 42.3869,
+       "longitude": -83.47412
+      },
+      {
+       "latitude": 42.38831,
+       "longitude": -83.47253
+      },
+      {
+       "latitude": 42.38851,
+       "longitude": -83.4723
+      },
+      {
+       "latitude": 42.38868,
+       "longitude": -83.47209
+      },
+      {
+       "latitude": 42.38879,
+       "longitude": -83.47193
+      },
+      {
+       "latitude": 42.38911,
+       "longitude": -83.47146
+      },
+      {
+       "latitude": 42.38932,
+       "longitude": -83.4711
+      },
+      {
+       "latitude": 42.3896,
+       "longitude": -83.47055
+      },
+      {
+       "latitude": 42.38975,
+       "longitude": -83.47018
+      },
+      {
+       "latitude": 42.38979,
+       "longitude": -83.47009
+      },
+      {
+       "latitude": 42.38996,
+       "longitude": -83.46965
+      },
+      {
+       "latitude": 42.39011,
+       "longitude": -83.46916
+      },
+      {
+       "latitude": 42.39024,
+       "longitude": -83.46868
+      },
+      {
+       "latitude": 42.39027,
+       "longitude": -83.46857
+      },
+      {
+       "latitude": 42.39051,
+       "longitude": -83.46737
+      },
+      {
+       "latitude": 42.39061,
+       "longitude": -83.46684
+      },
+      {
+       "latitude": 42.39063,
+       "longitude": -83.46673
+      },
+      {
+       "latitude": 42.39083,
+       "longitude": -83.46574
+      },
+      {
+       "latitude": 42.39087,
+       "longitude": -83.46555
+      },
+      {
+       "latitude": 42.39105,
+       "longitude": -83.46454
+      },
+      {
+       "latitude": 42.39114,
+       "longitude": -83.46386
+      },
+      {
+       "latitude": 42.39118,
+       "longitude": -83.46341
+      },
+      {
+       "latitude": 42.3912,
+       "longitude": -83.46291
+      },
+      {
+       "latitude": 42.3912,
+       "longitude": -83.46232
+      },
+      {
+       "latitude": 42.39117,
+       "longitude": -83.4615
+      },
+      {
+       "latitude": 42.3911,
+       "longitude": -83.46086
+      },
+      {
+       "latitude": 42.39098,
+       "longitude": -83.46013
+      },
+      {
+       "latitude": 42.39087,
+       "longitude": -83.45958
+      },
+      {
+       "latitude": 42.39074,
+       "longitude": -83.45908
+      },
+      {
+       "latitude": 42.39052,
+       "longitude": -83.45839
+      },
+      {
+       "latitude": 42.39032,
+       "longitude": -83.45784
+      },
+      {
+       "latitude": 42.38942,
+       "longitude": -83.45573
+      },
+      {
+       "latitude": 42.38827,
+       "longitude": -83.45304
+      },
+      {
+       "latitude": 42.38822,
+       "longitude": -83.45293
+      },
+      {
+       "latitude": 42.38789,
+       "longitude": -83.45215
+      },
+      {
+       "latitude": 42.38741,
+       "longitude": -83.451
+      },
+      {
+       "latitude": 42.38728,
+       "longitude": -83.45067
+      },
+      {
+       "latitude": 42.38717,
+       "longitude": -83.45031
+      },
+      {
+       "latitude": 42.38701,
+       "longitude": -83.44973
+      },
+      {
+       "latitude": 42.38695,
+       "longitude": -83.44949
+      },
+      {
+       "latitude": 42.38684,
+       "longitude": -83.44888
+      },
+      {
+       "latitude": 42.38679,
+       "longitude": -83.44849
+      },
+      {
+       "latitude": 42.38672,
+       "longitude": -83.44791
+      },
+      {
+       "latitude": 42.38668,
+       "longitude": -83.44736
+      },
+      {
+       "latitude": 42.38664,
+       "longitude": -83.44491
+      },
+      {
+       "latitude": 42.38664,
+       "longitude": -83.44446
+      },
+      {
+       "latitude": 42.38664,
+       "longitude": -83.44402
+      },
+      {
+       "latitude": 42.38664,
+       "longitude": -83.4439
+      },
+      {
+       "latitude": 42.38663,
+       "longitude": -83.44308
+      },
+      {
+       "latitude": 42.3866,
+       "longitude": -83.44027
+      },
+      {
+       "latitude": 42.38655,
+       "longitude": -83.43941
+      },
+      {
+       "latitude": 42.38648,
+       "longitude": -83.43851
+      },
+      {
+       "latitude": 42.38644,
+       "longitude": -83.43815
+      },
+      {
+       "latitude": 42.38633,
+       "longitude": -83.43731
+      },
+      {
+       "latitude": 42.38631,
+       "longitude": -83.43714
+      },
+      {
+       "latitude": 42.3862,
+       "longitude": -83.43639
+      },
+      {
+       "latitude": 42.38616,
+       "longitude": -83.43613
+      },
+      {
+       "latitude": 42.38613,
+       "longitude": -83.43598
+      },
+      {
+       "latitude": 42.38581,
+       "longitude": -83.4346
+      },
+      {
+       "latitude": 42.38564,
+       "longitude": -83.43396
+      },
+      {
+       "latitude": 42.38531,
+       "longitude": -83.43281
+      },
+      {
+       "latitude": 42.38525,
+       "longitude": -83.43265
+      },
+      {
+       "latitude": 42.38483,
+       "longitude": -83.43136
+      },
+      {
+       "latitude": 42.3847,
+       "longitude": -83.43095
+      },
+      {
+       "latitude": 42.38446,
+       "longitude": -83.43018
+      },
+      {
+       "latitude": 42.3844,
+       "longitude": -83.42998
+      },
+      {
+       "latitude": 42.38389,
+       "longitude": -83.42846
+      },
+      {
+       "latitude": 42.38345,
+       "longitude": -83.42712
+      },
+      {
+       "latitude": 42.38322,
+       "longitude": -83.42635
+      },
+      {
+       "latitude": 42.38311,
+       "longitude": -83.42589
+      },
+      {
+       "latitude": 42.38247,
+       "longitude": -83.42395
+      },
+      {
+       "latitude": 42.38222,
+       "longitude": -83.42312
+      },
+      {
+       "latitude": 42.38215,
+       "longitude": -83.42284
+      },
+      {
+       "latitude": 42.38199,
+       "longitude": -83.42217
+      },
+      {
+       "latitude": 42.38187,
+       "longitude": -83.42163
+      },
+      {
+       "latitude": 42.38171,
+       "longitude": -83.42073
+      },
+      {
+       "latitude": 42.38161,
+       "longitude": -83.41995
+      },
+      {
+       "latitude": 42.38157,
+       "longitude": -83.41968
+      },
+      {
+       "latitude": 42.38147,
+       "longitude": -83.41799
+      },
+      {
+       "latitude": 42.38146,
+       "longitude": -83.41702
+      },
+      {
+       "latitude": 42.38149,
+       "longitude": -83.41487
+      },
+      {
+       "latitude": 42.38151,
+       "longitude": -83.41396
+      },
+      {
+       "latitude": 42.38151,
+       "longitude": -83.41387
+      },
+      {
+       "latitude": 42.38156,
+       "longitude": -83.412
+      },
+      {
+       "latitude": 42.38162,
+       "longitude": -83.40941
+      },
+      {
+       "latitude": 42.38165,
+       "longitude": -83.4082
+      },
+      {
+       "latitude": 42.38172,
+       "longitude": -83.40547
+      },
+      {
+       "latitude": 42.38173,
+       "longitude": -83.40483
+      },
+      {
+       "latitude": 42.38174,
+       "longitude": -83.40442
+      },
+      {
+       "latitude": 42.38175,
+       "longitude": -83.40408
+      },
+      {
+       "latitude": 42.3818,
+       "longitude": -83.40245
+      },
+      {
+       "latitude": 42.3818,
+       "longitude": -83.40228
+      },
+      {
+       "latitude": 42.3818,
+       "longitude": -83.40212
+      },
+      {
+       "latitude": 42.38182,
+       "longitude": -83.40152
+      },
+      {
+       "latitude": 42.38182,
+       "longitude": -83.40106
+      },
+      {
+       "latitude": 42.38183,
+       "longitude": -83.40071
+      },
+      {
+       "latitude": 42.38186,
+       "longitude": -83.40001
+      },
+      {
+       "latitude": 42.38194,
+       "longitude": -83.39649
+      },
+      {
+       "latitude": 42.38196,
+       "longitude": -83.39585
+      },
+      {
+       "latitude": 42.38199,
+       "longitude": -83.39471
+      },
+      {
+       "latitude": 42.382,
+       "longitude": -83.39423
+      },
+      {
+       "latitude": 42.38203,
+       "longitude": -83.39285
+      },
+      {
+       "latitude": 42.38208,
+       "longitude": -83.391
+      },
+      {
+       "latitude": 42.38215,
+       "longitude": -83.38826
+      },
+      {
+       "latitude": 42.3822,
+       "longitude": -83.38623
+      },
+      {
+       "latitude": 42.38227,
+       "longitude": -83.38351
+      },
+      {
+       "latitude": 42.38231,
+       "longitude": -83.38215
+      },
+      {
+       "latitude": 42.38231,
+       "longitude": -83.38089
+      },
+      {
+       "latitude": 42.38232,
+       "longitude": -83.38012
+      },
+      {
+       "latitude": 42.38235,
+       "longitude": -83.37807
+      },
+      {
+       "latitude": 42.38235,
+       "longitude": -83.37793
+      },
+      {
+       "latitude": 42.38238,
+       "longitude": -83.37418
+      },
+      {
+       "latitude": 42.38239,
+       "longitude": -83.37292
+      },
+      {
+       "latitude": 42.38241,
+       "longitude": -83.37166
+      },
+      {
+       "latitude": 42.38254,
+       "longitude": -83.36668
+      },
+      {
+       "latitude": 42.38256,
+       "longitude": -83.36621
+      },
+      {
+       "latitude": 42.38257,
+       "longitude": -83.36569
+      },
+      {
+       "latitude": 42.38261,
+       "longitude": -83.36426
+      },
+      {
+       "latitude": 42.38264,
+       "longitude": -83.36328
+      },
+      {
+       "latitude": 42.38267,
+       "longitude": -83.36205
+      },
+      {
+       "latitude": 42.38267,
+       "longitude": -83.36166
+      },
+      {
+       "latitude": 42.38271,
+       "longitude": -83.35975
+      },
+      {
+       "latitude": 42.38273,
+       "longitude": -83.35925
+      },
+      {
+       "latitude": 42.38273,
+       "longitude": -83.3592
+      },
+      {
+       "latitude": 42.38273,
+       "longitude": -83.35916
+      },
+      {
+       "latitude": 42.38278,
+       "longitude": -83.35689
+      },
+      {
+       "latitude": 42.38283,
+       "longitude": -83.35463
+      },
+      {
+       "latitude": 42.38286,
+       "longitude": -83.35332
+      },
+      {
+       "latitude": 42.38288,
+       "longitude": -83.35208
+      },
+      {
+       "latitude": 42.38293,
+       "longitude": -83.35024
+      },
+      {
+       "latitude": 42.38294,
+       "longitude": -83.34994
+      },
+      {
+       "latitude": 42.38297,
+       "longitude": -83.34843
+      },
+      {
+       "latitude": 42.383,
+       "longitude": -83.34775
+      },
+      {
+       "latitude": 42.38302,
+       "longitude": -83.34721
+      },
+      {
+       "latitude": 42.38304,
+       "longitude": -83.3468
+      },
+      {
+       "latitude": 42.38308,
+       "longitude": -83.344
+      },
+      {
+       "latitude": 42.38309,
+       "longitude": -83.34354
+      },
+      {
+       "latitude": 42.38312,
+       "longitude": -83.34229
+      },
+      {
+       "latitude": 42.38316,
+       "longitude": -83.3407
+      },
+      {
+       "latitude": 42.38318,
+       "longitude": -83.33984
+      },
+      {
+       "latitude": 42.38319,
+       "longitude": -83.33953
+      },
+      {
+       "latitude": 42.3832,
+       "longitude": -83.3391
+      },
+      {
+       "latitude": 42.38324,
+       "longitude": -83.3378
+      },
+      {
+       "latitude": 42.38331,
+       "longitude": -83.335
+      },
+      {
+       "latitude": 42.38334,
+       "longitude": -83.33378
+      },
+      {
+       "latitude": 42.38335,
+       "longitude": -83.3336
+      },
+      {
+       "latitude": 42.38336,
+       "longitude": -83.33292
+      },
+      {
+       "latitude": 42.38338,
+       "longitude": -83.33238
+      },
+      {
+       "latitude": 42.38343,
+       "longitude": -83.33131
+      },
+      {
+       "latitude": 42.38359,
+       "longitude": -83.32821
+      },
+      {
+       "latitude": 42.38363,
+       "longitude": -83.3274
+      },
+      {
+       "latitude": 42.38364,
+       "longitude": -83.32726
+      },
+      {
+       "latitude": 42.38367,
+       "longitude": -83.32667
+      },
+      {
+       "latitude": 42.3837,
+       "longitude": -83.32601
+      },
+      {
+       "latitude": 42.38375,
+       "longitude": -83.32494
+      },
+      {
+       "latitude": 42.38381,
+       "longitude": -83.32381
+      },
+      {
+       "latitude": 42.38385,
+       "longitude": -83.32214
+      },
+      {
+       "latitude": 42.38387,
+       "longitude": -83.32102
+      },
+      {
+       "latitude": 42.38388,
+       "longitude": -83.32031
+      },
+      {
+       "latitude": 42.38389,
+       "longitude": -83.3194
+      },
+      {
+       "latitude": 42.38388,
+       "longitude": -83.31873
+      },
+      {
+       "latitude": 42.38392,
+       "longitude": -83.31514
+      },
+      {
+       "latitude": 42.38393,
+       "longitude": -83.31428
+      },
+      {
+       "latitude": 42.38393,
+       "longitude": -83.31421
+      },
+      {
+       "latitude": 42.38397,
+       "longitude": -83.31342
+      },
+      {
+       "latitude": 42.38406,
+       "longitude": -83.3127
+      },
+      {
+       "latitude": 42.3841,
+       "longitude": -83.31234
+      },
+      {
+       "latitude": 42.38424,
+       "longitude": -83.31137
+      },
+      {
+       "latitude": 42.38436,
+       "longitude": -83.31072
+      },
+      {
+       "latitude": 42.38451,
+       "longitude": -83.3098
+      },
+      {
+       "latitude": 42.38454,
+       "longitude": -83.30948
+      },
+      {
+       "latitude": 42.38457,
+       "longitude": -83.30925
+      },
+      {
+       "latitude": 42.38471,
+       "longitude": -83.30772
+      },
+      {
+       "latitude": 42.38472,
+       "longitude": -83.30761
+      },
+      {
+       "latitude": 42.38473,
+       "longitude": -83.30746
+      },
+      {
+       "latitude": 42.38473,
+       "longitude": -83.30736
+      },
+      {
+       "latitude": 42.38479,
+       "longitude": -83.30619
+      },
+      {
+       "latitude": 42.38489,
+       "longitude": -83.30431
+      },
+      {
+       "latitude": 42.38493,
+       "longitude": -83.30362
+      },
+      {
+       "latitude": 42.38494,
+       "longitude": -83.30351
+      },
+      {
+       "latitude": 42.38496,
+       "longitude": -83.30315
+      },
+      {
+       "latitude": 42.38505,
+       "longitude": -83.30124
+      },
+      {
+       "latitude": 42.38507,
+       "longitude": -83.30025
+      },
+      {
+       "latitude": 42.38506,
+       "longitude": -83.29951
+      },
+      {
+       "latitude": 42.385,
+       "longitude": -83.29834
+      },
+      {
+       "latitude": 42.38491,
+       "longitude": -83.29643
+      },
+      {
+       "latitude": 42.38487,
+       "longitude": -83.29537
+      },
+      {
+       "latitude": 42.38487,
+       "longitude": -83.29531
+      },
+      {
+       "latitude": 42.38485,
+       "longitude": -83.29412
+      },
+      {
+       "latitude": 42.38486,
+       "longitude": -83.29311
+      },
+      {
+       "latitude": 42.38492,
+       "longitude": -83.29052
+      },
+      {
+       "latitude": 42.38494,
+       "longitude": -83.28951
+      },
+      {
+       "latitude": 42.38496,
+       "longitude": -83.2888
+      },
+      {
+       "latitude": 42.38496,
+       "longitude": -83.28872
+      },
+      {
+       "latitude": 42.38498,
+       "longitude": -83.28818
+      },
+      {
+       "latitude": 42.38503,
+       "longitude": -83.28559
+      },
+      {
+       "latitude": 42.38507,
+       "longitude": -83.28394
+      },
+      {
+       "latitude": 42.38509,
+       "longitude": -83.28282
+      },
+      {
+       "latitude": 42.3851,
+       "longitude": -83.28224
+      },
+      {
+       "latitude": 42.38511,
+       "longitude": -83.28193
+      },
+      {
+       "latitude": 42.38514,
+       "longitude": -83.28082
+      },
+      {
+       "latitude": 42.38524,
+       "longitude": -83.27656
+      },
+      {
+       "latitude": 42.38524,
+       "longitude": -83.2764
+      },
+      {
+       "latitude": 42.38524,
+       "longitude": -83.27637
+      },
+      {
+       "latitude": 42.38524,
+       "longitude": -83.27624
+      },
+      {
+       "latitude": 42.38525,
+       "longitude": -83.27607
+      },
+      {
+       "latitude": 42.38525,
+       "longitude": -83.27589
+      },
+      {
+       "latitude": 42.38525,
+       "longitude": -83.27575
+      },
+      {
+       "latitude": 42.38525,
+       "longitude": -83.27565
+      },
+      {
+       "latitude": 42.38526,
+       "longitude": -83.27551
+      },
+      {
+       "latitude": 42.38526,
+       "longitude": -83.2752
+      },
+      {
+       "latitude": 42.38533,
+       "longitude": -83.2725
+      },
+      {
+       "latitude": 42.38542,
+       "longitude": -83.27111
+      },
+      {
+       "latitude": 42.3855,
+       "longitude": -83.27006
+      },
+      {
+       "latitude": 42.38557,
+       "longitude": -83.26888
+      },
+      {
+       "latitude": 42.38559,
+       "longitude": -83.26829
+      },
+      {
+       "latitude": 42.38559,
+       "longitude": -83.26821
+      },
+      {
+       "latitude": 42.3856,
+       "longitude": -83.26788
+      },
+      {
+       "latitude": 42.38561,
+       "longitude": -83.26641
+      },
+      {
+       "latitude": 42.38561,
+       "longitude": -83.26592
+      },
+      {
+       "latitude": 42.38561,
+       "longitude": -83.26576
+      },
+      {
+       "latitude": 42.3856,
+       "longitude": -83.26337
+      },
+      {
+       "latitude": 42.38553,
+       "longitude": -83.26167
+      },
+      {
+       "latitude": 42.38549,
+       "longitude": -83.2607
+      },
+      {
+       "latitude": 42.38547,
+       "longitude": -83.25907
+      },
+      {
+       "latitude": 42.38547,
+       "longitude": -83.25879
+      },
+      {
+       "latitude": 42.38543,
+       "longitude": -83.25742
+      },
+      {
+       "latitude": 42.38541,
+       "longitude": -83.25689
+      },
+      {
+       "latitude": 42.38541,
+       "longitude": -83.25656
+      },
+      {
+       "latitude": 42.38542,
+       "longitude": -83.25641
+      },
+      {
+       "latitude": 42.38542,
+       "longitude": -83.25618
+      },
+      {
+       "latitude": 42.38542,
+       "longitude": -83.25604
+      },
+      {
+       "latitude": 42.38541,
+       "longitude": -83.25571
+      },
+      {
+       "latitude": 42.38541,
+       "longitude": -83.25439
+      },
+      {
+       "latitude": 42.38538,
+       "longitude": -83.25098
+      },
+      {
+       "latitude": 42.38538,
+       "longitude": -83.2503
+      },
+      {
+       "latitude": 42.3854,
+       "longitude": -83.24914
+      },
+      {
+       "latitude": 42.38542,
+       "longitude": -83.24869
+      },
+      {
+       "latitude": 42.38545,
+       "longitude": -83.24669
+      },
+      {
+       "latitude": 42.38546,
+       "longitude": -83.24657
+      },
+      {
+       "latitude": 42.38546,
+       "longitude": -83.24633
+      },
+      {
+       "latitude": 42.38545,
+       "longitude": -83.24556
+      },
+      {
+       "latitude": 42.38543,
+       "longitude": -83.24523
+      },
+      {
+       "latitude": 42.3854,
+       "longitude": -83.24497
+      },
+      {
+       "latitude": 42.38534,
+       "longitude": -83.24452
+      },
+      {
+       "latitude": 42.38531,
+       "longitude": -83.24436
+      },
+      {
+       "latitude": 42.38525,
+       "longitude": -83.24409
+      },
+      {
+       "latitude": 42.3852,
+       "longitude": -83.24383
+      },
+      {
+       "latitude": 42.3851,
+       "longitude": -83.24349
+      },
+      {
+       "latitude": 42.38498,
+       "longitude": -83.24309
+      },
+      {
+       "latitude": 42.38495,
+       "longitude": -83.24302
+      },
+      {
+       "latitude": 42.38471,
+       "longitude": -83.24244
+      },
+      {
+       "latitude": 42.38458,
+       "longitude": -83.24216
+      },
+      {
+       "latitude": 42.38436,
+       "longitude": -83.24175
+      },
+      {
+       "latitude": 42.38414,
+       "longitude": -83.24139
+      },
+      {
+       "latitude": 42.38381,
+       "longitude": -83.24095
+      },
+      {
+       "latitude": 42.3836,
+       "longitude": -83.24069
+      },
+      {
+       "latitude": 42.38209,
+       "longitude": -83.23899
+      },
+      {
+       "latitude": 42.38206,
+       "longitude": -83.23895
+      },
+      {
+       "latitude": 42.3819,
+       "longitude": -83.23877
+      },
+      {
+       "latitude": 42.38133,
+       "longitude": -83.23811
+      },
+      {
+       "latitude": 42.38105,
+       "longitude": -83.23777
+      },
+      {
+       "latitude": 42.38086,
+       "longitude": -83.23752
+      },
+      {
+       "latitude": 42.38067,
+       "longitude": -83.23729
+      },
+      {
+       "latitude": 42.38021,
+       "longitude": -83.23664
+      },
+      {
+       "latitude": 42.38013,
+       "longitude": -83.23652
+      },
+      {
+       "latitude": 42.37976,
+       "longitude": -83.23597
+      },
+      {
+       "latitude": 42.37945,
+       "longitude": -83.23547
+      },
+      {
+       "latitude": 42.37902,
+       "longitude": -83.23469
+      },
+      {
+       "latitude": 42.37874,
+       "longitude": -83.23416
+      },
+      {
+       "latitude": 42.37862,
+       "longitude": -83.23388
+      },
+      {
+       "latitude": 42.3784,
+       "longitude": -83.23329
+      },
+      {
+       "latitude": 42.37822,
+       "longitude": -83.23268
+      },
+      {
+       "latitude": 42.37816,
+       "longitude": -83.23242
+      },
+      {
+       "latitude": 42.37808,
+       "longitude": -83.23204
+      },
+      {
+       "latitude": 42.37801,
+       "longitude": -83.23157
+      },
+      {
+       "latitude": 42.378,
+       "longitude": -83.2315
+      },
+      {
+       "latitude": 42.37795,
+       "longitude": -83.23094
+      },
+      {
+       "latitude": 42.37789,
+       "longitude": -83.22985
+      },
+      {
+       "latitude": 42.37786,
+       "longitude": -83.22928
+      },
+      {
+       "latitude": 42.37785,
+       "longitude": -83.22865
+      },
+      {
+       "latitude": 42.37785,
+       "longitude": -83.22753
+      },
+      {
+       "latitude": 42.37786,
+       "longitude": -83.22688
+      },
+      {
+       "latitude": 42.37791,
+       "longitude": -83.22561
+      },
+      {
+       "latitude": 42.37801,
+       "longitude": -83.22426
+      },
+      {
+       "latitude": 42.37809,
+       "longitude": -83.22343
+      },
+      {
+       "latitude": 42.37828,
+       "longitude": -83.22182
+      },
+      {
+       "latitude": 42.37836,
+       "longitude": -83.22118
+      },
+      {
+       "latitude": 42.37841,
+       "longitude": -83.22078
+      },
+      {
+       "latitude": 42.3785,
+       "longitude": -83.22
+      },
+      {
+       "latitude": 42.37858,
+       "longitude": -83.21897
+      },
+      {
+       "latitude": 42.37863,
+       "longitude": -83.21757
+      },
+      {
+       "latitude": 42.37863,
+       "longitude": -83.21732
+      },
+      {
+       "latitude": 42.37863,
+       "longitude": -83.21727
+      },
+      {
+       "latitude": 42.37863,
+       "longitude": -83.21711
+      },
+      {
+       "latitude": 42.37863,
+       "longitude": -83.21702
+      },
+      {
+       "latitude": 42.37863,
+       "longitude": -83.21692
+      },
+      {
+       "latitude": 42.37863,
+       "longitude": -83.21678
+      },
+      {
+       "latitude": 42.37863,
+       "longitude": -83.21669
+      },
+      {
+       "latitude": 42.37864,
+       "longitude": -83.21606
+      },
+      {
+       "latitude": 42.37866,
+       "longitude": -83.21274
+      },
+      {
+       "latitude": 42.37868,
+       "longitude": -83.2117
+      },
+      {
+       "latitude": 42.37871,
+       "longitude": -83.21045
+      },
+      {
+       "latitude": 42.37871,
+       "longitude": -83.21027
+      },
+      {
+       "latitude": 42.37886,
+       "longitude": -83.20743
+      },
+      {
+       "latitude": 42.37891,
+       "longitude": -83.20662
+      },
+      {
+       "latitude": 42.37895,
+       "longitude": -83.20582
+      },
+      {
+       "latitude": 42.37899,
+       "longitude": -83.20491
+      },
+      {
+       "latitude": 42.379,
+       "longitude": -83.20458
+      },
+      {
+       "latitude": 42.37902,
+       "longitude": -83.20383
+      },
+      {
+       "latitude": 42.37906,
+       "longitude": -83.19836
+      },
+      {
+       "latitude": 42.37906,
+       "longitude": -83.1983
+      },
+      {
+       "latitude": 42.37906,
+       "longitude": -83.19811
+      },
+      {
+       "latitude": 42.37906,
+       "longitude": -83.19671
+      },
+      {
+       "latitude": 42.37909,
+       "longitude": -83.19311
+      },
+      {
+       "latitude": 42.37913,
+       "longitude": -83.19258
+      },
+      {
+       "latitude": 42.37918,
+       "longitude": -83.19219
+      },
+      {
+       "latitude": 42.37922,
+       "longitude": -83.19195
+      },
+      {
+       "latitude": 42.37936,
+       "longitude": -83.19132
+      },
+      {
+       "latitude": 42.37953,
+       "longitude": -83.19072
+      },
+      {
+       "latitude": 42.37975,
+       "longitude": -83.1901
+      },
+      {
+       "latitude": 42.37977,
+       "longitude": -83.19005
+      },
+      {
+       "latitude": 42.37991,
+       "longitude": -83.18967
+      },
+      {
+       "latitude": 42.38022,
+       "longitude": -83.1888
+      },
+      {
+       "latitude": 42.38033,
+       "longitude": -83.18848
+      },
+      {
+       "latitude": 42.38047,
+       "longitude": -83.1881
+      },
+      {
+       "latitude": 42.38126,
+       "longitude": -83.18595
+      },
+      {
+       "latitude": 42.38161,
+       "longitude": -83.18492
+      },
+      {
+       "latitude": 42.38186,
+       "longitude": -83.18406
+      },
+      {
+       "latitude": 42.38202,
+       "longitude": -83.18343
+      },
+      {
+       "latitude": 42.38207,
+       "longitude": -83.18322
+      },
+      {
+       "latitude": 42.38211,
+       "longitude": -83.18307
+      },
+      {
+       "latitude": 42.38308,
+       "longitude": -83.17862
+      },
+      {
+       "latitude": 42.38314,
+       "longitude": -83.17836
+      },
+      {
+       "latitude": 42.38316,
+       "longitude": -83.17828
+      },
+      {
+       "latitude": 42.38346,
+       "longitude": -83.17691
+      },
+      {
+       "latitude": 42.38364,
+       "longitude": -83.1761
+      },
+      {
+       "latitude": 42.38365,
+       "longitude": -83.17605
+      },
+      {
+       "latitude": 42.38462,
+       "longitude": -83.17155
+      },
+      {
+       "latitude": 42.38474,
+       "longitude": -83.17098
+      },
+      {
+       "latitude": 42.38491,
+       "longitude": -83.17005
+      },
+      {
+       "latitude": 42.38499,
+       "longitude": -83.16954
+      },
+      {
+       "latitude": 42.38508,
+       "longitude": -83.16882
+      },
+      {
+       "latitude": 42.38511,
+       "longitude": -83.16858
+      },
+      {
+       "latitude": 42.38521,
+       "longitude": -83.16746
+      },
+      {
+       "latitude": 42.38525,
+       "longitude": -83.16686
+      },
+      {
+       "latitude": 42.38525,
+       "longitude": -83.16668
+      },
+      {
+       "latitude": 42.38526,
+       "longitude": -83.1665
+      },
+      {
+       "latitude": 42.38527,
+       "longitude": -83.16621
+      },
+      {
+       "latitude": 42.38528,
+       "longitude": -83.16484
+      },
+      {
+       "latitude": 42.38528,
+       "longitude": -83.16474
+      },
+      {
+       "latitude": 42.38525,
+       "longitude": -83.1604
+      },
+      {
+       "latitude": 42.38525,
+       "longitude": -83.15911
+      },
+      {
+       "latitude": 42.38524,
+       "longitude": -83.15896
+      },
+      {
+       "latitude": 42.38524,
+       "longitude": -83.15872
+      },
+      {
+       "latitude": 42.38524,
+       "longitude": -83.15784
+      },
+      {
+       "latitude": 42.38524,
+       "longitude": -83.15716
+      },
+      {
+       "latitude": 42.38524,
+       "longitude": -83.15701
+      },
+      {
+       "latitude": 42.38523,
+       "longitude": -83.15663
+      },
+      {
+       "latitude": 42.38522,
+       "longitude": -83.15616
+      },
+      {
+       "latitude": 42.38517,
+       "longitude": -83.15525
+      },
+      {
+       "latitude": 42.38509,
+       "longitude": -83.15457
+      },
+      {
+       "latitude": 42.38506,
+       "longitude": -83.15432
+      },
+      {
+       "latitude": 42.38496,
+       "longitude": -83.15378
+      },
+      {
+       "latitude": 42.38487,
+       "longitude": -83.15333
+      },
+      {
+       "latitude": 42.38475,
+       "longitude": -83.15279
+      },
+      {
+       "latitude": 42.3846,
+       "longitude": -83.15223
+      },
+      {
+       "latitude": 42.38448,
+       "longitude": -83.15185
+      },
+      {
+       "latitude": 42.38432,
+       "longitude": -83.15141
+      },
+      {
+       "latitude": 42.38403,
+       "longitude": -83.15068
+      },
+      {
+       "latitude": 42.38371,
+       "longitude": -83.14999
+      },
+      {
+       "latitude": 42.38333,
+       "longitude": -83.14936
+      },
+      {
+       "latitude": 42.38317,
+       "longitude": -83.14909
+      },
+      {
+       "latitude": 42.38314,
+       "longitude": -83.14904
+      },
+      {
+       "latitude": 42.383,
+       "longitude": -83.14883
+      },
+      {
+       "latitude": 42.3828,
+       "longitude": -83.14853
+      },
+      {
+       "latitude": 42.38246,
+       "longitude": -83.14811
+      },
+      {
+       "latitude": 42.38222,
+       "longitude": -83.14786
+      },
+      {
+       "latitude": 42.38186,
+       "longitude": -83.14753
+      },
+      {
+       "latitude": 42.38152,
+       "longitude": -83.14725
+      },
+      {
+       "latitude": 42.381,
+       "longitude": -83.14691
+      },
+      {
+       "latitude": 42.38063,
+       "longitude": -83.14672
+      },
+      {
+       "latitude": 42.38044,
+       "longitude": -83.14664
+      },
+      {
+       "latitude": 42.38003,
+       "longitude": -83.1465
+      },
+      {
+       "latitude": 42.37963,
+       "longitude": -83.14641
+      },
+      {
+       "latitude": 42.37945,
+       "longitude": -83.14637
+      },
+      {
+       "latitude": 42.37918,
+       "longitude": -83.14635
+      },
+      {
+       "latitude": 42.37883,
+       "longitude": -83.14633
+      },
+      {
+       "latitude": 42.37836,
+       "longitude": -83.14634
+      },
+      {
+       "latitude": 42.37724,
+       "longitude": -83.14639
+      },
+      {
+       "latitude": 42.37688,
+       "longitude": -83.1464
+      },
+      {
+       "latitude": 42.37598,
+       "longitude": -83.14645
+      },
+      {
+       "latitude": 42.3756,
+       "longitude": -83.14646
+      },
+      {
+       "latitude": 42.37545,
+       "longitude": -83.14647
+      },
+      {
+       "latitude": 42.37536,
+       "longitude": -83.14647
+      },
+      {
+       "latitude": 42.37471,
+       "longitude": -83.14646
+      },
+      {
+       "latitude": 42.37412,
+       "longitude": -83.1464
+      },
+      {
+       "latitude": 42.37378,
+       "longitude": -83.14634
+      },
+      {
+       "latitude": 42.37333,
+       "longitude": -83.14623
+      },
+      {
+       "latitude": 42.37283,
+       "longitude": -83.14607
+      },
+      {
+       "latitude": 42.37233,
+       "longitude": -83.14587
+      },
+      {
+       "latitude": 42.37183,
+       "longitude": -83.14562
+      },
+      {
+       "latitude": 42.37124,
+       "longitude": -83.14527
+      },
+      {
+       "latitude": 42.37098,
+       "longitude": -83.14509
+      },
+      {
+       "latitude": 42.37043,
+       "longitude": -83.14468
+      },
+      {
+       "latitude": 42.37042,
+       "longitude": -83.14467
+      },
+      {
+       "latitude": 42.37027,
+       "longitude": -83.14453
+      },
+      {
+       "latitude": 42.36993,
+       "longitude": -83.14422
+      },
+      {
+       "latitude": 42.36967,
+       "longitude": -83.14395
+      },
+      {
+       "latitude": 42.36929,
+       "longitude": -83.14349
+      },
+      {
+       "latitude": 42.36893,
+       "longitude": -83.14298
+      },
+      {
+       "latitude": 42.36877,
+       "longitude": -83.1427
+      },
+      {
+       "latitude": 42.36862,
+       "longitude": -83.14242
+      },
+      {
+       "latitude": 42.36833,
+       "longitude": -83.14181
+      },
+      {
+       "latitude": 42.36817,
+       "longitude": -83.14141
+      },
+      {
+       "latitude": 42.36762,
+       "longitude": -83.13994
+      },
+      {
+       "latitude": 42.36758,
+       "longitude": -83.13983
+      },
+      {
+       "latitude": 42.36717,
+       "longitude": -83.13872
+      },
+      {
+       "latitude": 42.3669,
+       "longitude": -83.13799
+      },
+      {
+       "latitude": 42.36544,
+       "longitude": -83.13407
+      },
+      {
+       "latitude": 42.36517,
+       "longitude": -83.13333
+      },
+      {
+       "latitude": 42.36512,
+       "longitude": -83.1332
+      },
+      {
+       "latitude": 42.36442,
+       "longitude": -83.13132
+      },
+      {
+       "latitude": 42.36439,
+       "longitude": -83.13125
+      },
+      {
+       "latitude": 42.36328,
+       "longitude": -83.12824
+      },
+      {
+       "latitude": 42.36288,
+       "longitude": -83.12718
+      },
+      {
+       "latitude": 42.36283,
+       "longitude": -83.12704
+      },
+      {
+       "latitude": 42.36275,
+       "longitude": -83.12681
+      },
+      {
+       "latitude": 42.36269,
+       "longitude": -83.12667
+      },
+      {
+       "latitude": 42.36256,
+       "longitude": -83.12632
+      },
+      {
+       "latitude": 42.36213,
+       "longitude": -83.1252
+      },
+      {
+       "latitude": 42.36107,
+       "longitude": -83.12256
+      },
+      {
+       "latitude": 42.36103,
+       "longitude": -83.12247
+      },
+      {
+       "latitude": 42.36027,
+       "longitude": -83.12061
+      },
+      {
+       "latitude": 42.35991,
+       "longitude": -83.11973
+      },
+      {
+       "latitude": 42.35869,
+       "longitude": -83.11668
+      },
+      {
+       "latitude": 42.3586,
+       "longitude": -83.11648
+      },
+      {
+       "latitude": 42.35847,
+       "longitude": -83.11619
+      },
+      {
+       "latitude": 42.35844,
+       "longitude": -83.11612
+      },
+      {
+       "latitude": 42.35838,
+       "longitude": -83.11597
+      },
+      {
+       "latitude": 42.35791,
+       "longitude": -83.11497
+      },
+      {
+       "latitude": 42.35769,
+       "longitude": -83.11451
+      },
+      {
+       "latitude": 42.35715,
+       "longitude": -83.11339
+      },
+      {
+       "latitude": 42.35659,
+       "longitude": -83.11226
+      },
+      {
+       "latitude": 42.35656,
+       "longitude": -83.11221
+      },
+      {
+       "latitude": 42.35599,
+       "longitude": -83.11106
+      },
+      {
+       "latitude": 42.35595,
+       "longitude": -83.11098
+      },
+      {
+       "latitude": 42.35588,
+       "longitude": -83.11083
+      },
+      {
+       "latitude": 42.35573,
+       "longitude": -83.11053
+      },
+      {
+       "latitude": 42.35566,
+       "longitude": -83.11039
+      },
+      {
+       "latitude": 42.35545,
+       "longitude": -83.10996
+      },
+      {
+       "latitude": 42.35513,
+       "longitude": -83.10923
+      },
+      {
+       "latitude": 42.35485,
+       "longitude": -83.10851
+      },
+      {
+       "latitude": 42.35463,
+       "longitude": -83.10781
+      },
+      {
+       "latitude": 42.35424,
+       "longitude": -83.1065
+      },
+      {
+       "latitude": 42.3542,
+       "longitude": -83.10637
+      },
+      {
+       "latitude": 42.35407,
+       "longitude": -83.10593
+      },
+      {
+       "latitude": 42.3539,
+       "longitude": -83.10538
+      },
+      {
+       "latitude": 42.3538,
+       "longitude": -83.10507
+      },
+      {
+       "latitude": 42.35356,
+       "longitude": -83.1044
+      },
+      {
+       "latitude": 42.35342,
+       "longitude": -83.10403
+      },
+      {
+       "latitude": 42.35334,
+       "longitude": -83.10386
+      },
+      {
+       "latitude": 42.35295,
+       "longitude": -83.10303
+      },
+      {
+       "latitude": 42.35254,
+       "longitude": -83.10229
+      },
+      {
+       "latitude": 42.35215,
+       "longitude": -83.10165
+      },
+      {
+       "latitude": 42.35173,
+       "longitude": -83.10106
+      },
+      {
+       "latitude": 42.35137,
+       "longitude": -83.10059
+      },
+      {
+       "latitude": 42.35132,
+       "longitude": -83.10053
+      },
+      {
+       "latitude": 42.35105,
+       "longitude": -83.10021
+      },
+      {
+       "latitude": 42.35088,
+       "longitude": -83.10002
+      },
+      {
+       "latitude": 42.35073,
+       "longitude": -83.09987
+      },
+      {
+       "latitude": 42.35063,
+       "longitude": -83.09977
+      },
+      {
+       "latitude": 42.35056,
+       "longitude": -83.0997
+      },
+      {
+       "latitude": 42.35041,
+       "longitude": -83.09955
+      },
+      {
+       "latitude": 42.35027,
+       "longitude": -83.09941
+      },
+      {
+       "latitude": 42.35019,
+       "longitude": -83.09933
+      },
+      {
+       "latitude": 42.35007,
+       "longitude": -83.09923
+      },
+      {
+       "latitude": 42.35003,
+       "longitude": -83.09919
+      },
+      {
+       "latitude": 42.34995,
+       "longitude": -83.09912
+      },
+      {
+       "latitude": 42.34992,
+       "longitude": -83.0991
+      },
+      {
+       "latitude": 42.34985,
+       "longitude": -83.09904
+      },
+      {
+       "latitude": 42.34963,
+       "longitude": -83.09886
+      },
+      {
+       "latitude": 42.34935,
+       "longitude": -83.09864
+      },
+      {
+       "latitude": 42.34876,
+       "longitude": -83.09825
+      },
+      {
+       "latitude": 42.34652,
+       "longitude": -83.09692
+      },
+      {
+       "latitude": 42.3464,
+       "longitude": -83.09686
+      },
+      {
+       "latitude": 42.34633,
+       "longitude": -83.09682
+      },
+      {
+       "latitude": 42.34604,
+       "longitude": -83.09666
+      },
+      {
+       "latitude": 42.34573,
+       "longitude": -83.09647
+      },
+      {
+       "latitude": 42.34569,
+       "longitude": -83.09645
+      },
+      {
+       "latitude": 42.34531,
+       "longitude": -83.09621
+      },
+      {
+       "latitude": 42.34377,
+       "longitude": -83.09533
+      },
+      {
+       "latitude": 42.34339,
+       "longitude": -83.09509
+      },
+      {
+       "latitude": 42.34303,
+       "longitude": -83.09487
+      },
+      {
+       "latitude": 42.34292,
+       "longitude": -83.0948
+      },
+      {
+       "latitude": 42.3426,
+       "longitude": -83.09462
+      },
+      {
+       "latitude": 42.34234,
+       "longitude": -83.09447
+      },
+      {
+       "latitude": 42.342,
+       "longitude": -83.09427
+      },
+      {
+       "latitude": 42.34131,
+       "longitude": -83.09386
+      },
+      {
+       "latitude": 42.34106,
+       "longitude": -83.09372
+      },
+      {
+       "latitude": 42.341,
+       "longitude": -83.09368
+      },
+      {
+       "latitude": 42.33922,
+       "longitude": -83.09263
+      },
+      {
+       "latitude": 42.33911,
+       "longitude": -83.09256
+      },
+      {
+       "latitude": 42.33895,
+       "longitude": -83.09246
+      },
+      {
+       "latitude": 42.33774,
+       "longitude": -83.09174
+      },
+      {
+       "latitude": 42.33693,
+       "longitude": -83.09126
+      },
+      {
+       "latitude": 42.33652,
+       "longitude": -83.09101
+      },
+      {
+       "latitude": 42.33621,
+       "longitude": -83.09077
+      },
+      {
+       "latitude": 42.33607,
+       "longitude": -83.09065
+      },
+      {
+       "latitude": 42.33601,
+       "longitude": -83.0906
+      },
+      {
+       "latitude": 42.33593,
+       "longitude": -83.09054
+      },
+      {
+       "latitude": 42.33574,
+       "longitude": -83.09031
+      },
+      {
+       "latitude": 42.33536,
+       "longitude": -83.09
+      },
+      {
+       "latitude": 42.33494,
+       "longitude": -83.08965
+      },
+      {
+       "latitude": 42.33441,
+       "longitude": -83.08916
+      },
+      {
+       "latitude": 42.33344,
+       "longitude": -83.08818
+      },
+      {
+       "latitude": 42.33313,
+       "longitude": -83.08782
+      },
+      {
+       "latitude": 42.33294,
+       "longitude": -83.08756
+      },
+      {
+       "latitude": 42.33274,
+       "longitude": -83.08723
+      },
+      {
+       "latitude": 42.3326,
+       "longitude": -83.08699
+      },
+      {
+       "latitude": 42.33241,
+       "longitude": -83.08656
+      },
+      {
+       "latitude": 42.33229,
+       "longitude": -83.08623
+      },
+      {
+       "latitude": 42.33215,
+       "longitude": -83.08576
+      },
+      {
+       "latitude": 42.33208,
+       "longitude": -83.08557
+      },
+      {
+       "latitude": 42.33206,
+       "longitude": -83.08549
+      },
+      {
+       "latitude": 42.33202,
+       "longitude": -83.08528
+      },
+      {
+       "latitude": 42.33199,
+       "longitude": -83.08517
+      },
+      {
+       "latitude": 42.33198,
+       "longitude": -83.0851
+      },
+      {
+       "latitude": 42.33194,
+       "longitude": -83.08481
+      },
+      {
+       "latitude": 42.33188,
+       "longitude": -83.08436
+      },
+      {
+       "latitude": 42.33185,
+       "longitude": -83.08397
+      },
+      {
+       "latitude": 42.33184,
+       "longitude": -83.08378
+      },
+      {
+       "latitude": 42.33183,
+       "longitude": -83.08347
+      },
+      {
+       "latitude": 42.33184,
+       "longitude": -83.08299
+      },
+      {
+       "latitude": 42.33189,
+       "longitude": -83.08205
+      },
+      {
+       "latitude": 42.33199,
+       "longitude": -83.08035
+      },
+      {
+       "latitude": 42.33201,
+       "longitude": -83.08001
+      },
+      {
+       "latitude": 42.33206,
+       "longitude": -83.07964
+      },
+      {
+       "latitude": 42.3321,
+       "longitude": -83.079
+      },
+      {
+       "latitude": 42.33212,
+       "longitude": -83.07861
+      },
+      {
+       "latitude": 42.33219,
+       "longitude": -83.0776
+      },
+      {
+       "latitude": 42.33221,
+       "longitude": -83.07727
+      },
+      {
+       "latitude": 42.33222,
+       "longitude": -83.077
+      },
+      {
+       "latitude": 42.33225,
+       "longitude": -83.07667
+      },
+      {
+       "latitude": 42.3323,
+       "longitude": -83.07613
+      },
+      {
+       "latitude": 42.33241,
+       "longitude": -83.07553
+      },
+      {
+       "latitude": 42.33256,
+       "longitude": -83.07487
+      },
+      {
+       "latitude": 42.33314,
+       "longitude": -83.07301
+      },
+      {
+       "latitude": 42.33317,
+       "longitude": -83.07289
+      },
+      {
+       "latitude": 42.33329,
+       "longitude": -83.07241
+      },
+      {
+       "latitude": 42.33329,
+       "longitude": -83.07236
+      },
+      {
+       "latitude": 42.33334,
+       "longitude": -83.07216
+      },
+      {
+       "latitude": 42.33338,
+       "longitude": -83.07183
+      },
+      {
+       "latitude": 42.33343,
+       "longitude": -83.07122
+      },
+      {
+       "latitude": 42.33343,
+       "longitude": -83.07111
+      },
+      {
+       "latitude": 42.33347,
+       "longitude": -83.07068
+      },
+      {
+       "latitude": 42.33348,
+       "longitude": -83.07062
+      },
+      {
+       "latitude": 42.33351,
+       "longitude": -83.07041
+      },
+      {
+       "latitude": 42.33365,
+       "longitude": -83.06993
+      },
+      {
+       "latitude": 42.33392,
+       "longitude": -83.06925
+      },
+      {
+       "latitude": 42.33405,
+       "longitude": -83.06891
+      },
+      {
+       "latitude": 42.33417,
+       "longitude": -83.06849
+      },
+      {
+       "latitude": 42.33437,
+       "longitude": -83.06764
+      },
+      {
+       "latitude": 42.33444,
+       "longitude": -83.06735
+      },
+      {
+       "latitude": 42.33452,
+       "longitude": -83.06701
+      },
+      {
+       "latitude": 42.33454,
+       "longitude": -83.06689
+      },
+      {
+       "latitude": 42.33458,
+       "longitude": -83.0666
+      },
+      {
+       "latitude": 42.33459,
+       "longitude": -83.06653
+      },
+      {
+       "latitude": 42.33458,
+       "longitude": -83.0662
+      },
+      {
+       "latitude": 42.33458,
+       "longitude": -83.06616
+      },
+      {
+       "latitude": 42.33454,
+       "longitude": -83.06589
+      },
+      {
+       "latitude": 42.33452,
+       "longitude": -83.0658
+      },
+      {
+       "latitude": 42.33448,
+       "longitude": -83.06562
+      },
+      {
+       "latitude": 42.33442,
+       "longitude": -83.06545
+      },
+      {
+       "latitude": 42.3343,
+       "longitude": -83.06516
+      },
+      {
+       "latitude": 42.33345,
+       "longitude": -83.06397
+      },
+      {
+       "latitude": 42.33318,
+       "longitude": -83.0636
+      },
+      {
+       "latitude": 42.33216,
+       "longitude": -83.06256
+      },
+      {
+       "latitude": 42.33187,
+       "longitude": -83.0622
+      },
+      {
+       "latitude": 42.33164,
+       "longitude": -83.06198
+      },
+      {
+       "latitude": 42.33155,
+       "longitude": -83.06187
+      },
+      {
+       "latitude": 42.33141,
+       "longitude": -83.06168
+      },
+      {
+       "latitude": 42.331,
+       "longitude": -83.06121
+      },
+      {
+       "latitude": 42.33082,
+       "longitude": -83.06099
+      },
+      {
+       "latitude": 42.33055,
+       "longitude": -83.06066
+      },
+      {
+       "latitude": 42.33012,
+       "longitude": -83.06009
+      },
+      {
+       "latitude": 42.32993,
+       "longitude": -83.05984
+      },
+      {
+       "latitude": 42.32948,
+       "longitude": -83.05923
+      },
+      {
+       "latitude": 42.32879,
+       "longitude": -83.05823
+      },
+      {
+       "latitude": 42.32848,
+       "longitude": -83.05778
+      },
+      {
+       "latitude": 42.32844,
+       "longitude": -83.05772
+      },
+      {
+       "latitude": 42.3279,
+       "longitude": -83.05691
+      },
+      {
+       "latitude": 42.32782,
+       "longitude": -83.0568
+      },
+      {
+       "latitude": 42.32772,
+       "longitude": -83.05664
+      },
+      {
+       "latitude": 42.32766,
+       "longitude": -83.05655
+      },
+      {
+       "latitude": 42.32736,
+       "longitude": -83.05605
+      },
+      {
+       "latitude": 42.32714,
+       "longitude": -83.05563
+      },
+      {
+       "latitude": 42.3271,
+       "longitude": -83.05553
+      },
+      {
+       "latitude": 42.32686,
+       "longitude": -83.05499
+      },
+      {
+       "latitude": 42.32667,
+       "longitude": -83.05443
+      },
+      {
+       "latitude": 42.32663,
+       "longitude": -83.05429
+      },
+      {
+       "latitude": 42.32655,
+       "longitude": -83.05405
+      },
+      {
+       "latitude": 42.32644,
+       "longitude": -83.05341
+      },
+      {
+       "latitude": 42.3264,
+       "longitude": -83.05322
+      },
+      {
+       "latitude": 42.32636,
+       "longitude": -83.05298
+      },
+      {
+       "latitude": 42.32634,
+       "longitude": -83.05279
+      },
+      {
+       "latitude": 42.32634,
+       "longitude": -83.05246
+      },
+      {
+       "latitude": 42.32636,
+       "longitude": -83.05234
+      },
+      {
+       "latitude": 42.32639,
+       "longitude": -83.05217
+      },
+      {
+       "latitude": 42.32642,
+       "longitude": -83.05202
+      },
+      {
+       "latitude": 42.32645,
+       "longitude": -83.05195
+      },
+      {
+       "latitude": 42.32648,
+       "longitude": -83.05186
+      },
+      {
+       "latitude": 42.32654,
+       "longitude": -83.05169
+      },
+      {
+       "latitude": 42.32656,
+       "longitude": -83.05164
+      },
+      {
+       "latitude": 42.32694,
+       "longitude": -83.05092
+      },
+      {
+       "latitude": 42.32706,
+       "longitude": -83.05064
+      },
+      {
+       "latitude": 42.32708,
+       "longitude": -83.0506
+      },
+      {
+       "latitude": 42.32714,
+       "longitude": -83.05044
+      },
+      {
+       "latitude": 42.32723,
+       "longitude": -83.05024
+      },
+      {
+       "latitude": 42.32732,
+       "longitude": -83.05004
+      },
+      {
+       "latitude": 42.32741,
+       "longitude": -83.04983
+      },
+      {
+       "latitude": 42.32748,
+       "longitude": -83.04965
+      },
+      {
+       "latitude": 42.32755,
+       "longitude": -83.04949
+      },
+      {
+       "latitude": 42.32761,
+       "longitude": -83.04933
+      },
+      {
+       "latitude": 42.32783,
+       "longitude": -83.04883
+      },
+      {
+       "latitude": 42.32793,
+       "longitude": -83.0486
+      },
+      {
+       "latitude": 42.32823,
+       "longitude": -83.04793
+      },
+      {
+       "latitude": 42.32845,
+       "longitude": -83.04744
+      },
+      {
+       "latitude": 42.32851,
+       "longitude": -83.0473
+      },
+      {
+       "latitude": 42.32856,
+       "longitude": -83.04718
+      },
+      {
+       "latitude": 42.32864,
+       "longitude": -83.047
+      },
+      {
+       "latitude": 42.32904,
+       "longitude": -83.04605
+      },
+      {
+       "latitude": 42.32916,
+       "longitude": -83.04576
+      },
+      {
+       "latitude": 42.32937,
+       "longitude": -83.04529
+      },
+      {
+       "latitude": 42.32949,
+       "longitude": -83.04502
+      },
+      {
+       "latitude": 42.32979,
+       "longitude": -83.04524
+      },
+      {
+       "latitude": 42.33028,
+       "longitude": -83.04563
+      },
+      {
+       "latitude": 42.33036,
+       "longitude": -83.04569
+      },
+      {
+       "latitude": 42.33066,
+       "longitude": -83.04591
+      },
+      {
+       "latitude": 42.33076,
+       "longitude": -83.04598
+      },
+      {
+       "latitude": 42.33081,
+       "longitude": -83.04602
+      },
+      {
+       "latitude": 42.33092,
+       "longitude": -83.0461
+      },
+      {
+       "latitude": 42.33098,
+       "longitude": -83.04616
+      },
+      {
+       "latitude": 42.33118,
+       "longitude": -83.04624
+      },
+      {
+       "latitude": 42.33126,
+       "longitude": -83.04621
+      },
+      {
+       "latitude": 42.33137,
+       "longitude": -83.04621
+      },
+      {
+       "latitude": 42.33137,
+       "longitude": -83.04616
+      },
+      {
+       "latitude": 42.33138,
+       "longitude": -83.0458
+      }
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "startPointIndex": 0,
+     "endPointIndex": 1030,
+     "sectionType": "TRAVEL_MODE",
+     "travelMode": "truck"
+    }
+   ],
+   "progress": [
+    {
+     "pointIndex": 0,
+     "travelTimeInSeconds": 0,
+     "distanceInMeters": 0
+    },
+    {
+     "pointIndex": 2,
+     "travelTimeInSeconds": 17,
+     "distanceInMeters": 43
+    },
+    {
+     "pointIndex": 3,
+     "travelTimeInSeconds": 35,
+     "distanceInMeters": 64
+    },
+    {
+     "pointIndex": 4,
+     "travelTimeInSeconds": 54,
+     "distanceInMeters": 103
+    },
+    {
+     "pointIndex": 14,
+     "travelTimeInSeconds": 88,
+     "distanceInMeters": 339
+    },
+    {
+     "pointIndex": 17,
+     "travelTimeInSeconds": 107,
+     "distanceInMeters": 430
+    },
+    {
+     "pointIndex": 24,
+     "travelTimeInSeconds": 155,
+     "distanceInMeters": 624
+    },
+    {
+     "pointIndex": 34,
+     "travelTimeInSeconds": 191,
+     "distanceInMeters": 834
+    },
+    {
+     "pointIndex": 38,
+     "travelTimeInSeconds": 208,
+     "distanceInMeters": 929
+    },
+    {
+     "pointIndex": 60,
+     "travelTimeInSeconds": 268,
+     "distanceInMeters": 1719
+    },
+    {
+     "pointIndex": 100,
+     "travelTimeInSeconds": 337,
+     "distanceInMeters": 3016
+    },
+    {
+     "pointIndex": 153,
+     "travelTimeInSeconds": 456,
+     "distanceInMeters": 6344
+    },
+    {
+     "pointIndex": 267,
+     "travelTimeInSeconds": 854,
+     "distanceInMeters": 18336
+    },
+    {
+     "pointIndex": 420,
+     "travelTimeInSeconds": 1285,
+     "distanceInMeters": 31335
+    },
+    {
+     "pointIndex": 525,
+     "travelTimeInSeconds": 1586,
+     "distanceInMeters": 40712
+    },
+    {
+     "pointIndex": 783,
+     "travelTimeInSeconds": 2128,
+     "distanceInMeters": 58031
+    },
+    {
+     "pointIndex": 866,
+     "travelTimeInSeconds": 2285,
+     "distanceInMeters": 62845
+    },
+    {
+     "pointIndex": 929,
+     "travelTimeInSeconds": 2405,
+     "distanceInMeters": 65903
+    },
+    {
+     "pointIndex": 997,
+     "travelTimeInSeconds": 2522,
+     "distanceInMeters": 68297
+    },
+    {
+     "pointIndex": 1008,
+     "travelTimeInSeconds": 2550,
+     "distanceInMeters": 68517
+    },
+    {
+     "pointIndex": 1015,
+     "travelTimeInSeconds": 2602,
+     "distanceInMeters": 68788
+    },
+    {
+     "pointIndex": 1018,
+     "travelTimeInSeconds": 2637,
+     "distanceInMeters": 68898
+    },
+    {
+     "pointIndex": 1020,
+     "travelTimeInSeconds": 2672,
+     "distanceInMeters": 68971
+    },
+    {
+     "pointIndex": 1029,
+     "travelTimeInSeconds": 2716,
+     "distanceInMeters": 69099
+    },
+    {
+     "pointIndex": 1030,
+     "travelTimeInSeconds": 2722,
+     "distanceInMeters": 69129
+    }
+   ]
+  }
+ ]
+}

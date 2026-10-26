@@ -1,0 +1,312 @@
+{
+  "trips": 300,
+  "rows": 900,
+  "seed": 2026,
+  "regression": "model_e_profile_results_city.json",
+  "network": "energy_nn_results_city.json",
+  "distance_miles": {
+    "p10": 2.68,
+    "median": 5.59,
+    "p90": 11.02
+  },
+  "average_speed_mph_median": 27.3,
+  "kwh_per_mile_median": 1.614,
+  "errors_vs_physics_on_measured_traffic": {
+    "all": {
+      "regression_truth": {
+        "n": 900,
+        "mae_kwh": 0.59,
+        "mape": 5.53,
+        "mean_signed_pct": -0.7,
+        "p90_abs_pct": 11.18
+      },
+      "network_truth": {
+        "n": 900,
+        "mae_kwh": 0.244,
+        "mape": 2.35,
+        "mean_signed_pct": 1.68,
+        "p90_abs_pct": 5.9
+      },
+      "regression_forecast": {
+        "n": 900,
+        "mae_kwh": 0.64,
+        "mape": 6.07,
+        "mean_signed_pct": -0.27,
+        "p90_abs_pct": 12.95
+      },
+      "network_forecast": {
+        "n": 900,
+        "mae_kwh": 0.431,
+        "mape": 4.35,
+        "mean_signed_pct": 2.1,
+        "p90_abs_pct": 9.53
+      },
+      "physics_forecast": {
+        "n": 900,
+        "mae_kwh": 0.307,
+        "mape": 3.01,
+        "mean_signed_pct": 0.43,
+        "p90_abs_pct": 6.7
+      }
+    },
+    "eco": {
+      "regression_truth": {
+        "n": 300,
+        "mae_kwh": 0.539,
+        "mape": 5.21,
+        "mean_signed_pct": 2.2,
+        "p90_abs_pct": 10.37
+      },
+      "network_truth": {
+        "n": 300,
+        "mae_kwh": 0.239,
+        "mape": 2.64,
+        "mean_signed_pct": 1.94,
+        "p90_abs_pct": 6.05
+      },
+      "regression_forecast": {
+        "n": 300,
+        "mae_kwh": 0.55,
+        "mape": 5.56,
+        "mean_signed_pct": 2.57,
+        "p90_abs_pct": 11.13
+      },
+      "network_forecast": {
+        "n": 300,
+        "mae_kwh": 0.328,
+        "mape": 3.74,
+        "mean_signed_pct": 2.3,
+        "p90_abs_pct": 7.53
+      },
+      "physics_forecast": {
+        "n": 300,
+        "mae_kwh": 0.189,
+        "mape": 2.08,
+        "mean_signed_pct": 0.35,
+        "p90_abs_pct": 4.56
+      }
+    },
+    "normal": {
+      "regression_truth": {
+        "n": 300,
+        "mae_kwh": 0.575,
+        "mape": 5.15,
+        "mean_signed_pct": 0.21,
+        "p90_abs_pct": 9.57
+      },
+      "network_truth": {
+        "n": 300,
+        "mae_kwh": 0.316,
+        "mape": 2.9,
+        "mean_signed_pct": 2.72,
+        "p90_abs_pct": 7.09
+      },
+      "regression_forecast": {
+        "n": 300,
+        "mae_kwh": 0.616,
+        "mape": 5.78,
+        "mean_signed_pct": 0.69,
+        "p90_abs_pct": 11.86
+      },
+      "network_forecast": {
+        "n": 300,
+        "mae_kwh": 0.471,
+        "mape": 4.83,
+        "mean_signed_pct": 3.2,
+        "p90_abs_pct": 10.7
+      },
+      "physics_forecast": {
+        "n": 300,
+        "mae_kwh": 0.307,
+        "mape": 3.07,
+        "mean_signed_pct": 0.49,
+        "p90_abs_pct": 6.6
+      }
+    },
+    "aggressive": {
+      "regression_truth": {
+        "n": 300,
+        "mae_kwh": 0.657,
+        "mape": 6.23,
+        "mean_signed_pct": -4.51,
+        "p90_abs_pct": 13.25
+      },
+      "network_truth": {
+        "n": 300,
+        "mae_kwh": 0.178,
+        "mape": 1.5,
+        "mean_signed_pct": 0.37,
+        "p90_abs_pct": 3.48
+      },
+      "regression_forecast": {
+        "n": 300,
+        "mae_kwh": 0.754,
+        "mape": 6.87,
+        "mean_signed_pct": -4.06,
+        "p90_abs_pct": 14.74
+      },
+      "network_forecast": {
+        "n": 300,
+        "mae_kwh": 0.496,
+        "mape": 4.47,
+        "mean_signed_pct": 0.78,
+        "p90_abs_pct": 9.37
+      },
+      "physics_forecast": {
+        "n": 300,
+        "mae_kwh": 0.426,
+        "mape": 3.88,
+        "mean_signed_pct": 0.44,
+        "p90_abs_pct": 7.83
+      }
+    },
+    "weekday": {
+      "regression_truth": {
+        "n": 399,
+        "mae_kwh": 0.511,
+        "mape": 5.3,
+        "mean_signed_pct": -1.11,
+        "p90_abs_pct": 10.76
+      },
+      "network_truth": {
+        "n": 399,
+        "mae_kwh": 0.19,
+        "mape": 2.03,
+        "mean_signed_pct": 1.35,
+        "p90_abs_pct": 5.06
+      },
+      "regression_forecast": {
+        "n": 399,
+        "mae_kwh": 0.544,
+        "mape": 5.5,
+        "mean_signed_pct": -0.71,
+        "p90_abs_pct": 11.56
+      },
+      "network_forecast": {
+        "n": 399,
+        "mae_kwh": 0.365,
+        "mape": 4.06,
+        "mean_signed_pct": 1.81,
+        "p90_abs_pct": 8.91
+      },
+      "physics_forecast": {
+        "n": 399,
+        "mae_kwh": 0.286,
+        "mape": 3.01,
+        "mean_signed_pct": 0.45,
+        "p90_abs_pct": 6.91
+      }
+    },
+    "weekend": {
+      "regression_truth": {
+        "n": 501,
+        "mae_kwh": 0.653,
+        "mape": 5.72,
+        "mean_signed_pct": -0.37,
+        "p90_abs_pct": 11.46
+      },
+      "network_truth": {
+        "n": 501,
+        "mae_kwh": 0.287,
+        "mape": 2.6,
+        "mean_signed_pct": 1.94,
+        "p90_abs_pct": 6.09
+      },
+      "regression_forecast": {
+        "n": 501,
+        "mae_kwh": 0.717,
+        "mape": 6.52,
+        "mean_signed_pct": 0.08,
+        "p90_abs_pct": 13.38
+      },
+      "network_forecast": {
+        "n": 501,
+        "mae_kwh": 0.484,
+        "mape": 4.58,
+        "mean_signed_pct": 2.32,
+        "p90_abs_pct": 9.83
+      },
+      "physics_forecast": {
+        "n": 501,
+        "mae_kwh": 0.325,
+        "mape": 3.0,
+        "mean_signed_pct": 0.41,
+        "p90_abs_pct": 6.58
+      }
+    },
+    "peak": {
+      "regression_truth": {
+        "n": 303,
+        "mae_kwh": 0.563,
+        "mape": 5.82,
+        "mean_signed_pct": -0.76,
+        "p90_abs_pct": 12.25
+      },
+      "network_truth": {
+        "n": 303,
+        "mae_kwh": 0.229,
+        "mape": 2.31,
+        "mean_signed_pct": 1.55,
+        "p90_abs_pct": 5.85
+      },
+      "regression_forecast": {
+        "n": 303,
+        "mae_kwh": 0.61,
+        "mape": 6.25,
+        "mean_signed_pct": 0.04,
+        "p90_abs_pct": 14.03
+      },
+      "network_forecast": {
+        "n": 303,
+        "mae_kwh": 0.416,
+        "mape": 4.46,
+        "mean_signed_pct": 2.35,
+        "p90_abs_pct": 9.54
+      },
+      "physics_forecast": {
+        "n": 303,
+        "mae_kwh": 0.287,
+        "mape": 3.01,
+        "mean_signed_pct": 0.78,
+        "p90_abs_pct": 6.69
+      }
+    },
+    "off_peak": {
+      "regression_truth": {
+        "n": 597,
+        "mae_kwh": 0.604,
+        "mape": 5.39,
+        "mean_signed_pct": -0.67,
+        "p90_abs_pct": 10.71
+      },
+      "network_truth": {
+        "n": 597,
+        "mae_kwh": 0.252,
+        "mape": 2.36,
+        "mean_signed_pct": 1.74,
+        "p90_abs_pct": 5.91
+      },
+      "regression_forecast": {
+        "n": 597,
+        "mae_kwh": 0.656,
+        "mape": 5.98,
+        "mean_signed_pct": -0.43,
+        "p90_abs_pct": 12.11
+      },
+      "network_forecast": {
+        "n": 597,
+        "mae_kwh": 0.44,
+        "mape": 4.29,
+        "mean_signed_pct": 1.97,
+        "p90_abs_pct": 9.43
+      },
+      "physics_forecast": {
+        "n": 597,
+        "mae_kwh": 0.318,
+        "mape": 3.01,
+        "mean_signed_pct": 0.25,
+        "p90_abs_pct": 6.7
+      }
+    }
+  }
+}
